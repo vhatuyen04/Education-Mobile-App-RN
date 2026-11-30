@@ -9,6 +9,7 @@ import {
   classifyVerifiedRecovery,
   evaluateRuleTasks,
 } from '../src/research/experiment/ruleExperiment.ts';
+import { availabilityDays, validateUserAvailability, workloadState } from '../src/research/availability.ts';
 import { planRuleRecovery, type RulePlanningConstraints } from '../src/research/rulePlanner.ts';
 
 const RECORDED_AT = '2026-11-22T00:35:00.000Z';
@@ -246,20 +247,23 @@ test('identical inputs produce identical plans', () => {
   assert.deepEqual(planRuleRecovery(input), planRuleRecovery(input));
 });
 
-test('partial placement stays partial after a passing verification, and a failed verdict covers nothing', () => {
+test('a proven incomplete recovery is infeasible and keeps the partial placement', () => {
   const snapshot = studySnapshot({ deadline: '2026-11-21' });
-  const required = [
-    { stepId: 'step-study', missedDate: '2026-11-19' },
-    { stepId: 'step-study', missedDate: '2026-11-20' },
-  ];
-  const { planned, result, coverage } = verified(snapshot, READY, required);
-  assert.equal(result.verdict, 'PASS');
+  const planned = planRuleRecovery({
+    snapshot,
+    requiredRecovery: [
+      { stepId: 'step-study', missedDate: '2026-11-19' },
+      { stepId: 'step-study', missedDate: '2026-11-20' },
+    ],
+    constraints: READY,
+  });
+  assert.equal(planned.outcome, 'INFEASIBLE');
+  assert.equal(planned.plan, null);
   assert.equal(planned.placed.length, 1);
   assert.equal(planned.unplaced.length, 1);
   assert.deepEqual(planned.reasons, ['full_recovery_exceeds_capacity']);
-  assert.equal(coverage.covered.length, 1);
   assert.deepEqual(
-    classifyVerifiedRecovery({ required: 2, covered: coverage.covered.length, verdict: 'PASS' }),
+    classifyVerifiedRecovery({ required: 2, covered: 1, verdict: 'PASS' }),
     { recoveryClass: 'PARTIAL_RECOVERY', verifiedCovered: 1 }
   );
   assert.deepEqual(classifyVerifiedRecovery({ required: 2, covered: 2, verdict: 'FAIL' }), {
@@ -287,6 +291,318 @@ test('no declared misses produce an empty verified plan', () => {
   });
 });
 
+test('step durations are kept apart and workload does not require a start time', () => {
+  const snapshot = studySnapshot({
+    steps: [
+      { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+      { id: 'step-read', order: 1, text: 'Read', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 45 },
+    ],
+    completions: [
+      { stepId: 'step-study', date: '2026-11-16' },
+      { stepId: 'step-read', date: '2026-11-17' },
+    ],
+  });
+  const planned = planRuleRecovery({
+    snapshot,
+    requiredRecovery: [
+      { stepId: 'step-study', missedDate: '2026-11-19' },
+      { stepId: 'step-read', missedDate: '2026-11-20' },
+    ],
+    constraints: { dailyWorkloadLimitMinutes: 60 },
+  });
+  assert.equal(planned.outcome, 'PLAN_GENERATED');
+  assert.deepEqual(planned.missing, []);
+  const recoveries = planned.plan?.activities.filter(item => item.activityId.startsWith('recover:')) ?? [];
+  assert.deepEqual(
+    recoveries.map(item => [item.stepId, item.date, item.durationMinutes, item.startMinuteOfDay ?? null]),
+    [
+      ['step-read', '2026-11-21', 45, null],
+      ['step-study', '2026-11-22', 30, null],
+    ]
+  );
+  assert.equal(planned.plan?.activities.find(item => item.stepId === 'step-study' && item.activityId.startsWith('preserve:'))?.durationMinutes, 30);
+  assert.equal(planned.plan?.activities.find(item => item.stepId === 'step-read' && item.activityId.startsWith('preserve:'))?.durationMinutes, 45);
+
+  const partial = planRuleRecovery({
+    snapshot: studySnapshot({
+      steps: [
+        { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+        { id: 'step-read', order: 1, text: 'Read', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: null },
+      ],
+    }),
+    requiredRecovery: [
+      { stepId: 'step-study', missedDate: '2026-11-19' },
+      { stepId: 'step-read', missedDate: '2026-11-20' },
+    ],
+    constraints: { dailyWorkloadLimitMinutes: 60 },
+  });
+  assert.equal(partial.outcome, 'INSUFFICIENT_INFORMATION');
+  assert.equal(partial.plan, null);
+  assert.deepEqual(partial.missing, ['missing_activity_duration']);
+
+  const tooLong = planRuleRecovery({
+    snapshot: studySnapshot({
+      steps: [
+        { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 50 },
+      ],
+    }),
+    requiredRecovery: [{ stepId: 'step-study', missedDate: '2026-11-19' }],
+    constraints: { dailyWorkloadLimitMinutes: 40 },
+  });
+  assert.equal(tooLong.outcome, 'INFEASIBLE');
+  assert.deepEqual(tooLong.reasons, ['duration_exceeds_daily_limit']);
+});
+
+test('availability distinguishes unspecified days from an explicit empty block list', () => {
+  assert.equal(availabilityDays(null), 'UNSPECIFIED');
+  assert.equal(availabilityDays(undefined), 'UNSPECIFIED');
+  assert.equal(workloadState(undefined), 'UNSPECIFIED');
+  const open = {
+    unavailableWeekdays: [],
+    unavailableDates: [],
+    workload: { status: 'UNRESTRICTED' as const },
+  };
+  assert.equal(availabilityDays(open), 'UNRESTRICTED');
+  assert.equal(workloadState(open), 'UNRESTRICTED');
+  assert.deepEqual(validateUserAvailability(open), []);
+  const blocked = {
+    unavailableWeekdays: [0, 6],
+    unavailableDates: ['2026-11-27'],
+    workload: { status: 'LIMITED' as const, minutes: 60 },
+  };
+  assert.equal(availabilityDays(blocked), 'RESTRICTED');
+  assert.equal(workloadState(blocked), 'LIMITED');
+  assert.deepEqual(validateUserAvailability(blocked), []);
+  const statedDays = {
+    unavailableWeekdays: [],
+    unavailableDates: [],
+    workload: { status: 'UNSPECIFIED' as const },
+  };
+  assert.equal(availabilityDays(statedDays), 'UNRESTRICTED');
+  assert.equal(workloadState(statedDays), 'UNSPECIFIED');
+  const invalid = validateUserAvailability({
+    unavailableWeekdays: [1, 1, 7],
+    unavailableDates: ['2026-02-31', '2026-11-27', '2026-11-27'],
+    workload: { status: 'LIMITED', minutes: -5 },
+  });
+  assert.deepEqual(invalid.map(issue => issue.path), [
+    'unavailableWeekdays.1',
+    'unavailableWeekdays.2',
+    'unavailableDates.0',
+    'unavailableDates.2',
+    'workload.minutes',
+  ]);
+  const unspecified = planRuleRecovery({
+    snapshot: studySnapshot(),
+    requiredRecovery: [{ stepId: 'step-study', missedDate: '2026-11-19' }],
+    constraints: { ...READY, availability: null },
+  });
+  assert.equal(unspecified.outcome, 'INSUFFICIENT_INFORMATION');
+  assert.deepEqual(unspecified.missing, ['unspecified_availability']);
+  assert.equal(unspecified.plan, null);
+  const unrestricted = planRuleRecovery({
+    snapshot: studySnapshot(),
+    requiredRecovery: [{ stepId: 'step-study', missedDate: '2026-11-19' }],
+    constraints: { ...READY, availability: open },
+  });
+  assert.equal(unrestricted.outcome, 'PLAN_GENERATED');
+  assert.notDeepEqual(unspecified, unrestricted);
+});
+
+test('greedy scheduling skips blocked days and does not call a stuck search infeasible', () => {
+  const snapshot = studySnapshot({
+    steps: [
+      { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+    ],
+  });
+  const blocked = planRuleRecovery({
+    snapshot,
+    requiredRecovery: [{ stepId: 'step-study', missedDate: '2026-11-19' }],
+    constraints: {
+      availability: { unavailableWeekdays: [6], unavailableDates: ['2026-11-22'], workload: { status: 'LIMITED', minutes: 60 } },
+    },
+  });
+  assert.equal(blocked.outcome, 'PLAN_GENERATED');
+  assert.equal(blocked.plan?.activities.find(item => item.activityId.startsWith('recover:'))?.date, '2026-11-23');
+  assert.equal(blocked.plan?.activities.find(item => item.activityId.startsWith('recover:'))?.durationMinutes, 30);
+
+  const open = planRuleRecovery({
+    snapshot,
+    requiredRecovery: [{ stepId: 'step-study', missedDate: '2026-11-19' }],
+    constraints: {
+      dailyWorkloadLimitMinutes: 60,
+      availability: { unavailableWeekdays: [], unavailableDates: [], workload: { status: 'UNRESTRICTED' } },
+    },
+  });
+  assert.equal(open.plan?.activities.find(item => item.activityId.startsWith('recover:'))?.date, '2026-11-21');
+
+  const crowded = studySnapshot({
+    deadline: '2026-11-22',
+    steps: [
+      { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+      { id: 'step-read', order: 1, text: 'Read', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 40 },
+      { id: 'step-anchor', order: 2, text: 'Anchor', description: null, dueAt: '2026-11-22', repeat: null, repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+    ],
+    completions: [{ stepId: 'step-anchor', date: '2026-11-22' }],
+  });
+  const recovered = planRuleRecovery({
+    snapshot: crowded,
+    requiredRecovery: [
+      { stepId: 'step-study', missedDate: '2026-11-19' },
+      { stepId: 'step-read', missedDate: '2026-11-20' },
+    ],
+    constraints: { dailyWorkloadLimitMinutes: 60 },
+  });
+  assert.equal(recovered.outcome, 'PLAN_GENERATED');
+  assert.deepEqual(
+    recovered.plan?.activities.filter(item => item.activityId.startsWith('recover:')).map(item => `${item.stepId}:${item.date}:${item.durationMinutes}`),
+    ['step-read:2026-11-21:40', 'step-study:2026-11-22:30']
+  );
+  assert.deepEqual(planRuleRecovery({
+    snapshot: crowded,
+    requiredRecovery: [
+      { stepId: 'step-read', missedDate: '2026-11-20' },
+      { stepId: 'step-study', missedDate: '2026-11-19' },
+    ],
+    constraints: { dailyWorkloadLimitMinutes: 60 },
+  }), recovered);
+
+  const overloaded = studySnapshot({
+    deadline: '2026-11-22',
+    steps: [
+      { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 40 },
+      { id: 'step-read', order: 1, text: 'Read', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 40 },
+      { id: 'step-anchor', order: 2, text: 'Anchor', description: null, dueAt: '2026-11-22', repeat: null, repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+    ],
+    completions: [{ stepId: 'step-anchor', date: '2026-11-22' }],
+  });
+  const exhausted = planRuleRecovery({
+    snapshot: overloaded,
+    requiredRecovery: [
+      { stepId: 'step-study', missedDate: '2026-11-19' },
+      { stepId: 'step-read', missedDate: '2026-11-20' },
+    ],
+    constraints: { dailyWorkloadLimitMinutes: 60 },
+  });
+  assert.equal(exhausted.outcome, 'INFEASIBLE');
+  assert.deepEqual(exhausted.reasons, ['no_assignment']);
+  assert.deepEqual(exhausted.missing, []);
+  assert.equal(exhausted.countBoundFeasible, false);
+  assert.equal(exhausted.plan, null);
+});
+
+test('backtracking places mixed durations after the earliest feasible dates fail', () => {
+  const snapshot = studySnapshot({
+    deadline: '2026-11-23',
+    steps: [
+      { id: 'step-long-a', order: 0, text: 'Long A', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 40 },
+      { id: 'step-long-b', order: 1, text: 'Long B', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 40 },
+      { id: 'step-mid-a', order: 2, text: 'Mid A', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+      { id: 'step-mid-b', order: 3, text: 'Mid B', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+      { id: 'step-short', order: 4, text: 'Short', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 20 },
+      { id: 'step-anchor', order: 5, text: 'Anchor', description: null, dueAt: '2026-11-23', repeat: null, repeatDay: null, repeatMonth: null, durationMinutes: 10 },
+    ],
+    completions: [{ stepId: 'step-anchor', date: '2026-11-23' }],
+  });
+  const required = [
+    { stepId: 'step-short', missedDate: '2026-11-19' },
+    { stepId: 'step-mid-b', missedDate: '2026-11-20' },
+    { stepId: 'step-long-a', missedDate: '2026-11-19' },
+    { stepId: 'step-mid-a', missedDate: '2026-11-19' },
+    { stepId: 'step-long-b', missedDate: '2026-11-20' },
+  ];
+  const planned = planRuleRecovery({ snapshot, requiredRecovery: required, constraints: { dailyWorkloadLimitMinutes: 60 } });
+  assert.equal(planned.outcome, 'PLAN_GENERATED');
+  assert.deepEqual(planned.missing, []);
+  assert.deepEqual(planned.reasons, []);
+  assert.deepEqual(
+    planned.plan?.activities.map(item => [item.stepId, item.date, item.durationMinutes]),
+    [
+      ['step-long-a', '2026-11-21', 40],
+      ['step-short', '2026-11-21', 20],
+      ['step-mid-a', '2026-11-22', 30],
+      ['step-mid-b', '2026-11-22', 30],
+      ['step-long-b', '2026-11-23', 40],
+    ]
+  );
+  assert.deepEqual(planRuleRecovery({ snapshot, requiredRecovery: [...required].reverse(), constraints: { dailyWorkloadLimitMinutes: 60 } }), planned);
+});
+
+test('one open day cannot hold both required recoveries', () => {
+  const misses = [
+    { stepId: 'step-study', missedDate: '2026-11-19' },
+    { stepId: 'step-study', missedDate: '2026-11-20' },
+  ];
+  const snapshot = studySnapshot({
+    deadline: '2026-11-21',
+    steps: [{ id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 }],
+  });
+  for (const limit of [30, 60]) {
+    const planned = planRuleRecovery({
+      snapshot,
+      requiredRecovery: misses,
+      constraints: { dailyWorkloadLimitMinutes: limit },
+    });
+    assert.equal(planned.outcome, 'INFEASIBLE');
+    assert.equal(planned.plan, null);
+    assert.deepEqual(planned.placed, [misses[0]]);
+    assert.deepEqual(planned.unplaced, [misses[1]]);
+    assert.deepEqual(planned.reasons, ['full_recovery_exceeds_capacity']);
+  }
+});
+
+test('ambiguous schedules and untouched workload stay unresolved or infeasible', () => {
+  const open = { unavailableWeekdays: [] as number[], unavailableDates: [] as string[], workload: { status: 'UNRESTRICTED' as const } };
+  const ambiguous = planRuleRecovery({
+    snapshot: studySnapshot({
+      steps: [{ id: 'loose', order: 0, text: 'Notes', description: null, dueAt: null, repeat: 'weekly', repeatDay: null, repeatMonth: null }],
+      completions: [],
+    }),
+    requiredRecovery: [],
+    constraints: { dailyWorkloadLimitMinutes: 60, availability: open },
+  });
+  assert.equal(ambiguous.outcome, 'INSUFFICIENT_INFORMATION');
+  assert.deepEqual(ambiguous.missing, ['ambiguous_schedule']);
+  const conflict = planRuleRecovery({
+    snapshot: studySnapshot({
+      steps: [{ id: 'both', order: 0, text: 'Both', description: null, dueAt: '2026-11-23', repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 }],
+      completions: [],
+    }),
+    requiredRecovery: [],
+    constraints: { dailyWorkloadLimitMinutes: 60, availability: open },
+  });
+  assert.equal(conflict.outcome, 'INSUFFICIENT_INFORMATION');
+  assert.ok(conflict.missing.includes('ambiguous_schedule'));
+  const crowded = studySnapshot({
+    deadline: '2026-11-23',
+    steps: [
+      { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+      { id: 'step-anchor', order: 1, text: 'Anchor', description: null, dueAt: '2026-11-22', repeat: null, repeatDay: null, repeatMonth: null, durationMinutes: 70 },
+    ],
+  });
+  const overload = planRuleRecovery({
+    snapshot: crowded,
+    requiredRecovery: [{ stepId: 'step-study', missedDate: '2026-11-19' }],
+    constraints: { dailyWorkloadLimitMinutes: 60, availability: open },
+  });
+  assert.equal(overload.outcome, 'INFEASIBLE');
+  assert.deepEqual(overload.reasons, ['existing_workload']);
+  assert.equal(overload.plan, null);
+  const onlyDay = planRuleRecovery({
+    snapshot: studySnapshot({
+      deadline: '2026-11-21',
+      steps: [
+        { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+        { id: 'step-anchor', order: 1, text: 'Anchor', description: null, dueAt: '2026-11-21', repeat: null, repeatDay: null, repeatMonth: null, durationMinutes: 40 },
+      ],
+    }),
+    requiredRecovery: [{ stepId: 'step-study', missedDate: '2026-11-19' }],
+    constraints: { dailyWorkloadLimitMinutes: 60, availability: open },
+  });
+  assert.equal(onlyDay.outcome, 'INFEASIBLE');
+  assert.equal(onlyDay.plan, null);
+});
+
 test('frozen tasks keep missing durations and are not scored with the manual plans', () => {
   const tasks = loadManualExperiment().tasks.map(task => ({
     ...task,
@@ -296,15 +612,58 @@ test('frozen tasks keep missing durations and are not scored with the manual pla
   const run = evaluateRuleTasks(tasks, { recordedAt: RECORDED_AT });
   assert.equal(run.summary.scenarios, 13);
   assert.deepEqual(run.summary.planner, {
-    PLAN_GENERATED: 2,
-    INSUFFICIENT_INFORMATION: 11,
+    PLAN_GENERATED: 0,
+    INSUFFICIENT_INFORMATION: 13,
     INFEASIBLE: 0,
     SEARCH_FAILED: 0,
   });
-  assert.deepEqual(run.summary.verifier, { PASS: 2, FAIL: 0, UNKNOWN: 0, notRun: 11 });
+  assert.deepEqual(run.summary.verifier, { PASS: 0, FAIL: 0, UNKNOWN: 0, notRun: 13 });
   assert.equal(run.summary.unknownCountedAsPass, false);
   assert.deepEqual(run.summary.rawCoverage, { covered: 0, required: 19, percentage: 0 });
   assert.deepEqual(run.summary.verifiedCoverage, { covered: 0, required: 19, percentage: 0 });
   assert.ok(run.results.filter(result => result.required > 0).every(result => result.missing.includes('missing_activity_duration')));
-  assert.ok(run.results.filter(result => result.required === 0).every(result => result.verifierVerdict === 'PASS'));
+  assert.ok(run.results.filter(result => result.required === 0).every(result => result.missing.includes('ambiguous_schedule')));
+});
+
+test('rule recovery prefers known dates and separates unknown capacity, proof, and search exhaustion', () => {
+  const requiredRecovery = [{ stepId: 'recovery', missedDate: '2026-11-20' }];
+  const common = { description: null, repeat: null, repeatDay: null, repeatMonth: null };
+  const makeSnapshot = (deadline: string, durationMinutes: number | null, existingMinutes: number | null = null) =>
+    studySnapshot({
+      deadline, completions: [],
+      steps: [
+        { ...common, id: 'recovery', order: 0, text: 'Recovery', dueAt: '2026-11-20', durationMinutes },
+        { ...common, id: 'existing', order: 1, text: 'Existing work', dueAt: '2026-11-21', durationMinutes: existingMinutes },
+      ],
+    });
+  const constraints = { dailyWorkloadLimitMinutes: 45 };
+  const snapshot = makeSnapshot('2026-11-22', 45);
+  const preferred = planRuleRecovery({ snapshot, requiredRecovery, constraints });
+  assert.equal(preferred.outcome, 'PLAN_GENERATED');
+  assert.ok(preferred.plan);
+  assert.deepEqual(preferred.placed, requiredRecovery);
+  assert.equal(preferred.plan.activities[0].date, '2026-11-22');
+  assert.equal(preferred.plan.activities[0].durationMinutes, 45);
+  assert.equal(verifyRecoveryPlan(snapshot, preferred.plan, { ...constraints, requiredRecovery }).dateVerdict, 'PASS');
+
+  for (const [duration, expected] of [[44, 'INSUFFICIENT_INFORMATION'], [45, 'INFEASIBLE']] as const) {
+    const result = planRuleRecovery({ snapshot: makeSnapshot('2026-11-21', duration), requiredRecovery, constraints });
+    assert.equal(result.outcome, expected);
+    assert.equal(result.plan, null);
+  }
+
+  const exhausted = planRuleRecovery({ snapshot, requiredRecovery, constraints, maxSearchNodes: 1 });
+  assert.equal(exhausted.outcome, 'SEARCH_FAILED');
+  assert.equal(exhausted.searchNodes, 1);
+
+  const unrelatedOverload = makeSnapshot('2026-11-22', 45, 46);
+  const invalid = verifyRecoveryPlan(unrelatedOverload, preferred.plan, { ...constraints, requiredRecovery });
+  assert.equal(invalid.dateVerdict, 'FAIL');
+  assert.ok(invalid.violations.some(violation => violation.code === 'WORKLOAD_EXCEEDED'));
+  assert.equal(planRuleRecovery({ snapshot: unrelatedOverload, requiredRecovery, constraints }).outcome, 'INFEASIBLE');
+
+  const unrestricted = { availability: { unavailableDates: [], unavailableWeekdays: [], workload: { status: 'UNRESTRICTED' as const } } };
+  const withoutDuration = planRuleRecovery({ snapshot: makeSnapshot('2026-11-21', null), requiredRecovery, constraints: unrestricted });
+  assert.equal(withoutDuration.outcome, 'PLAN_GENERATED');
+  assert.equal(withoutDuration.plan?.activities[0].durationMinutes, null);
 });

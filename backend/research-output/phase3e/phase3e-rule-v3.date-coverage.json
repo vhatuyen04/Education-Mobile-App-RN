@@ -1,0 +1,21 @@
+{
+  "source": "phase3e-rule-v3.results.jsonl",
+  "sourceRecordedAt": "2026-11-28T03:28:43.399Z",
+  "plannerRerun": false,
+  "verdict": "date-level",
+  "definition": {
+    "denominator": "Sum of required recovery items declared on every row, including rows with no plan.",
+    "rawCoverage": "Sum of rawCovered. A matching activity counts before any verdict.",
+    "verifiedCoverage": "Sum of rawCovered on rows whose date-level verdict is PASS. FAIL, UNKNOWN, and a missing verdict contribute 0. Time-level and combined coverage are not metrics."
+  },
+  "rawCoverage": {
+    "covered": 22,
+    "required": 43,
+    "percentage": 0.5116279069767442
+  },
+  "verifiedCoverage": {
+    "covered": 22,
+    "required": 43,
+    "percentage": 0.5116279069767442
+  }
+}

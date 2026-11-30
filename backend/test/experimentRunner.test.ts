@@ -122,7 +122,7 @@ test('summary counts keep UNKNOWN separate from PASS, including a passing plan t
   assert.equal(byPlan.get('too-late')?.recovery.status, 'COVERED');
   assert.equal(byPlan.get('undated')?.actualVerdict, 'UNKNOWN');
   assert.deepEqual(byPlan.get('undated')?.violationCodes, []);
-  assert.deepEqual(byPlan.get('undated')?.notEvaluated, ['TIME_CONFLICT', 'WORKLOAD']);
+  assert.deepEqual(byPlan.get('undated')?.notEvaluated, ['WORKLOAD']);
   assert.equal(byPlan.get('undated')?.recovery.status, 'COVERED');
 });
 
@@ -179,7 +179,7 @@ test('the 13 manual scenarios log the predeclared verdicts and recovery coverage
     proposals: loaded.proposals,
   });
   assert.equal(run.records.length, 13);
-  assert.deepEqual(run.summary.counts, { PASS: 3, FAIL: 7, UNKNOWN: 3, total: 13 });
+  assert.deepEqual(run.summary.counts, { PASS: 4, FAIL: 6, UNKNOWN: 3, total: 13 });
   assert.equal(run.summary.unknownCountedAsPass, false);
   assert.deepEqual(run.summary.expectedComparisons, { matched: 13, mismatched: 0, notDeclared: 0 });
   assert.deepEqual(run.summary.recovery, {
@@ -202,7 +202,7 @@ test('the 13 manual scenarios log the predeclared verdicts and recovery coverage
 
   const missing = byScenario.get('goal-a-missing-constraints');
   assert.equal(missing?.actualVerdict, 'UNKNOWN');
-  assert.deepEqual(missing?.notEvaluated, ['TIME_CONFLICT', 'WORKLOAD']);
+  assert.deepEqual(missing?.notEvaluated, ['WORKLOAD']);
   assert.equal(missing?.recovery.status, 'PARTIAL');
 
   const partial = byScenario.get('goal-a-done-dropped');

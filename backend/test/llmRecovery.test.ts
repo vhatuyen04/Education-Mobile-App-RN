@@ -2,18 +2,19 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { buildProgressSnapshot, type ProgressSnapshot } from '../src/goals/progressSnapshot.ts';
-import type { RecoveryActivity, RecoveryPlan } from '../src/goals/verifyRecoveryPlan.ts';
 import { LlmProviderError, type LlmClient, type LlmCompletion, type LlmMessage } from '../src/research/llm/llmClient.ts';
+import { mergeRecoveryAssignments } from '../src/research/llm/mergeRecoveryAssignments.ts';
 import { runLlmRecovery, runPairedLlmMethods } from '../src/research/llm/llmRecoveryLoop.ts';
-import { parseRecoveryPlan } from '../src/research/llm/parseRecoveryPlan.ts';
+import { mapRecoveryItems, parseRecoveryPlan } from '../src/research/llm/parseRecoveryPlan.ts';
 import { buildInitialMessages, type RecoveryTaskView } from '../src/research/llm/recoveryPrompt.ts';
+import { buildSchedulingContext } from '../src/research/llm/schedulingContext.ts';
 
 const TWO = [
   { stepId: 'step-study', missedDate: '2026-11-19' },
   { stepId: 'step-study', missedDate: '2026-11-20' },
 ];
 
-function studySnapshot(deadline: string | null = '2026-11-28'): ProgressSnapshot {
+function studySnapshot(deadline: string | null = '2026-11-28', duration: number | null = 30): ProgressSnapshot {
   return buildProgressSnapshot({
     goal: {
       id: 'goal-study',
@@ -33,6 +34,7 @@ function studySnapshot(deadline: string | null = '2026-11-28'): ProgressSnapshot
         repeat: 'daily',
         repeatDay: null,
         repeatMonth: null,
+        durationMinutes: duration,
       },
     ],
     completions: [
@@ -48,30 +50,21 @@ function task(input?: {
   constraints?: RecoveryTaskView['constraints'];
   required?: RecoveryTaskView['requiredRecovery'];
   deadline?: string | null;
+  duration?: number | null;
 }): RecoveryTaskView {
   return {
     scenarioId: 'unit-study',
-    snapshot: studySnapshot(input?.deadline),
+    snapshot: studySnapshot(input?.deadline, input?.duration === undefined ? 30 : input.duration),
     constraints: input?.constraints ?? { dailyWorkloadLimitMinutes: 60 },
     requiredRecovery: input?.required ?? TWO,
   };
 }
 
-function act(activityId: string, date: string, timed = true): RecoveryActivity {
+function assigned(rows: Array<[string, string]>, feasibility: 'FEASIBLE' | 'INFEASIBLE' | 'NOT_EVALUABLE' = 'FEASIBLE') {
   return {
-    activityId,
-    stepId: 'step-study',
-    date,
-    ...(timed ? { durationMinutes: 30, startMinuteOfDay: 480 } : {}),
+    feasibility,
+    assignments: rows.map(([missedDate, recoveryDate]) => ({ itemId: missedDate === '2026-11-20' ? 'R2' : 'R1', recoveryDate })),
   };
-}
-
-function done(timed = true): RecoveryActivity[] {
-  return [act('done-16', '2026-11-16', timed), act('done-17', '2026-11-17', timed), act('done-18', '2026-11-18', timed)];
-}
-
-function plan(activities: RecoveryActivity[]): RecoveryPlan {
-  return { goalId: 'goal-study', activities };
 }
 
 function reply(value: unknown, tokens?: { input: number; output: number }): LlmCompletion {
@@ -99,10 +92,14 @@ function scripted(responses: Array<LlmCompletion | Error>): LlmClient & { calls:
   };
 }
 
-const full = plan([...done(), act('recover-19', '2026-11-21'), { ...act('recover-20', '2026-11-22'), startMinuteOfDay: 540 }]);
-const partial = plan([...done(), act('recover-19', '2026-11-21')]);
-const past = (id: string) =>
-  plan([...done(), act(id, '2026-11-19'), { ...act(`later-${id}`, '2026-11-21'), startMinuteOfDay: 540 }]);
+const full = assigned([
+  ['2026-11-19', '2026-11-21'],
+  ['2026-11-20', '2026-11-22'],
+]);
+const partial = assigned([['2026-11-19', '2026-11-21']]);
+const past = (date: string, feasibility: 'FEASIBLE' | 'INFEASIBLE' | 'NOT_EVALUABLE' = 'FEASIBLE') =>
+  assigned([['2026-11-19', date], ['2026-11-20', '2026-11-21']], feasibility);
+const none = assigned([]);
 
 test('a valid plan is accepted on the first attempt', async () => {
   const client = scripted([reply(full, { input: 10, output: 4 })]);
@@ -126,7 +123,7 @@ test('a valid plan is accepted on the first attempt', async () => {
 });
 
 test('a failed plan can be revised into a verified plan', async () => {
-  const client = scripted([reply(past('bad-1')), reply(full)]);
+  const client = scripted([reply(past('2026-11-19')), reply(full)]);
   const result = await runLlmRecovery({ task: task(), client, method: 'DIRECT_CONTEXT_LLM_VERIFIED' });
   assert.equal(result.generations, 2);
   assert.equal(result.attempts[0]?.verifierVerdict, 'FAIL');
@@ -138,7 +135,7 @@ test('a failed plan can be revised into a verified plan', async () => {
 });
 
 test('three different failed plans stop at the generation budget', async () => {
-  const client = scripted([reply(past('bad-1')), reply(past('bad-2')), reply(past('bad-3'))]);
+  const client = scripted([reply(past('2026-11-19')), reply(past('2026-11-15')), reply(past('2026-11-14'))]);
   const result = await runLlmRecovery({ task: task(), client, method: 'DIRECT_CONTEXT_LLM_VERIFIED' });
   assert.equal(client.calls.length, 3);
   assert.deepEqual(result.attempts.map(item => item.attempt), [1, 2, 3]);
@@ -151,10 +148,10 @@ test('three different failed plans stop at the generation budget', async () => {
 });
 
 test('missing workload information stops as insufficient without another generation', async () => {
-  const open = plan([...done(false), act('later', '2026-11-21', false)]);
+  const open = assigned([['2026-11-19', '2026-11-21']]);
   const client = scripted([reply(open), reply(full), reply(full)]);
   const result = await runLlmRecovery({
-    task: task({ constraints: {} }),
+    task: task({ constraints: {}, duration: null }),
     client,
     method: 'DIRECT_CONTEXT_LLM_VERIFIED',
   });
@@ -167,24 +164,29 @@ test('missing workload information stops as insufficient without another generat
   assert.equal(result.stopReason, 'insufficient_information');
 });
 
-test('a missing proposal duration is sent back with the unevaluated check message', async () => {
-  const open = plan([...done(false), act('later-21', '2026-11-21', false), act('later-22', '2026-11-22', false)]);
-  const client = scripted([reply(open), reply(full)]);
-  const result = await runLlmRecovery({ task: task(), client, method: 'DIRECT_CONTEXT_LLM_VERIFIED' });
-  assert.equal(result.generations, 2);
+test('a missing step duration is reported and not invented', async () => {
+  const open = assigned([['2026-11-19', '2026-11-21']]);
+  const client = scripted([reply(open), reply(open), reply(open)]);
+  const result = await runLlmRecovery({
+    task: task({ duration: null }),
+    client,
+    method: 'DIRECT_CONTEXT_LLM_VERIFIED',
+  });
+  assert.equal(client.calls.length, 2);
+  assert.equal(result.stopReason, 'stagnation');
   assert.equal(result.attempts[0]?.verifierVerdict, 'UNKNOWN');
   assert.ok(result.attempts[0]?.notEvaluated.includes('WORKLOAD'));
   assert.match(JSON.stringify(client.calls[1]), /no durationMinutes/);
-  assert.equal(result.finalOutcome, 'VERIFIED_FULL_RECOVERY');
-  assert.equal(result.verifiedCovered, 2);
+  assert.equal(result.recommendedPlan, null);
+  assert.equal(result.attempts[0]?.parsedPlan?.activities.every(item => item.durationMinutes == null), true);
 });
 
 test('malformed JSON is recorded as a parse error and can be corrected', async () => {
   assert.equal(
-    parseRecoveryPlan('{"goalId":"goal-study","activities":[{"activityId":"a","stepId":"step-study","date":"2026-11-21","durationMinutes":"30"}]}').ok,
+    parseRecoveryPlan('{"feasibility":"FEASIBLE","assignments":[{"itemId":"R1","recoveryDate":"2026-13-01"}]}').ok,
     false
   );
-  assert.equal(parseRecoveryPlan('{"goalId":"goal-study","activities":[]}').ok, true);
+  assert.equal(parseRecoveryPlan('{"feasibility":"FEASIBLE","assignments":[]}').ok, true);
   const client = scripted([reply('nope'), reply(full)]);
   const result = await runLlmRecovery({ task: task(), client, method: 'DIRECT_CONTEXT_LLM_VERIFIED' });
   assert.equal(result.generations, 2);
@@ -215,7 +217,7 @@ test('a passing plan that covers only part of the missed work stays partial', as
 });
 
 test('a passing plan with no recovered misses is not successful recovery', async () => {
-  const client = scripted([reply(plan([]))]);
+  const client = scripted([reply(none)]);
   const result = await runLlmRecovery({ task: task(), client, method: 'DIRECT_CONTEXT_LLM' });
   assert.equal(result.finalVerifierVerdict, 'PASS');
   assert.equal(result.rawCovered, 0);
@@ -225,7 +227,7 @@ test('a passing plan with no recovered misses is not successful recovery', async
 });
 
 test('a later empty pass does not replace an earlier verified partial plan', async () => {
-  const client = scripted([reply(partial), reply(past('bad-2')), reply(plan([]))]);
+  const client = scripted([reply(partial), reply(past('2026-11-15')), reply(none)]);
   const result = await runLlmRecovery({ task: task(), client, method: 'DIRECT_CONTEXT_LLM_VERIFIED' });
   assert.equal(result.generations, 3);
   assert.equal(result.finalOutcome, 'VERIFIED_PARTIAL_RECOVERY');
@@ -233,8 +235,8 @@ test('a later empty pass does not replace an earlier verified partial plan', asy
   assert.equal(result.rawCovered, 1);
   assert.equal(result.finalVerifierVerdict, 'PASS');
   assert.deepEqual(
-    result.recommendedPlan?.activities.map(item => item.activityId),
-    partial.activities.map(item => item.activityId)
+    result.recommendedPlan?.activities.map(item => item.date).sort(),
+    ['2026-11-16', '2026-11-17', '2026-11-18', '2026-11-21']
   );
 });
 
@@ -251,7 +253,7 @@ test('a provider failure counts as one attempt and does not retry', async () => 
 });
 
 test('one-shot and verified modes share the first generation and then diverge', async () => {
-  const client = scripted([reply(past('bad-1')), reply(full)]);
+  const client = scripted([reply(past('2026-11-19')), reply(full)]);
   const paired = await runPairedLlmMethods({ task: task(), client });
   assert.equal(client.calls.length, 2);
   assert.equal(paired.oneShot.method, 'DIRECT_CONTEXT_LLM');
@@ -280,11 +282,12 @@ test('a deadline before asOf with required work is infeasible before any model c
   assert.equal(client.calls.length, 0);
   assert.equal(result.generations, 0);
   assert.equal(result.finalOutcome, 'INFEASIBLE');
+  assert.equal(result.feasibility, 'INFEASIBLE');
   assert.equal(result.stopReason, 'infeasible_deadline');
 });
 
 test('zero required misses are not counted as a recovery success', async () => {
-  const client = scripted([reply(plan([]))]);
+  const client = scripted([reply(none)]);
   const result = await runLlmRecovery({
     task: task({ required: [] }),
     client,
@@ -296,16 +299,175 @@ test('zero required misses are not counted as a recovery success', async () => {
   assert.equal(result.verifiedCovered, 0);
 });
 
+test('one mocked date-level response is verified without a second call', async () => {
+  const classified = full;
+  const client = scripted([reply(classified)]);
+  const result = await runLlmRecovery({ task: task(), client, method: 'DIRECT_CONTEXT_LLM' });
+  assert.equal(client.calls.length, 1);
+  assert.equal(result.generations, 1);
+  assert.equal(result.attempts[0]?.feasibility, 'FEASIBLE');
+  assert.equal(result.finalVerifierVerdict, 'PASS');
+  assert.equal(result.finalOutcome, 'VERIFIED_FULL_RECOVERY');
+  assert.equal(result.recommendedPlan?.activities.some(item => item.startMinuteOfDay != null), false);
+  assert.deepEqual(
+    result.recommendedPlan?.activities.filter(item => item.activityId.startsWith('preserve:')).map(item => item.date).sort(),
+    ['2026-11-16', '2026-11-17', '2026-11-18']
+  );
+
+  const withheld = { feasibility: 'NOT_EVALUABLE' as const, assignments: [] };
+  const second = scripted([reply(withheld)]);
+  const missing = await runLlmRecovery({
+    task: task({ constraints: { dailyWorkloadLimitMinutes: null, availability: null } }),
+    client: second,
+    method: 'DIRECT_CONTEXT_LLM',
+  });
+  assert.equal(second.calls.length, 1);
+  assert.equal(missing.attempts[0]?.feasibility, 'NOT_EVALUABLE');
+  assert.equal(missing.finalVerifierVerdict, null);
+  assert.equal(missing.attempts[0]?.parsedPlan, null);
+  assert.equal(missing.finalOutcome, 'INSUFFICIENT_INFORMATION');
+  assert.equal(missing.recommendedPlan, null);
+});
+
+test('empty infeasible and not-evaluable replies keep the label and skip verification', async () => {
+  const refused = await runLlmRecovery({
+    task: task(),
+    client: scripted([reply(assigned([], 'INFEASIBLE'))]),
+    method: 'DIRECT_CONTEXT_LLM',
+  });
+  assert.equal(refused.feasibility, 'INFEASIBLE');
+  assert.equal(refused.finalOutcome, 'INFEASIBLE');
+  assert.equal(refused.finalVerifierVerdict, null);
+  assert.equal(refused.lastParsedPlan, null);
+  assert.equal(refused.recommendedPlan, null);
+
+  const feasibleEmpty = await runLlmRecovery({
+    task: task({ constraints: { dailyWorkloadLimitMinutes: 60, requiredRecovery: TWO } }),
+    client: scripted([reply(assigned([]))]),
+    method: 'DIRECT_CONTEXT_LLM',
+  });
+  assert.equal(feasibleEmpty.feasibility, 'FEASIBLE');
+  assert.equal(feasibleEmpty.finalVerifierVerdict, 'FAIL');
+  assert.ok(feasibleEmpty.attempts[0]?.violationCodes.includes('REQUIRED_MISSING'));
+  assert.equal(feasibleEmpty.lastParsedPlan == null, false);
+
+  const contradictory = await runLlmRecovery({
+    task: task({ constraints: { dailyWorkloadLimitMinutes: 60, requiredRecovery: TWO } }),
+    client: scripted([reply(past('2026-11-19', 'INFEASIBLE'))]),
+    method: 'DIRECT_CONTEXT_LLM',
+  });
+  assert.equal(contradictory.feasibility, 'INFEASIBLE');
+  assert.equal(contradictory.finalVerifierVerdict, 'FAIL');
+  assert.ok(contradictory.attempts[0]?.violationCodes.includes('PAST_DATE'));
+  assert.equal(contradictory.lastParsedPlan == null, false);
+});
+
 test('the initial prompt labels a missing workload limit as unknown', () => {
   const messages = buildInitialMessages(task({ constraints: {} }));
   const user = messages.find(message => message.role === 'user')?.content ?? '';
   const system = messages.find(message => message.role === 'system')?.content ?? '';
   assert.match(system, /JSON/);
-  assert.match(user, /"dailyWorkloadLimitMinutes":null/);
-  assert.match(user, /proposalsNotFacts/);
-  assert.match(user, /"optionalPreferences":null/);
-  assert.match(user, /"goalDescription":null/);
+  const context = JSON.parse(user);
+  assert.equal(context.constraints.dailyWorkloadLimitMinutes, null);
+  assert.equal('availability' in context.constraints, false);
+  assert.equal('occurrencesByStatus' in context, false);
+  assert.equal('stepDurations' in context, false);
+  assert.equal('requiredRecovery' in context, false);
+  assert.deepEqual(context.schedulingContext.required.map((item: { itemId: string }) => item.itemId), ['R1', 'R2']);
+  assert.equal(context.snapshot.goal.id, 'goal-study');
+  assert.match(system, /omitted availability field is not unspecified/);
+  assert.match(system, /ambiguous/);
+  assert.match(system, /cannot occur twice on one date/);
+  assert.match(user, /tdk-recovery-prompt-v8/);
+  assert.equal(context.schedulingContext.candidateDates[0].remainingMinutes, null);
+  assert.equal(context.schedulingContext.required[0].eligibleDates.includes('2026-11-22'), true);
   assert.match(user, /step-study/);
   assert.doesNotMatch(user, /expectedVerdict/);
   assert.doesNotMatch(`${system}\n${user}`, /sk-/);
+
+  const explicit = buildInitialMessages(task({ constraints: { dailyWorkloadLimitMinutes: 60, availability: null } }));
+  const explicitUser = explicit.find(message => message.role === 'user')?.content ?? '';
+  const explicitContext = JSON.parse(explicitUser);
+  assert.equal(explicitContext.constraints.availability, null);
+  assert.equal(explicitContext.schedulingContext.candidateDates, null);
+  assert.equal(explicitContext.schedulingContext.required[0].eligibleDates, null);
+});
+
+test('scheduling context lists open dates and leftover minutes without choosing one', () => {
+  const snapshot = buildProgressSnapshot({
+    goal: { id: 'goal-study', title: 'Study', createdAt: '2026-11-16', deadline: '2026-11-23', completed: false, failedAt: null },
+    steps: [
+      { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+      { id: 'step-anchor', order: 1, text: 'Anchor', description: null, dueAt: '2026-11-22', repeat: 'once', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+    ],
+    completions: [{ stepId: 'step-study', date: '2026-11-16' }],
+    asOf: '2026-11-21',
+  });
+  const context = buildSchedulingContext({
+    snapshot,
+    constraints: {
+      dailyWorkloadLimitMinutes: 60,
+      availability: { unavailableWeekdays: [6], unavailableDates: [], workload: { status: 'UNRESTRICTED' } },
+    },
+    requiredRecovery: [{ stepId: 'step-study', missedDate: '2026-11-19' }],
+  });
+  assert.equal(context.required[0]?.itemId, 'R1');
+  assert.deepEqual(context.required[0]?.eligibleDates, ['2026-11-22', '2026-11-23']);
+  assert.deepEqual(context.candidateDates, [
+    { date: '2026-11-22', remainingMinutes: 30 },
+    { date: '2026-11-23', remainingMinutes: 60 },
+  ]);
+  const undated = buildSchedulingContext({
+    snapshot: { ...snapshot, goal: { ...snapshot.goal, deadline: null } },
+    constraints: { dailyWorkloadLimitMinutes: 60 },
+    requiredRecovery: [{ stepId: 'step-study', missedDate: '2026-11-19' }],
+  });
+  assert.equal(undated.candidateDates, null);
+  assert.equal(undated.required[0]?.eligibleDates, null);
+});
+
+test('merge keeps completed history and unaffected activities', () => {
+  const snapshot = buildProgressSnapshot({
+    goal: { id: 'goal-study', title: 'Study', createdAt: '2026-11-16', deadline: '2026-11-28', completed: false, failedAt: null },
+    steps: [
+      { id: 'step-study', order: 0, text: 'Study', description: null, dueAt: null, repeat: 'daily', repeatDay: null, repeatMonth: null, durationMinutes: 30 },
+      { id: 'step-anchor', order: 1, text: 'Anchor', description: null, dueAt: '2026-11-22', repeat: null, repeatDay: null, repeatMonth: null, durationMinutes: 10 },
+    ],
+    completions: [
+      { stepId: 'step-study', date: '2026-11-16' },
+      { stepId: 'step-study', date: '2026-11-17' },
+      { stepId: 'step-study', date: '2026-11-18' },
+    ],
+    asOf: '2026-11-21',
+  });
+  const merged = mergeRecoveryAssignments({
+    goalId: snapshot.goal.id,
+    snapshot,
+    requiredRecovery: TWO,
+    assignments: [{ stepId: 'step-study', missedDate: '2026-11-19', recoveryDate: '2026-11-21' }],
+  });
+  assert.equal(merged.ok, true);
+  if (!merged.ok) return;
+  const dates = merged.plan.activities.map(item => `${item.stepId}:${item.date}`);
+  assert.ok(dates.includes('step-study:2026-11-16'));
+  assert.ok(dates.includes('step-study:2026-11-21'));
+  assert.equal(dates.includes('step-study:2026-11-22'), false);
+  assert.ok(dates.includes('step-anchor:2026-11-22'));
+
+  const duplicate = parseRecoveryPlan(JSON.stringify(assigned([['2026-11-19', '2026-11-21'], ['2026-11-19', '2026-11-22']])));
+  assert.equal(duplicate.ok, false);
+  const parsed = parseRecoveryPlan('{"feasibility":"FEASIBLE","assignments":[{"itemId":"R1","recoveryDate":"2026-11-21"},{"itemId":"R9","recoveryDate":"2026-11-22"}]}');
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  const mapped = mapRecoveryItems(TWO, parsed.assignments);
+  assert.equal(mapped.ok, false);
+  if (!mapped.ok) assert.deepEqual(mapped.errors, ['unknown_item:R9']);
+  const unknown = mergeRecoveryAssignments({
+    goalId: snapshot.goal.id,
+    snapshot,
+    requiredRecovery: TWO,
+    assignments: [{ stepId: 'missing-step', missedDate: '2026-11-19', recoveryDate: '2026-11-21' }],
+  });
+  assert.equal(unknown.ok, false);
+  if (!unknown.ok) assert.deepEqual(unknown.errors, ['unknown_step:missing-step']);
 });

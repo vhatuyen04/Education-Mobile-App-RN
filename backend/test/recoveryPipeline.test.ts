@@ -76,7 +76,7 @@ test('the pipeline matches the hand-counted snapshots and the predeclared verdic
   assert.equal(byScenario.get('goal-a-unknown-step')?.actualVerdict, 'FAIL');
   assert.equal(byScenario.get('goal-a-duplicate-activity')?.actualVerdict, 'FAIL');
   assert.equal(byScenario.get('goal-b-workload')?.actualVerdict, 'FAIL');
-  assert.equal(byScenario.get('goal-b-time-conflict')?.actualVerdict, 'FAIL');
+  assert.equal(byScenario.get('goal-b-time-conflict')?.actualVerdict, 'PASS');
   assert.equal(byScenario.get('goal-a-missing-constraints')?.actualVerdict, 'UNKNOWN');
   assert.deepEqual(byScenario.get('goal-a-missing-constraints')?.actualViolationCodes, []);
   assert.equal(byScenario.get('goal-d-ambiguous-schedule')?.actualVerdict, 'UNKNOWN');

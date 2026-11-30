@@ -255,12 +255,38 @@ export type DashboardEvent = {
 export type EventItem = {
   id: string;
   title: string;
+  description?: string | null;
   startAt: string;
   endAt: string | null;
   repeat: string | null;
+  repeatDay?: number | null;
+  repeatMonth?: number | null;
+  repeatDays?: number[] | null;
+  customDates?: string[] | null;
+  excludedDates?: string[] | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  startTime?: string | null;
+  endTime?: string | null;
   seriesId?: string | null;
   seriesStartAt?: string | null;
   seriesEndAt?: string | null;
+  occurrenceDate?: string | null;
+};
+
+export type EventWriteBody = {
+  title: string;
+  description?: string | null;
+  startDate: string;
+  endDate: string;
+  startTime: string;
+  endTime: string;
+  repeat: string;
+  repeatDay?: number | null;
+  repeatMonth?: number | null;
+  repeatDays?: number[];
+  customDates?: string[];
+  excludedDates?: string[];
 };
 
 export type TodayStepItem = {
@@ -756,36 +782,38 @@ export async function deleteGoal(accessToken: string, id: string): Promise<{ ok:
   return deleteJsonAuth<{ ok: true }>(`/auth/goals/${id}`, accessToken);
 }
 
-export async function listEvents(accessToken: string, params?: { from?: string; to?: string }): Promise<{ events: EventItem[] }> {
+export async function listEvents(
+  accessToken: string,
+  params?: { from?: string; to?: string; view?: 'definitions' | 'occurrences' }
+): Promise<{ events: EventItem[] }> {
   const sp = new URLSearchParams();
   if (params?.from) sp.set('from', params.from);
   if (params?.to) sp.set('to', params.to);
+  if (params?.view) sp.set('view', params.view);
   const qs = sp.toString();
   return getJsonAuth<{ events: EventItem[] }>(`/auth/events${qs ? `?${qs}` : ''}`, accessToken);
 }
 
-export async function createEvent(
-  accessToken: string,
-  body: { title: string; startAt: string; endAt?: string; repeat?: string; seriesEndAt?: string }
-): Promise<{ event: EventItem }> {
+export async function getEvent(accessToken: string, id: string): Promise<{ event: EventItem }> {
+  return getJsonAuth<{ event: EventItem }>(`/auth/events/${id}`, accessToken);
+}
+
+export async function createEvent(accessToken: string, body: EventWriteBody): Promise<{ event: EventItem }> {
   return postJsonAuth<{ event: EventItem }>('/auth/events', body, accessToken);
 }
 
-export async function updateEvent(
-  accessToken: string,
-  id: string,
-  body: { title?: string; startAt?: string; endAt?: string | null; repeat?: string | null },
-  opts?: { scope?: 'series' | 'single' }
-): Promise<{ event: EventItem }> {
-  const sp = new URLSearchParams();
-  if (opts?.scope) sp.set('scope', opts.scope);
-  const qs = sp.toString();
-  return putJsonAuth<{ event: EventItem }>(`/auth/events/${id}${qs ? `?${qs}` : ''}`, body, accessToken);
+export async function updateEvent(accessToken: string, id: string, body: EventWriteBody): Promise<{ event: EventItem }> {
+  return putJsonAuth<{ event: EventItem }>(`/auth/events/${id}`, body, accessToken);
 }
 
-export async function deleteEvent(accessToken: string, id: string, opts?: { scope?: 'series' | 'single' }): Promise<{ ok: true }> {
+export async function deleteEvent(
+  accessToken: string,
+  id: string,
+  opts?: { scope?: 'series' | 'single'; date?: string }
+): Promise<{ ok: true }> {
   const sp = new URLSearchParams();
   if (opts?.scope) sp.set('scope', opts.scope);
+  if (opts?.date) sp.set('date', opts.date);
   const qs = sp.toString();
   return deleteJsonAuth<{ ok: true }>(`/auth/events/${id}${qs ? `?${qs}` : ''}`, accessToken);
 }

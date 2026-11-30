@@ -13,6 +13,7 @@ import { toast } from '../utils/toast';
 import { goalProgressLabel } from '../utils/goalProgress';
 import { AiPlannerModal } from '../components/AiPlannerModal';
 import { useAuth } from '../auth/AuthContext';
+import { useSettings } from '../settings/SettingsContext';
 import * as authApi from '../api/auth';
 import type { RootStackParamList } from '../navigation/types';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -28,6 +29,7 @@ type Nav = NativeStackNavigationProp<RootStackParamList>;
 export function HomeScreen() {
   const nav = useNavigation<Nav>();
   const { state } = useAuth();
+  const { settings } = useSettings();
   const [aiOpen, setAiOpen] = useState(false);
 
   const [notifOpen, setNotifOpen] = useState(false);
@@ -358,9 +360,11 @@ export function HomeScreen() {
             <Text style={styles.hTitle}>Today</Text>
             <View style={styles.hSub}>
               <Pill dot>{today}</Pill>
-              <Pill>
-                Score: <Text style={styles.bold}>{score}</Text>
-              </Pill>
+              {settings.rankingMode ? (
+                <Pill>
+                  Score: <Text style={styles.bold}>{score}</Text>
+                </Pill>
+              ) : null}
               <Pill>
                 Level: <Text style={styles.bold}>{level}</Text>
               </Pill>

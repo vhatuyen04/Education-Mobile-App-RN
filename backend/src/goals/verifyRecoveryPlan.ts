@@ -2,13 +2,14 @@
  * Deterministic check of a proposed recovery plan against one progress snapshot.
  *
  * DONE means a self-reported completion row, not a verified achievement.
- * A check that lacks duration, time-of-day, workload, or a deadline is
- * NOT_EVALUATED. The verdict is UNKNOWN in that case, never PASS.
- * Any confirmed violation makes the verdict FAIL, including when other checks
- * could not be evaluated.
+ * Date checks do not need a start time. dateVerdict ignores TIME_CONFLICT.
+ * timeVerdict is that overlap check alone and stays UNKNOWN when a start or
+ * duration is missing. The combined verdict still fails on any violation and
+ * becomes UNKNOWN when any check, including overlap, is NOT_EVALUATED.
  */
 
 import type { ProgressSnapshot } from './progressSnapshot.js';
+import { validateUserAvailability, type UserAvailability } from '../research/availability.js';
 
 export type RecoveryActivity = {
   activityId: string;
@@ -26,6 +27,10 @@ export type RecoveryPlan = {
 export type RecoveryConstraints = {
   /** Explicit cap supplied by the experiment. Null or omitted cannot be evaluated. */
   dailyWorkloadLimitMinutes?: number | null;
+  /** Omitted: this call does not judge availability. Null: the user did not specify it. */
+  availability?: UserAvailability | null;
+  /** Omitted: completeness is not judged. An empty list is a real empty recovery request. */
+  requiredRecovery?: Array<{ stepId: string; missedDate: string }> | null;
 };
 
 export type CheckStatus = 'PASS' | 'FAIL' | 'NOT_EVALUATED';
@@ -39,7 +44,10 @@ export type VerificationCheck = {
     | 'DEADLINE'
     | 'TIME_CONFLICT'
     | 'WORKLOAD'
-    | 'SCHEDULE_KNOWN';
+    | 'SCHEDULE_KNOWN'
+    | 'STEP_DURATION'
+    | 'AVAILABILITY'
+    | 'REQUIRED_RECOVERY';
   status: CheckStatus;
   message: string;
 };
@@ -59,13 +67,19 @@ export type VerificationViolation = {
     | 'NO_FEASIBLE_DATE'
     | 'TIME_CONFLICT'
     | 'TIME_SLOT_OUT_OF_DAY'
-    | 'WORKLOAD_EXCEEDED';
+    | 'WORKLOAD_EXCEEDED'
+    | 'DURATION_MISMATCH'
+    | 'UNAVAILABLE_DATE'
+    | 'REQUIRED_MISSING'
+    | 'REQUIRED_DUPLICATE';
   path: string;
   message: string;
 };
 
 export type VerificationResult = {
   verdict: 'PASS' | 'FAIL' | 'UNKNOWN';
+  dateVerdict: 'PASS' | 'FAIL' | 'UNKNOWN';
+  timeVerdict: 'PASS' | 'FAIL' | 'UNKNOWN';
   progressMeaning: 'self_report_not_verified_achievement';
   checks: VerificationCheck[];
   violations: VerificationViolation[];
@@ -242,10 +256,95 @@ export function verifyRecoveryPlan(
     }
   }
 
+  for (const activity of wellFormed) {
+    const expected = stepMinutes(stepById.get(activity.stepId)?.taskDurationMinutes);
+    if (expected == null || activity.durationMinutes == null || activity.durationMinutes === expected) continue;
+    violations.push({
+      code: 'DURATION_MISMATCH',
+      path: `activities[${activity.index}].durationMinutes`,
+      message: `Step ${activity.stepId} is ${expected} minutes. The plan says ${activity.durationMinutes}.`,
+    });
+  }
+
+  const availability = constraints.availability;
+  const availabilityIssues = availability == null ? [] : validateUserAvailability(availability);
+  if (availability != null && availabilityIssues.length === 0) {
+    for (const activity of wellFormed) {
+      if (isPreservedDone(snapshot, activity.stepId, activity.date)) continue;
+      if (!dateBlocked(activity.date, availability)) continue;
+      violations.push({
+        code: 'UNAVAILABLE_DATE',
+        path: `activities[${activity.index}].date`,
+        message: `${activity.date} is an unavailable weekday or date.`,
+      });
+    }
+  }
+
+  const required = constraints.requiredRecovery;
+  const recoveryDates = new Set<string>();
+  if (required == null) {
+    for (const activity of wellFormed) {
+      if (activity.date >= snapshot.asOf && !isPreservedDone(snapshot, activity.stepId, activity.date)) {
+        recoveryDates.add(activity.date);
+      }
+    }
+  }
+  if (required != null) {
+    const seenRequired = new Set<string>();
+    const uniqueRequired: Array<{ stepId: string; missedDate: string }> = [];
+    required.forEach((item, index) => {
+      const stepId = typeof item?.stepId === 'string' ? item.stepId.trim() : '';
+      const missedDate = typeof item?.missedDate === 'string' ? item.missedDate : '';
+      if (!stepId || !isCivilDate(missedDate)) {
+        violations.push({
+          code: 'REQUIRED_MISSING',
+          path: `requiredRecovery[${index}]`,
+          message: 'A required recovery item needs a step id and a real missed date.',
+        });
+        return;
+      }
+      const key = `${stepId}|${missedDate}`;
+      if (seenRequired.has(key)) {
+        violations.push({
+          code: 'REQUIRED_DUPLICATE',
+          path: `requiredRecovery[${index}]`,
+          message: `Required recovery for ${stepId} on ${missedDate} is listed more than once.`,
+        });
+        return;
+      }
+      seenRequired.add(key);
+      uniqueRequired.push({ stepId, missedDate });
+    });
+    const candidates = wellFormed
+      .filter(activity => activity.date >= snapshot.asOf && !isPreservedDone(snapshot, activity.stepId, activity.date))
+      .map(activity => ({ ...activity, used: false }));
+    for (const item of uniqueRequired) {
+      const match = candidates.find(candidate => !candidate.used && candidate.stepId === item.stepId && candidate.date !== item.missedDate);
+      if (!match) {
+        violations.push({
+          code: 'REQUIRED_MISSING',
+          path: `requiredRecovery/${item.stepId}/${item.missedDate}`,
+          message: `No recovery activity covers missed ${item.stepId} on ${item.missedDate}.`,
+        });
+      } else {
+        match.used = true;
+        recoveryDates.add(match.date);
+      }
+    }
+    for (const candidate of candidates) {
+      if (candidate.used || !uniqueRequired.some(item => item.stepId === candidate.stepId)) continue;
+      violations.push({
+        code: 'REQUIRED_DUPLICATE',
+        path: `activities[${candidate.index}]`,
+        message: `Extra recovery activity for ${candidate.stepId} on ${candidate.date} does not match a required miss.`,
+      });
+    }
+  }
+
   const slotsKnown = wellFormed.every(
     activity => activity.durationMinutes != null && activity.startMinuteOfDay != null
   );
-  if (wellFormed.length >= 2 && slotsKnown) {
+  if (slotsKnown) {
     const byDate = new Map<string, WellFormedActivity[]>();
     for (const activity of wellFormed) {
       const group = byDate.get(activity.date) ?? [];
@@ -281,30 +380,83 @@ export function verifyRecoveryPlan(
     }
   }
 
-  const limit = constraints.dailyWorkloadLimitMinutes;
-  const limitKnown = typeof limit === 'number' && Number.isInteger(limit) && limit >= 0;
-  const durationsKnown = wellFormed.every(activity => activity.durationMinutes != null);
-  if (limitKnown && durationsKnown && wellFormed.length > 0) {
-    const minutes = new Map<string, number>();
+  const limit = resolvedDailyLimit(constraints);
+  const unrestricted = limit == null && availabilityIssues.length === 0 && availability?.workload.status === 'UNRESTRICTED';
+  let unknownRecoveryLoad = false;
+  let overload = false;
+  if (limit != null) {
+    const loads = new Map<string, { knownMinutes: number; unknownActivities: number }>();
     for (const activity of wellFormed) {
-      minutes.set(activity.date, (minutes.get(activity.date) ?? 0) + (activity.durationMinutes as number));
+      if (!stepById.has(activity.stepId)) continue;
+      addLoad(activity.date, activityMinutes(activity, stepById));
     }
-    for (const [date, total] of [...minutes.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-      if (total > (limit as number)) {
+    for (const occurrence of snapshot.occurrences) {
+      if (!occupiesWorkload(occurrence.stepId, occurrence.date, occurrence.status, plannedByStep)) continue;
+      addLoad(occurrence.date, stepMinutes(stepById.get(occurrence.stepId)?.taskDurationMinutes));
+    }
+    for (const [date, load] of [...loads].sort(([left], [right]) => left.localeCompare(right))) {
+      // A scheduled or assigned activity requires at least one minute.
+      const lowerBound = load.knownMinutes + load.unknownActivities;
+      if (lowerBound > limit) {
+        overload = true;
         violations.push({
           code: 'WORKLOAD_EXCEEDED',
           path: `dates/${date}`,
-          message: `${date} proposes ${total} minutes, above the explicit daily limit of ${limit}.`,
+          message: `${date} requires at least ${lowerBound} minutes, above the explicit daily limit of ${limit}.`,
         });
       }
+      if (load.unknownActivities > 0 && recoveryDates.has(date)) unknownRecoveryLoad = true;
+    }
+
+    function addLoad(date: string, minutes: number | null) {
+      const load = loads.get(date) ?? { knownMinutes: 0, unknownActivities: 0 };
+      if (minutes == null) load.unknownActivities += 1;
+      else load.knownMinutes += minutes;
+      loads.set(date, load);
     }
   }
 
   const referenced = new Set(wellFormed.map(activity => activity.stepId));
-  const ambiguous = [...referenced].filter(stepId => {
-    const step = stepById.get(stepId);
-    return step != null && step.occurrenceStatus !== 'scheduled';
-  });
+  const scheduleSteps = required === undefined ? snapshot.steps.filter(step => referenced.has(step.id)) : snapshot.steps;
+  const ambiguous = scheduleSteps.filter(step => step.occurrenceStatus !== 'scheduled').map(step => step.id);
+  const durationMismatch = violations.some(item => item.code === 'DURATION_MISMATCH');
+  const stepDurationCheck: VerificationCheck | null = durationMismatch
+    ? { code: 'STEP_DURATION', status: 'FAIL', message: 'An activity duration does not match the step duration.' }
+    : wellFormed.some(activity => stepMinutes(stepById.get(activity.stepId)?.taskDurationMinutes) != null)
+      ? { code: 'STEP_DURATION', status: 'PASS', message: 'Activities with confirmed step durations use those durations.' }
+      : null;
+  const availabilityCheck: VerificationCheck | null =
+    availability === undefined
+      ? null
+      : availability === null
+        ? { code: 'AVAILABILITY', status: 'NOT_EVALUATED', message: 'Availability was not specified.' }
+        : availabilityIssues.length > 0
+          ? { code: 'AVAILABILITY', status: 'NOT_EVALUATED', message: 'Availability is not a valid explicit statement.' }
+          : {
+              code: 'AVAILABILITY',
+              status: violations.some(item => item.code === 'UNAVAILABLE_DATE') ? 'FAIL' : 'PASS',
+              message: violations.some(item => item.code === 'UNAVAILABLE_DATE')
+                ? 'A new activity falls on an unavailable weekday or date.'
+                : availability.unavailableWeekdays.length === 0 && availability.unavailableDates.length === 0
+                  ? 'Availability explicitly blocks no weekday or date.'
+                  : 'New activities avoid the unavailable weekdays and dates.',
+            };
+  const requiredCheck: VerificationCheck | null =
+    required === undefined
+      ? null
+      : required === null
+        ? { code: 'REQUIRED_RECOVERY', status: 'NOT_EVALUATED', message: 'Required recovery was not specified.' }
+        : {
+            code: 'REQUIRED_RECOVERY',
+            status: violations.some(item => item.code === 'REQUIRED_MISSING' || item.code === 'REQUIRED_DUPLICATE') ? 'FAIL' : 'PASS',
+            message: violations.some(item => item.code === 'REQUIRED_MISSING')
+              ? 'A required missed occurrence has no recovery activity.'
+              : violations.some(item => item.code === 'REQUIRED_DUPLICATE')
+                ? 'Required recovery contains a duplicate or an extra activity.'
+                : required.length === 0
+                  ? 'No recovery activity is required.'
+                  : 'Each required miss has one recovery activity.',
+          };
 
   const shapeFailed = violations.some(item =>
     item.code === 'GOAL_MISMATCH' ||
@@ -355,11 +507,11 @@ export function verifyRecoveryPlan(
           status: 'NOT_EVALUATED',
           message: 'This goal has no deadline, so the deadline check cannot be completed.',
         },
-    wellFormed.length < 2
+    wellFormed.length === 0
       ? {
           code: 'TIME_CONFLICT',
           status: 'PASS',
-          message: 'Fewer than two activities, so no pair can overlap.',
+          message: 'The plan has no activities, so there is no time overlap.',
         }
       : slotsKnown
         ? {
@@ -372,27 +524,21 @@ export function verifyRecoveryPlan(
         : {
             code: 'TIME_CONFLICT',
             status: 'NOT_EVALUATED',
-            message: 'At least one activity has no startMinuteOfDay or durationMinutes, so overlap cannot be judged.',
+            message: 'A startMinuteOfDay or durationMinutes is missing, so overlap is not judged. Date checks stay separate.',
           },
-    !limitKnown
-      ? {
-          code: 'WORKLOAD',
-          status: 'NOT_EVALUATED',
-          message: 'No explicit non-negative integer dailyWorkloadLimitMinutes was supplied.',
-        }
-      : !durationsKnown
-        ? {
-            code: 'WORKLOAD',
-            status: 'NOT_EVALUATED',
-            message: 'The daily limit is present, but at least one activity has no durationMinutes.',
-          }
-        : {
-            code: 'WORKLOAD',
-            status: violations.some(item => item.code === 'WORKLOAD_EXCEEDED') ? 'FAIL' : 'PASS',
-            message: violations.some(item => item.code === 'WORKLOAD_EXCEEDED')
-              ? 'A date exceeds the explicit daily minute limit.'
-              : `Each date is within ${limit} minutes.`,
-          },
+    {
+      code: 'WORKLOAD',
+      status: overload ? 'FAIL' : unknownRecoveryLoad || (limit == null && !unrestricted) ? 'NOT_EVALUATED' : 'PASS',
+      message: overload
+        ? 'A date exceeds the explicit daily minute limit.'
+        : unknownRecoveryLoad
+          ? 'An activity on a recovery date has no durationMinutes to verify.'
+          : unrestricted
+            ? 'The user explicitly specified unrestricted workload.'
+            : limit == null
+              ? 'No explicit non-negative integer dailyWorkloadLimitMinutes was supplied.'
+              : `Recovery dates are within ${limit} minutes, with no proven overload elsewhere.`,
+    },
     ambiguous.length > 0
       ? {
           code: 'SCHEDULE_KNOWN',
@@ -402,21 +548,82 @@ export function verifyRecoveryPlan(
       : {
           code: 'SCHEDULE_KNOWN',
           status: 'PASS',
-          message: 'Every referenced step has a definite schedule, or the plan references none.',
+          message: required === undefined
+            ? 'Every referenced step has a definite schedule, or the plan references none.'
+            : 'Every step on the goal has a definite schedule.',
         },
+    ...[stepDurationCheck, availabilityCheck, requiredCheck].filter((check): check is VerificationCheck => check != null),
   ];
 
   const notEvaluated = checks.filter(check => check.status === 'NOT_EVALUATED');
   const failed = checks.some(check => check.status === 'FAIL') || violations.length > 0;
   const verdict = failed ? 'FAIL' : notEvaluated.length > 0 ? 'UNKNOWN' : 'PASS';
+  const dateViolations = violations.filter(item => item.code !== 'TIME_CONFLICT' && item.code !== 'TIME_SLOT_OUT_OF_DAY');
+  const timeViolations = violations.filter(item => item.code === 'TIME_CONFLICT' || item.code === 'TIME_SLOT_OUT_OF_DAY');
+  const dateVerdict = rollup(checks.filter(check => check.code !== 'TIME_CONFLICT'), dateViolations);
+  const timeVerdict = rollup(checks.filter(check => check.code === 'TIME_CONFLICT'), timeViolations);
 
   return {
     verdict,
+    dateVerdict,
+    timeVerdict,
     progressMeaning: 'self_report_not_verified_achievement',
     checks,
     violations,
     notEvaluated,
   };
+}
+
+function rollup(checks: VerificationCheck[], violations: VerificationViolation[]): 'PASS' | 'FAIL' | 'UNKNOWN' {
+  if (checks.some(check => check.status === 'FAIL') || violations.length > 0) return 'FAIL';
+  if (checks.some(check => check.status === 'NOT_EVALUATED')) return 'UNKNOWN';
+  return 'PASS';
+}
+
+function resolvedDailyLimit(constraints: RecoveryConstraints): number | null {
+  const stated = nonNegativeInt(constraints.dailyWorkloadLimitMinutes);
+  const workload = constraints.availability?.workload;
+  if (workload?.status !== 'LIMITED') return stated;
+  const cap = nonNegativeInt(workload.minutes);
+  if (stated == null) return cap;
+  if (cap == null) return stated;
+  return Math.min(stated, cap);
+}
+
+function nonNegativeInt(value: number | null | undefined): number | null {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) return null;
+  return value;
+}
+
+function stepMinutes(value: number | null | undefined): number | null {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value <= 0) return null;
+  return value;
+}
+
+function activityMinutes(
+  activity: WellFormedActivity,
+  stepById: Map<string, ProgressSnapshot['steps'][number]>
+): number | null {
+  return stepMinutes(stepById.get(activity.stepId)?.taskDurationMinutes) ?? activity.durationMinutes;
+}
+
+function occupiesWorkload(
+  stepId: string,
+  date: string,
+  status: string,
+  plannedByStep: Map<string, Set<string>>
+): boolean {
+  if (status !== 'DONE' && status !== 'TODO' && status !== 'FUTURE') return false;
+  if (plannedByStep.get(stepId)?.has(date)) return false;
+  return status === 'DONE' || !plannedByStep.has(stepId);
+}
+
+function dateBlocked(date: string, availability: UserAvailability): boolean {
+  if (availability.unavailableDates.includes(date)) return true;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!match) return false;
+  const weekday = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))).getUTCDay();
+  return availability.unavailableWeekdays.includes(weekday);
 }
 
 function isPreservedDone(snapshot: ProgressSnapshot, stepId: string, date: string): boolean {

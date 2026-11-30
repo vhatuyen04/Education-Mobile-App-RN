@@ -8,6 +8,7 @@ import { GoalDetailScreen } from '../screens/GoalDetailScreen';
 import { StepDetailScreen } from '../screens/StepDetailScreen';
 import { TodayDetailsScreen } from '../screens/TodayDetailsScreen';
 import { ScheduleWeekScreen } from '../screens/ScheduleWeekScreen';
+import { EventDetailScreen } from '../screens/EventDetailScreen';
 import { AiGoalRecommendationScreen } from '../screens/AiGoalRecommendationScreen';
 import { NotificationListScreen } from '../screens/NotificationListScreen';
 import { NotificationSettingsScreen } from '../screens/NotificationSettingsScreen';
@@ -42,6 +43,7 @@ export function RootStack() {
           <Stack.Screen name="StepDetail" component={StepDetailScreen} options={{ title: 'Step', headerShown: false }} />
           <Stack.Screen name="TodayDetails" component={TodayDetailsScreen} options={{ title: 'Details', headerShown: false }} />
           <Stack.Screen name="ScheduleWeek" component={ScheduleWeekScreen} options={{ title: 'Modify schedule', headerShown: false }} />
+          <Stack.Screen name="EventDetail" component={EventDetailScreen} options={{ title: 'Event details', headerShown: false }} />
           <Stack.Screen name="NotificationList" component={NotificationListScreen} options={{ title: 'Notifications', headerShown: false }} />
           <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} options={{ title: 'Notification settings' }} />
           <Stack.Screen name="GoalsDetails" component={GoalsDetailsScreen} options={{ title: 'Goals details' }} />

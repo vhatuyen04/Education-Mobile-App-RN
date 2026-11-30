@@ -1,0 +1,170 @@
+{
+  "experimentId": "phase3e-llm-v8-gpt-5.4",
+  "recordedAt": "2026-11-28T04:54:14.660Z",
+  "promptVersion": "tdk-recovery-prompt-v8",
+  "provider": "openai",
+  "model": "gpt-5.4",
+  "reasoningEffort": "medium",
+  "temperature": null,
+  "jsonObject": true,
+  "maxOutputTokens": 16000,
+  "requestsPerScenario": 1,
+  "repairOrRetry": false,
+  "scenarios": 30,
+  "modelCalls": 29,
+  "feasibilityMatches": 17,
+  "feasibilityDenominator": 30,
+  "labelled": 30,
+  "unlabelled": [],
+  "discrepancies": [
+    {
+      "scenarioId": "daily-feasible",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "daily-approaching-deadline",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "conflicting-schedule",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "UNKNOWN",
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "unavailable-saturday",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "unavailable-specific-dates",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "blocked-weekday-and-date",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "limit-30-separate-days",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "limit-50-shared-day",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "mixed-existing-room",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "mixed-durations-two-steps",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "backtrack-mixed-load",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "missing-workload-limit",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "ambiguous-explicit-empty",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "UNKNOWN",
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    }
+  ],
+  "verifier": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 2,
+    "notRun": 25
+  },
+  "rawCoverage": {
+    "covered": 3,
+    "required": 43,
+    "percentage": 0.06976744186046512
+  },
+  "verifiedCoverage": {
+    "covered": 3,
+    "required": 43,
+    "percentage": 0.06976744186046512
+  },
+  "maxPlanningRuntimeMs": 7592.277,
+  "planningRuntimeMs": 111899.939,
+  "wallClockMs": 111913.17,
+  "inputTokens": 35871,
+  "outputTokens": 8902,
+  "reasoningTokens": 8099,
+  "tokensUnavailable": [
+    "deadline-already-past"
+  ],
+  "reasoningTokensUnavailable": [
+    "deadline-already-past"
+  ],
+  "estimatedCostUsd": null,
+  "invalidResponses": [],
+  "apiErrors": [],
+  "constraintViolations": []
+}

@@ -1,12 +1,24 @@
 /**
- * Structural parse only. Semantic problems (unknown steps, past dates,
- * duplicates, workload) are left to verifyRecoveryPlan. Invalid activities
- * are not dropped or replaced.
+ * Structural parse of recovery assignments. Unknown ids are checked when the
+ * assignments are merged. Invalid assignments are not dropped or rewritten.
  */
 
-import type { RecoveryActivity, RecoveryPlan } from '../../goals/verifyRecoveryPlan.js';
+export type PlanFeasibility = 'FEASIBLE' | 'INFEASIBLE' | 'NOT_EVALUABLE';
 
-export type PlanParseResult = { ok: true; plan: RecoveryPlan } | { ok: false; errors: string[] };
+export type RecoveryAssignment = {
+  stepId: string;
+  missedDate: string;
+  recoveryDate: string;
+};
+
+export type ItemAssignment = {
+  itemId: string;
+  recoveryDate: string;
+};
+
+export type PlanParseResult =
+  | { ok: true; feasibility: PlanFeasibility; assignments: ItemAssignment[] }
+  | { ok: false; errors: string[] };
 
 export function parseRecoveryPlan(raw: string): PlanParseResult {
   let value: unknown;
@@ -18,40 +30,60 @@ export function parseRecoveryPlan(raw: string): PlanParseResult {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return { ok: false, errors: ['plan_not_object'] };
   const row = value as Record<string, unknown>;
   const errors: string[] = [];
-  if (typeof row.goalId !== 'string' || row.goalId.trim() === '') errors.push('missing_goal_id');
-  if (!Array.isArray(row.activities)) errors.push('missing_activities');
-  if (errors.length > 0 || !Array.isArray(row.activities) || typeof row.goalId !== 'string') return { ok: false, errors };
+  const feasibility = row.feasibility;
+  if (feasibility !== 'FEASIBLE' && feasibility !== 'INFEASIBLE' && feasibility !== 'NOT_EVALUABLE') errors.push('invalid_feasibility');
+  if (!Array.isArray(row.assignments)) errors.push('missing_assignments');
+  if (errors.length > 0 || !Array.isArray(row.assignments)) return { ok: false, errors };
 
-  const activities: RecoveryActivity[] = [];
-  row.activities.forEach((item, index) => {
-    const prefix = `activities[${index}]`;
+  const assignments: ItemAssignment[] = [];
+  const seen = new Set<string>();
+  row.assignments.forEach((item, index) => {
+    const prefix = `assignments[${index}]`;
     if (!item || typeof item !== 'object' || Array.isArray(item)) {
       errors.push(`${prefix}_not_object`);
       return;
     }
-    const activity = item as Record<string, unknown>;
-    const activityId = typeof activity.activityId === 'string' ? activity.activityId.trim() : '';
-    const stepId = typeof activity.stepId === 'string' ? activity.stepId.trim() : '';
-    if (!activityId) errors.push(`${prefix}.activityId`);
-    if (!stepId) errors.push(`${prefix}.stepId`);
-    if (typeof activity.date !== 'string') errors.push(`${prefix}.date`);
-    if (!isOptionalNumber(activity.durationMinutes)) errors.push(`${prefix}.durationMinutes`);
-    if (!isOptionalNumber(activity.startMinuteOfDay)) errors.push(`${prefix}.startMinuteOfDay`);
+    const assignment = item as Record<string, unknown>;
+    const itemId = typeof assignment.itemId === 'string' ? assignment.itemId.trim() : '';
+    const recoveryDate = typeof assignment.recoveryDate === 'string' ? assignment.recoveryDate : '';
+    if (!itemId) errors.push(`${prefix}.itemId`);
+    if (!isCivilDate(recoveryDate)) errors.push(`${prefix}.recoveryDate`);
     if (errors.some(error => error.startsWith(prefix))) return;
-    activities.push({
-      activityId,
-      stepId,
-      date: activity.date as string,
-      ...(activity.durationMinutes == null ? {} : { durationMinutes: activity.durationMinutes as number }),
-      ...(activity.startMinuteOfDay == null ? {} : { startMinuteOfDay: activity.startMinuteOfDay as number }),
-    });
+    if (seen.has(itemId)) {
+      errors.push(`${prefix}.duplicate`);
+      return;
+    }
+    seen.add(itemId);
+    assignments.push({ itemId, recoveryDate });
   });
   if (errors.length > 0) return { ok: false, errors };
-  return { ok: true, plan: { goalId: row.goalId.trim(), activities } };
+  return { ok: true, feasibility: feasibility as PlanFeasibility, assignments };
 }
 
-function isOptionalNumber(value: unknown): boolean {
-  return value == null || (typeof value === 'number' && Number.isFinite(value));
+export function mapRecoveryItems(
+  required: Array<{ stepId: string; missedDate: string }>,
+  assignments: ItemAssignment[]
+): { ok: true; assignments: RecoveryAssignment[] } | { ok: false; errors: string[] } {
+  const byId = new Map(required.map((item, index) => [`R${index + 1}`, item]));
+  const errors: string[] = [];
+  const mapped: RecoveryAssignment[] = [];
+  for (const assignment of assignments) {
+    const item = byId.get(assignment.itemId);
+    if (!item) errors.push(`unknown_item:${assignment.itemId}`);
+    else mapped.push({ stepId: item.stepId, missedDate: item.missedDate, recoveryDate: assignment.recoveryDate });
+  }
+  if (errors.length > 0) return { ok: false, errors };
+  return { ok: true, assignments: mapped };
+}
+
+function isCivilDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 }
 
 function extractJsonObject(raw: string): string {

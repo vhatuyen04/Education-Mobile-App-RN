@@ -1,0 +1,134 @@
+{
+  "experimentId": "phase3e-llm-gpt-5.4",
+  "recordedAt": "2026-11-28T04:44:59.906Z",
+  "promptVersion": "tdk-recovery-prompt-v7",
+  "provider": "openai",
+  "model": "gpt-5.4",
+  "reasoningEffort": "medium",
+  "temperature": 0,
+  "jsonObject": true,
+  "maxCompletionTokens": 16000,
+  "requestsPerScenario": 1,
+  "repairOrRetry": false,
+  "scenarios": 30,
+  "modelCalls": 29,
+  "feasibilityMatches": 26,
+  "feasibilityDenominator": 30,
+  "labelled": 30,
+  "unlabelled": [],
+  "discrepancies": [
+    {
+      "scenarioId": "ambiguous-weekly",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "UNKNOWN",
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "conflicting-schedule",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "UNKNOWN",
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "one-day-two-recoveries",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "DUPLICATE_OCCURRENCE",
+        "REQUIRED_MISSING"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "ambiguous-explicit-empty",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "UNKNOWN",
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    }
+  ],
+  "verifier": {
+    "PASS": 11,
+    "FAIL": 6,
+    "UNKNOWN": 3,
+    "notRun": 10
+  },
+  "rawCoverage": {
+    "covered": 28,
+    "required": 43,
+    "percentage": 0.6511627906976745
+  },
+  "verifiedCoverage": {
+    "covered": 18,
+    "required": 43,
+    "percentage": 0.4186046511627907
+  },
+  "maxPlanningRuntimeMs": 12411.42,
+  "planningRuntimeMs": 133545.754,
+  "wallClockMs": 133632.17,
+  "inputTokens": 36352,
+  "outputTokens": 10595,
+  "reasoningTokens": 9062,
+  "tokensUnavailable": [
+    "deadline-already-past"
+  ],
+  "reasoningTokensUnavailable": [
+    "deadline-already-past"
+  ],
+  "estimatedCostUsd": null,
+  "invalidResponses": [],
+  "apiErrors": [],
+  "constraintViolations": [
+    {
+      "scenarioId": "daily-feasible",
+      "violationCodes": [
+        "DUPLICATE_OCCURRENCE",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "daily-approaching-deadline",
+      "violationCodes": [
+        "DUPLICATE_OCCURRENCE",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "daily-deadline-too-tight",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "mixed-schedules-mixed-durations",
+      "violationCodes": [
+        "DUPLICATE_OCCURRENCE",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "one-day-two-recoveries",
+      "violationCodes": [
+        "DUPLICATE_OCCURRENCE",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "partial-step-duration",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    }
+  ]
+}

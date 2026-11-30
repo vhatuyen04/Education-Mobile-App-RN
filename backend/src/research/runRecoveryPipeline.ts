@@ -10,6 +10,7 @@
 
 import { type ProgressSnapshot } from '../goals/progressSnapshot.js';
 import { verifyRecoveryPlan } from '../goals/verifyRecoveryPlan.js';
+import { dateLevelRecord } from './experiment/experimentRunner.js';
 import { buildFixtureProgressSnapshot } from './buildFixtureSnapshot.js';
 import {
   PIPELINE_AS_OF,
@@ -140,12 +141,13 @@ export function runRecoveryPipeline(): PipelineReport {
       };
     }
     const result = verifyRecoveryPlan(found.snapshot, scenario.plan, scenario.constraints);
-    const actualViolationCodes = result.violations.map(item => item.code);
-    const actualNotEvaluated = result.notEvaluated.map(item => item.code);
+    const dated = dateLevelRecord(result);
+    const actualViolationCodes = dated.violationCodes;
+    const actualNotEvaluated = dated.notEvaluated;
     const recoversMissedWork = planRecoversMissedWork(found.snapshot, scenario.plan);
     const mismatches: string[] = [];
-    if (result.verdict !== scenario.expectedVerdict) {
-      mismatches.push(`verdict ${result.verdict} != expected ${scenario.expectedVerdict}`);
+    if (dated.verdict !== scenario.expectedVerdict) {
+      mismatches.push(`verdict ${dated.verdict} != expected ${scenario.expectedVerdict}`);
     }
     if (codesKey(actualViolationCodes) !== codesKey(scenario.expectedViolationCodes)) {
       mismatches.push(
@@ -165,7 +167,7 @@ export function runRecoveryPipeline(): PipelineReport {
         `missed-work recovery ${recoversMissedWork} != expected ${scenario.expectRecoversMissedWork}`
       );
     }
-    if (result.verdict === 'UNKNOWN' && scenario.expectedVerdict === 'PASS') {
+    if (dated.verdict === 'UNKNOWN' && scenario.expectedVerdict === 'PASS') {
       mismatches.push('UNKNOWN was compared as if it were PASS');
     }
     return {
@@ -174,7 +176,7 @@ export function runRecoveryPipeline(): PipelineReport {
       goalId: scenario.goalId,
       title: found.fixture.goal.title,
       expectedVerdict: scenario.expectedVerdict,
-      actualVerdict: result.verdict,
+      actualVerdict: dated.verdict,
       expectedViolationCodes: scenario.expectedViolationCodes,
       actualViolationCodes,
       expectedNotEvaluated: scenario.expectedNotEvaluated,

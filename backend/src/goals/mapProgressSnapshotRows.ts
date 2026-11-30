@@ -38,6 +38,7 @@ export type StoredStepRow = {
   repeatMonth: number | null;
   repeatDays?: number[] | null;
   customDates?: string[] | null;
+  durationMinutes?: number | null;
   createdAt?: Date | null;
   archivedAt?: Date | null;
   effectiveFrom?: Date | null;
@@ -78,6 +79,7 @@ export function mapStoredGoalToSnapshotInput(input: {
       repeatMonth: step.repeatMonth,
       ...(step.repeatDays && step.repeatDays.length ? { repeatDays: [...step.repeatDays] } : {}),
       ...(step.customDates && step.customDates.length ? { customDates: [...step.customDates] } : {}),
+      durationMinutes: step.durationMinutes ?? null,
       createdAt: step.createdAt ? civilDateInTimeZone(step.createdAt, timeZone) : null,
       ...(step.effectiveFrom ? { effectiveFrom: storedInstantCivilDate(step.effectiveFrom, timeZone) } : {}),
       ...(step.effectiveUntil ? { effectiveUntil: storedInstantCivilDate(step.effectiveUntil, timeZone) } : {}),

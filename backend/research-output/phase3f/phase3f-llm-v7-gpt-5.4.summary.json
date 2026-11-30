@@ -1,0 +1,101 @@
+{
+  "experimentId": "phase3f-llm-v7-gpt-5.4",
+  "recordedAt": "2026-11-28T05:14:08.060Z",
+  "promptVersion": "tdk-recovery-prompt-v7",
+  "model": "gpt-5.4",
+  "reasoningEffort": "medium",
+  "temperature": null,
+  "requestsPerScenario": 1,
+  "repairOrRetry": false,
+  "scenarios": 12,
+  "modelCalls": 12,
+  "feasibilityMatches": 11,
+  "feasibilityDenominator": 12,
+  "verifier": {
+    "PASS": 8,
+    "FAIL": 4,
+    "UNKNOWN": 0,
+    "notRun": 0
+  },
+  "rawCoverage": {
+    "covered": 270,
+    "required": 308,
+    "percentage": 0.8766233766233766
+  },
+  "verifiedCoverage": {
+    "covered": 202,
+    "required": 308,
+    "percentage": 0.6558441558441559
+  },
+  "planningRuntimeMs": 139216.532,
+  "maxPlanningRuntimeMs": 25322.968,
+  "inputTokens": 84896,
+  "outputTokens": 14478,
+  "reasoningTokens": 6314,
+  "tokensUnavailable": [],
+  "estimatedCostUsd": null,
+  "ruleSearchFailed": [
+    {
+      "scenarioId": "overflow-28",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ],
+      "infeasibilityClaimIsProof": false
+    },
+    {
+      "scenarioId": "halfcap-48",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ],
+      "infeasibilityClaimIsProof": false
+    }
+  ],
+  "discrepancies": [
+    {
+      "scenarioId": "pigeon-20",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "parseErrors": []
+    }
+  ]
+}

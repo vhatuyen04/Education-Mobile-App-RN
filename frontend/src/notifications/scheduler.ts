@@ -5,6 +5,8 @@ import { Platform } from 'react-native';
 
 import * as authApi from '../api/auth';
 import { civilLabel, deviceCivilDate, localReminderInstant, nextReminderOccurrence, occurrenceIsOnOrBeforeGoalDue } from '../utils/recurrence';
+import { eventOccurrences, eventReminderIdentity } from '../utils/eventOccurrences';
+import { appendInbox, rememberUnseen, getInbox } from './inbox';
 
 function laterDeviceCivil(goalCreatedAt?: string | null, stepCreatedAt?: string | null): string | null {
   const labels = [goalCreatedAt, stepCreatedAt]
@@ -14,7 +16,6 @@ function laterDeviceCivil(goalCreatedAt?: string | null, stepCreatedAt?: string 
   if (!labels.length) return null;
   return labels.sort()[labels.length - 1];
 }
-import { appendInbox, rememberUnseen, getInbox } from './inbox';
 
 type CompoundBefore = { days?: number; hours?: number; minutes?: number };
 
@@ -297,17 +298,19 @@ export async function autoScheduleRemindersFromDashboard(dash: authApi.Dashboard
       const id = String(event?.id ?? '');
       const title = String(event?.title ?? '');
       const start = new Date(String(event?.startAt ?? ''));
-      if (!id || !title || eventSeen.has(id) || Number.isNaN(start.getTime())) continue;
-      eventSeen.add(id);
+      const occurrenceDate = String((event as { occurrenceDate?: string | null }).occurrenceDate ?? '');
+      const identity = eventReminderIdentity(id, occurrenceDate || start.toISOString());
+      if (!id || !title || eventSeen.has(identity) || Number.isNaN(start.getTime())) continue;
+      eventSeen.add(identity);
       const fireAt = start.getTime() - compoundToMs(eventBefore);
       reminders.push(makeReminder({
         kind: 'event',
-        entityId: id,
+        entityId: identity,
         fireAt,
         title: 'Upcoming event',
         body: `${eventAnn}: ${title}`,
         ownerUserId,
-        extra: { eventId: id },
+        extra: { eventId: id, occurrenceDate: occurrenceDate || null },
       }));
     }
     if (dash?.nextGoal?.dueAt) {
@@ -365,9 +368,36 @@ export async function autoScheduleRemindersForSignedInUser(opts?: { minIntervalM
     const dash = await authApi.getDashboard(token);
     const horizon = new Date(now + HORIZON_MS);
     const [eventResp, goalResp] = await Promise.all([
-      authApi.listEvents(token, { from: new Date(now).toISOString(), to: horizon.toISOString() }).catch(() => ({ events: [] as authApi.EventItem[] })),
+      authApi.listEvents(token, { view: 'definitions' }).catch(() => null),
       authApi.listGoals(token).catch(() => ({ goals: [] as authApi.GoalItem[] })),
     ]);
+    const fromCivil = deviceCivilDate(new Date(now - LOOKBACK_MS));
+    const toCivil = deviceCivilDate(horizon);
+    const generatedEvents = eventResp
+      ? eventResp.events.flatMap(event => {
+          if (!event.startDate || !event.endDate || !event.startTime || !event.endTime) return [];
+          return eventOccurrences({
+            id: event.id,
+            title: event.title,
+            startDate: event.startDate,
+            endDate: event.endDate,
+            startTime: event.startTime,
+            endTime: event.endTime,
+            repeat: event.repeat,
+            repeatDay: event.repeatDay,
+            repeatMonth: event.repeatMonth,
+            repeatDays: event.repeatDays,
+            customDates: event.customDates,
+            excludedDates: event.excludedDates,
+          }, fromCivil, toCivil).map(item => ({
+            ...event,
+            occurrenceDate: item.date,
+            startAt: item.startAt,
+            endAt: item.endAt,
+            seriesId: event.id,
+          }));
+        })
+      : null;
     const activeGoals = (goalResp.goals ?? [])
       .filter(goal => !goal.completed && !goal.failedAt && !goal.deletedAt)
       .slice(0, 20);
@@ -377,8 +407,10 @@ export async function autoScheduleRemindersForSignedInUser(opts?: { minIntervalM
     );
     const merged: authApi.DashboardResponse = {
       ...dash,
-      todayEvents: eventResp.events?.length ? eventResp.events : dash.todayEvents,
-      nextEvent: dash.nextEvent,
+      todayEvents: generatedEvents ?? dash.todayEvents,
+      nextEvent: generatedEvents
+        ? generatedEvents.find(event => new Date(event.startAt).getTime() >= Date.now()) ?? null
+        : dash.nextEvent,
       todaySteps: stepGroups.flatMap(({ goal, steps }) =>
         steps.filter(step => !step.archivedAt).map(step => {
           const conflicting = !!step.dueAt && !!(step.repeat && step.repeat.trim());

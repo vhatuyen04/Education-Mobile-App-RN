@@ -60,6 +60,7 @@ model User {
 
   goals            Goal[]
   events           Event[]
+  eventArchives    EventArchive[]
   smartGoalProofAttempts SmartGoalProofAttempt[]
   scoreHistoryPoints     ScoreHistoryPoint[]
   notifications         UserNotification[]
@@ -231,9 +232,19 @@ model Event {
   id            String   @id @default(uuid())
   userId        String
   title         String
+  description   String?
+  startDate     DateTime?
+  endDate       DateTime?
+  startTime     String?
+  endTime       String?
+  repeat        String?
+  repeatDay     Int?
+  repeatMonth   Int?
+  repeatDays    Int[]    @default([])
+  customDates   String[] @default([])
+  excludedDates String[] @default([])
   startAt       DateTime
   endAt         DateTime?
-  repeat        String?
   seriesId      String?
   seriesStartAt DateTime?
   seriesEndAt   DateTime?
@@ -245,4 +256,19 @@ model Event {
   @@index([userId])
   @@index([userId, startAt])
   @@index([userId, seriesId])
+}
+
+// Original materialised rows kept when a series is collapsed into one definition.
+model EventArchive {
+  id        String   @id @default(uuid())
+  userId    String
+  sourceId  String
+  payload   Json
+  reason    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([sourceId])
 }

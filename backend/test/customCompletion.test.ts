@@ -134,7 +134,7 @@ function user(): UserRow {
     academyScore: 0,
     entertainmentScore: 0,
     goalStreakDays: 4,
-    lastGoalCompletedAt: new Date('2026-01-01T00:00:00.000Z'),
+    lastGoalCompletedAt: new Date('2026-01-01T12:00:00.000Z'),
   };
 }
 

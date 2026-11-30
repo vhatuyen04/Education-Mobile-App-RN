@@ -45,20 +45,30 @@ export function redactSecrets(text: string, secret?: string): string {
 
 export const LLM_TEMPERATURE = 0;
 export const LLM_MAX_OUTPUT_TOKENS = 2000;
+export const LLM_REASONING_MAX_COMPLETION_TOKENS = 16000;
+export type ReasoningEffort = 'none' | 'minimal' | 'low' | 'medium' | 'high' | 'xhigh';
+
+export function usesCompletionTokenLimit(model: string): boolean {
+  const id = model.trim().toLowerCase();
+  return /^gpt-[5-9](?:[.-]|$)/.test(id) || /^o[0-9](?:[.-]|$)/.test(id);
+}
 
 export function createOpenAiRecoveryClient(options: {
   apiKey: string;
   model?: string;
+  reasoningEffort?: ReasoningEffort;
   fetchImpl?: typeof fetch;
 }): LlmClient {
   const apiKey = options.apiKey.trim();
   if (!apiKey) throw new LlmProviderError('Missing OpenAI API key');
   const model = options.model?.trim() || 'gpt-4o-mini';
+  const reasoning = usesCompletionTokenLimit(model);
   const fetchImpl = options.fetchImpl ?? fetch;
   return {
     provider: 'openai',
     model,
     async complete(request) {
+      const tokenBudget = reasoning ? Math.max(request.maxOutputTokens, LLM_REASONING_MAX_COMPLETION_TOKENS) : request.maxOutputTokens;
       let response: Response;
       try {
         response = await fetchImpl('https://api.openai.com/v1/chat/completions', {
@@ -69,12 +79,12 @@ export function createOpenAiRecoveryClient(options: {
           },
           body: JSON.stringify({
             model,
-            temperature: request.temperature,
-            max_tokens: request.maxOutputTokens,
+            ...(reasoning ? {} : { temperature: request.temperature }),
+            ...(reasoning ? { max_completion_tokens: tokenBudget, reasoning_effort: options.reasoningEffort ?? 'medium' } : { max_tokens: tokenBudget }),
             ...(request.jsonObject ? { response_format: { type: 'json_object' } } : {}),
             messages: request.messages,
           }),
-          signal: AbortSignal.timeout(45000),
+          signal: AbortSignal.timeout(reasoning ? 120000 : 45000),
         });
       } catch (error) {
         const message = error instanceof Error ? error.message : 'OpenAI request failed';

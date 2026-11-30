@@ -1,0 +1,391 @@
+{
+  "experimentId": "phase3e-llm-v2",
+  "recordedAt": "2026-11-28T04:07:09.027Z",
+  "promptVersion": "tdk-recovery-prompt-v5",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "temperature": 0,
+  "jsonObject": true,
+  "maxOutputTokens": 2000,
+  "requestsPerScenario": 1,
+  "repairOrRetry": false,
+  "scenarios": 30,
+  "modelCalls": 29,
+  "feasibilityMatches": 23,
+  "labelled": 30,
+  "unlabelled": [],
+  "discrepancies": [
+    {
+      "scenarioId": "daily-infeasible-workload",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "NOT_EVALUABLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "REQUIRED_MISSING",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "daily-deadline-too-tight",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "REQUIRED_MISSING"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "monthly-infeasible-workload",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "NOT_EVALUABLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "unavailable-specific-dates",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "INFEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "existing-only-day-exceeds",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "WORKLOAD_EXCEEDED"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "duration-exceeds-limit",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "NOT_EVALUABLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "one-day-two-recoveries",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "REQUIRED_MISSING"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    }
+  ],
+  "verifier": {
+    "PASS": 0,
+    "FAIL": 26,
+    "UNKNOWN": 3,
+    "notRun": 1
+  },
+  "rawCoverage": {
+    "covered": 27,
+    "required": 43,
+    "percentage": 0.627906976744186
+  },
+  "verifiedCoverage": {
+    "covered": 0,
+    "required": 43,
+    "percentage": 0
+  },
+  "maxPlanningRuntimeMs": 5771.871,
+  "planningRuntimeMs": 52128.399,
+  "wallClockMs": 52214.241,
+  "inputTokens": 45819,
+  "outputTokens": 2442,
+  "tokensUnavailable": [
+    "deadline-already-past"
+  ],
+  "estimatedCostUsd": null,
+  "invalidResponses": [],
+  "apiErrors": [],
+  "constraintViolations": [
+    {
+      "scenarioId": "daily-feasible",
+      "violationCodes": [
+        "DUPLICATE_ACTIVITY",
+        "DUPLICATE_ACTIVITY",
+        "DUPLICATE_ACTIVITY",
+        "DUPLICATE_ACTIVITY",
+        "DUPLICATE_ACTIVITY",
+        "DUPLICATE_ACTIVITY",
+        "DUPLICATE_ACTIVITY",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "daily-infeasible-workload",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "REQUIRED_MISSING",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "daily-missing-duration",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "daily-approaching-deadline",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "daily-deadline-too-tight",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "weekly-many-days",
+      "violationCodes": [
+        "DUPLICATE_ACTIVITY",
+        "DUPLICATE_ACTIVITY",
+        "DUPLICATE_ACTIVITY",
+        "DONE_DROPPED",
+        "DONE_DROPPED"
+      ]
+    },
+    {
+      "scenarioId": "monthly-many-days",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED"
+      ]
+    },
+    {
+      "scenarioId": "monthly-infeasible-workload",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "custom-dates",
+      "violationCodes": [
+        "DONE_DROPPED"
+      ]
+    },
+    {
+      "scenarioId": "mixed-schedules-mixed-durations",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "unavailable-saturday",
+      "violationCodes": [
+        "DUPLICATE_ACTIVITY",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "UNAVAILABLE_DATE"
+      ]
+    },
+    {
+      "scenarioId": "unavailable-specific-dates",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "unavailable-no-open-day",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "blocked-weekday-and-date",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "UNAVAILABLE_DATE"
+      ]
+    },
+    {
+      "scenarioId": "limit-30-separate-days",
+      "violationCodes": [
+        "DUPLICATE_ACTIVITY",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "limit-50-shared-day",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED"
+      ]
+    },
+    {
+      "scenarioId": "limit-zero",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "mixed-existing-room",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED"
+      ]
+    },
+    {
+      "scenarioId": "mixed-durations-two-steps",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "existing-only-day-exceeds",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "backtrack-mixed-load",
+      "violationCodes": [
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "duration-exceeds-limit",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "one-day-two-recoveries",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "missing-workload-limit",
+      "violationCodes": [
+        "DONE_DROPPED",
+        "DONE_DROPPED",
+        "DONE_DROPPED"
+      ]
+    },
+    {
+      "scenarioId": "unspecified-availability",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "partial-step-duration",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ]
+    }
+  ]
+}

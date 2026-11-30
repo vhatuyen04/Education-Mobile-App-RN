@@ -17,6 +17,20 @@ import {
 import { measureRecoveryCoverage, type RecoveryCoverage } from './coverage.js';
 import type { RequiredRecoveryItem } from './requiredRecovery.js';
 
+const TIME_CODES = new Set(['TIME_CONFLICT', 'TIME_SLOT_OUT_OF_DAY']);
+
+export function dateLevelRecord(verified: {
+  dateVerdict: 'PASS' | 'FAIL' | 'UNKNOWN';
+  violations: Array<{ code: string }>;
+  notEvaluated: Array<{ code: string }>;
+}): { verdict: 'PASS' | 'FAIL' | 'UNKNOWN'; violationCodes: string[]; notEvaluated: string[] } {
+  return {
+    verdict: verified.dateVerdict,
+    violationCodes: verified.violations.filter(item => !TIME_CODES.has(item.code)).map(item => item.code),
+    notEvaluated: verified.notEvaluated.filter(item => item.code !== 'TIME_CONFLICT').map(item => item.code),
+  };
+}
+
 export const EXPERIMENT_METHODS = ['manual', 'rule', 'direct_context_llm', 'mcp'] as const;
 export type ExperimentMethod = (typeof EXPERIMENT_METHODS)[number];
 
@@ -112,7 +126,8 @@ export function runExperiment(input: {
       plan: proposal.plan,
       requiredRecovery: task.requiredRecovery,
     });
-    const matchedExpected = task.expectedVerdict == null ? null : verified.verdict === task.expectedVerdict;
+    const dated = dateLevelRecord(verified);
+    const matchedExpected = task.expectedVerdict == null ? null : dated.verdict === task.expectedVerdict;
     return {
       experimentId,
       method: proposal.method,
@@ -122,10 +137,10 @@ export function runExperiment(input: {
       goalId: task.snapshot.goal.id,
       constraints: task.constraints,
       expectedVerdict: task.expectedVerdict,
-      actualVerdict: verified.verdict,
+      actualVerdict: dated.verdict,
       matchedExpected,
-      violationCodes: verified.violations.map(item => item.code),
-      notEvaluated: verified.notEvaluated.map(item => item.code),
+      violationCodes: dated.violationCodes,
+      notEvaluated: dated.notEvaluated,
       progressMeaning: verified.progressMeaning,
       recovery,
       verificationRuntimeMs,

@@ -4,16 +4,12 @@
   "method": "manual",
   "unknownCountedAsPass": false,
   "counts": {
-    "PASS": 3,
-    "FAIL": 7,
+    "PASS": 4,
+    "FAIL": 6,
     "UNKNOWN": 3,
     "total": 13
   },
-  "expectedComparisons": {
-    "matched": 13,
-    "mismatched": 0,
-    "notDeclared": 0
-  },
+  "expectedComparisons": "unavailable",
   "recovery": {
     "requiredItems": 19,
     "coveredItems": 9,
@@ -21,5 +17,7 @@
     "PARTIAL": 4,
     "NOT_COVERED": 3,
     "NOT_REQUIRED": 2
-  }
+  },
+  "verifiedCoverage": "unavailable",
+  "verdict": "date-level"
 }

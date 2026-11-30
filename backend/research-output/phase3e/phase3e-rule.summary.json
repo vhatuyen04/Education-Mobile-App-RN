@@ -1,0 +1,85 @@
+{
+  "experimentId": "phase3e-rule",
+  "recordedAt": "2026-11-28T02:50:00.000Z",
+  "scenarios": 30,
+  "planner": {
+    "PLAN_GENERATED": 20,
+    "INSUFFICIENT_INFORMATION": 4,
+    "INFEASIBLE": 6,
+    "SEARCH_FAILED": 0
+  },
+  "verifier": {
+    "PASS": 13,
+    "FAIL": 3,
+    "UNKNOWN": 4,
+    "notRun": 10
+  },
+  "feasibilityMatches": 25,
+  "discrepancies": [
+    {
+      "scenarioId": "ambiguous-weekly",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "predictedFeasibility": "FEASIBLE",
+      "plannerOutcome": "PLAN_GENERATED",
+      "reasons": [],
+      "missing": [],
+      "verifierVerdict": "UNKNOWN"
+    },
+    {
+      "scenarioId": "conflicting-schedule",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "predictedFeasibility": "FEASIBLE",
+      "plannerOutcome": "PLAN_GENERATED",
+      "reasons": [],
+      "missing": [],
+      "verifierVerdict": "UNKNOWN"
+    },
+    {
+      "scenarioId": "existing-only-day-exceeds",
+      "expectedFeasibility": "INFEASIBLE",
+      "predictedFeasibility": "FEASIBLE",
+      "plannerOutcome": "PLAN_GENERATED",
+      "reasons": [],
+      "missing": [],
+      "verifierVerdict": "FAIL"
+    },
+    {
+      "scenarioId": "unspecified-availability",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "predictedFeasibility": "FEASIBLE",
+      "plannerOutcome": "PLAN_GENERATED",
+      "reasons": [],
+      "missing": [],
+      "verifierVerdict": "UNKNOWN"
+    },
+    {
+      "scenarioId": "ambiguous-explicit-empty",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "predictedFeasibility": "FEASIBLE",
+      "plannerOutcome": "PLAN_GENERATED",
+      "reasons": [],
+      "missing": [],
+      "verifierVerdict": "UNKNOWN"
+    }
+  ],
+  "maxPlanningRuntimeMs": 13.392,
+  "recovery": {
+    "FULL_RECOVERY": 13,
+    "PARTIAL_RECOVERY": 0,
+    "NO_RECOVERY": 0,
+    "NOT_GENERATED": 17
+  },
+  "rawCoverage": {
+    "covered": 26,
+    "required": 43,
+    "percentage": 0.6046511627906976
+  },
+  "verifiedCoverage": {
+    "covered": 22,
+    "required": 43,
+    "percentage": 0.5116279069767442
+  },
+  "verdict": "date-level",
+  "rawCovered": 26,
+  "verifiedCovered": 22
+}

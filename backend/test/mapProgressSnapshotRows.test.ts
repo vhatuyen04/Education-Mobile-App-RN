@@ -124,3 +124,53 @@ test('new date-only values stay on the written civil day in another zone', () =>
   assert.equal(mapped.steps[0]?.dueAt, '2026-11-22');
   assert.equal(mapped.completions[0]?.date, '2026-11-22');
 });
+
+test('duration and archive instants map without inventing a duration', () => {
+  const mapped = mapStoredGoalToSnapshotInput({
+    goal: {
+      id: 'goal-1',
+      title: 'Replace a step',
+      createdAt: at('2026-11-16T00:00:00.000Z'),
+      dueAt: at('2026-11-25T00:00:00.000Z'),
+      completed: false,
+      failedAt: null,
+    },
+    steps: [
+      {
+        id: 'old',
+        order: 0,
+        text: 'Old',
+        description: null,
+        dueAt: null,
+        repeat: 'daily',
+        repeatDay: null,
+        repeatMonth: null,
+        durationMinutes: 25,
+        createdAt: at('2026-11-16T00:00:00.000Z'),
+        archivedAt: at('2026-11-21T16:00:00.000Z'),
+        effectiveUntil: at('2026-11-21T00:00:00.000Z'),
+      },
+      {
+        id: 'next',
+        order: 1,
+        text: 'Next',
+        description: null,
+        dueAt: null,
+        repeat: 'daily',
+        repeatDay: null,
+        repeatMonth: null,
+        durationMinutes: null,
+        createdAt: at('2026-11-21T00:00:00.000Z'),
+        effectiveFrom: at('2026-11-21T00:00:00.000Z'),
+      },
+    ],
+    completions: [],
+    timeZone: 'America/Los_Angeles',
+  });
+  assert.equal(mapped.steps[0]?.durationMinutes, 25);
+  assert.equal(mapped.steps[0]?.archivedOn, '2026-11-21');
+  assert.equal(mapped.steps[0]?.effectiveUntil, '2026-11-21');
+  assert.equal(mapped.steps[1]?.durationMinutes, null);
+  assert.equal(mapped.steps[1]?.effectiveFrom, '2026-11-21');
+  assert.equal(mapped.steps[1]?.createdAt, '2026-11-20');
+});

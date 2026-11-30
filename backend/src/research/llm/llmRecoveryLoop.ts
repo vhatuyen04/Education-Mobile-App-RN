@@ -7,10 +7,12 @@
 import { performance } from 'node:perf_hooks';
 
 import { verifyRecoveryPlan, type RecoveryPlan, type VerificationResult } from '../../goals/verifyRecoveryPlan.js';
+import { dateLevelRecord } from '../experiment/experimentRunner.js';
 import { measureRecoveryCoverage } from '../experiment/coverage.js';
 import type { RequiredRecoveryItem } from '../experiment/requiredRecovery.js';
 import { LLM_MAX_OUTPUT_TOKENS, LLM_TEMPERATURE, redactSecrets, type LlmClient, type LlmCompletion } from './llmClient.js';
-import { parseRecoveryPlan } from './parseRecoveryPlan.js';
+import { mergeRecoveryAssignments } from './mergeRecoveryAssignments.js';
+import { mapRecoveryItems, parseRecoveryPlan, type PlanFeasibility } from './parseRecoveryPlan.js';
 import {
   PROMPT_VERSION,
   buildInitialMessages,
@@ -39,6 +41,7 @@ export type LlmAttempt = {
   parsedPlan: RecoveryPlan | null;
   parseErrors: string[];
   providerError: string | null;
+  feasibility: PlanFeasibility | null;
   verifierVerdict: 'PASS' | 'FAIL' | 'UNKNOWN' | null;
   violationCodes: string[];
   notEvaluated: string[];
@@ -66,6 +69,7 @@ export type LlmScenarioResult = {
   generations: number;
   stopReason: string;
   finalOutcome: FinalOutcome;
+  feasibility: PlanFeasibility | null;
   initialVerifierVerdict: 'PASS' | 'FAIL' | 'UNKNOWN' | null;
   finalVerifierVerdict: 'PASS' | 'FAIL' | 'UNKNOWN' | null;
   recommendedPlan: RecoveryPlan | null;
@@ -93,7 +97,12 @@ export async function runLlmRecovery(input: {
 }): Promise<LlmScenarioResult> {
   const maxAttempts = input.method === 'DIRECT_CONTEXT_LLM' ? 1 : MAX_LLM_GENERATIONS;
   if (proveInfeasible(input.task)) {
-    return emptyResult(input, { stopReason: proveInfeasible(input.task) as string, finalOutcome: 'INFEASIBLE', generations: 0 });
+    return emptyResult(input, {
+      stopReason: proveInfeasible(input.task) as string,
+      finalOutcome: 'INFEASIBLE',
+      generations: 0,
+      feasibility: 'INFEASIBLE',
+    });
   }
 
   const attempts: LlmAttempt[] = [];
@@ -150,6 +159,68 @@ export async function runLlmRecovery(input: {
         ...baseAttempt(attempt, stored, planningLatencyMs),
         parsedPlan: null,
         parseErrors: parsed.errors,
+        feasibility: null,
+        verifierVerdict: null,
+        violationCodes: [],
+        notEvaluated: [],
+        rawCovered: 0,
+        verificationLatencyMs: 0,
+      });
+      previousSignature = signature;
+      if (repeated) {
+        stopReason = 'stagnation';
+        break;
+      }
+      continue;
+    }
+    if ((parsed.feasibility === 'INFEASIBLE' || parsed.feasibility === 'NOT_EVALUABLE') && parsed.assignments.length === 0) {
+      attempts.push({
+        ...baseAttempt(attempt, stored, planningLatencyMs),
+        parsedPlan: null,
+        parseErrors: [],
+        feasibility: parsed.feasibility,
+        verifierVerdict: null,
+        violationCodes: [],
+        notEvaluated: [],
+        rawCovered: 0,
+        verificationLatencyMs: 0,
+      });
+      terminalOutcome = parsed.feasibility === 'INFEASIBLE' ? 'INFEASIBLE' : 'INSUFFICIENT_INFORMATION';
+      stopReason = terminalOutcome === 'INFEASIBLE' ? 'infeasible' : 'insufficient_information';
+      break;
+    }
+    const mapped = mapRecoveryItems(input.task.requiredRecovery, parsed.assignments);
+    if (!mapped.ok) {
+      attempts.push({
+        ...baseAttempt(attempt, stored, planningLatencyMs),
+        parsedPlan: null,
+        parseErrors: mapped.errors,
+        feasibility: parsed.feasibility,
+        verifierVerdict: null,
+        violationCodes: [],
+        notEvaluated: [],
+        rawCovered: 0,
+        verificationLatencyMs: 0,
+      });
+      previousSignature = signature;
+      if (repeated) {
+        stopReason = 'stagnation';
+        break;
+      }
+      continue;
+    }
+    const merged = mergeRecoveryAssignments({
+      goalId: input.task.snapshot.goal.id,
+      snapshot: input.task.snapshot,
+      requiredRecovery: input.task.requiredRecovery,
+      assignments: mapped.assignments,
+    });
+    if (!merged.ok) {
+      attempts.push({
+        ...baseAttempt(attempt, stored, planningLatencyMs),
+        parsedPlan: null,
+        parseErrors: merged.errors,
+        feasibility: parsed.feasibility,
         verifierVerdict: null,
         violationCodes: [],
         notEvaluated: [],
@@ -165,23 +236,25 @@ export async function runLlmRecovery(input: {
     }
 
     const verifiedStarted = performance.now();
-    const verified = verifyRecoveryPlan(input.task.snapshot, parsed.plan, input.task.constraints);
+    const verified = verifyRecoveryPlan(input.task.snapshot, merged.plan, input.task.constraints);
     const coverage = measureRecoveryCoverage({
       asOf: input.task.snapshot.asOf,
-      plan: parsed.plan,
+      plan: merged.plan,
       requiredRecovery: input.task.requiredRecovery,
     });
-    lastParsed = { plan: parsed.plan, covered: coverage.covered.length };
-    lastViolationMessages = verified.violations.map(item => item.message);
-    lastNotEvaluatedMessages = verified.notEvaluated.map(item => item.message);
+    lastParsed = { plan: merged.plan, covered: coverage.covered.length };
+    const dated = dateLevelRecord(verified);
+    lastViolationMessages = verified.violations.filter(item => item.code !== 'TIME_CONFLICT' && item.code !== 'TIME_SLOT_OUT_OF_DAY').map(item => item.message);
+    lastNotEvaluatedMessages = verified.notEvaluated.filter(item => item.code !== 'TIME_CONFLICT').map(item => item.message);
     lastUncovered = coverage.uncovered;
     attempts.push({
       ...baseAttempt(attempt, stored, planningLatencyMs),
-      parsedPlan: parsed.plan,
+      parsedPlan: merged.plan,
       parseErrors: [],
-      verifierVerdict: verified.verdict,
-      violationCodes: verified.violations.map(item => item.code),
-      notEvaluated: verified.notEvaluated.map(item => item.code),
+      feasibility: parsed.feasibility,
+      verifierVerdict: dated.verdict,
+      violationCodes: dated.violationCodes,
+      notEvaluated: dated.notEvaluated,
       rawCovered: coverage.covered.length,
       verificationLatencyMs: performance.now() - verifiedStarted,
     });
@@ -191,8 +264,8 @@ export async function runLlmRecovery(input: {
       break;
     }
 
-    if (verified.verdict === 'PASS') {
-      if (!best || coverage.covered.length > best.covered) best = { plan: parsed.plan, covered: coverage.covered.length };
+    if (dated.verdict === 'PASS') {
+      if (!best || coverage.covered.length > best.covered) best = { plan: merged.plan, covered: coverage.covered.length };
       const outcome = outcomeForPass(input.task.requiredRecovery.length, best.covered);
       if (outcome === 'VERIFIED_FULL_RECOVERY' || outcome === 'NOT_REQUIRED' || attempt === maxAttempts) {
         terminalOutcome = outcome;
@@ -202,7 +275,7 @@ export async function runLlmRecovery(input: {
       continue;
     }
 
-    if (verified.verdict === 'UNKNOWN' && unresolvable(verified, input.task)) {
+    if (dated.verdict === 'UNKNOWN' && unresolvable(verified, input.task)) {
       terminalOutcome = best ? outcomeForPass(input.task.requiredRecovery.length, best.covered) : 'INSUFFICIENT_INFORMATION';
       stopReason = 'insufficient_information';
       break;
@@ -216,6 +289,7 @@ export async function runLlmRecovery(input: {
     generations: attempts.length,
     stopReason,
     finalOutcome,
+    feasibility: [...attempts].reverse().find(item => item.feasibility != null)?.feasibility ?? null,
     initialVerifierVerdict: attempts[0]?.verifierVerdict ?? null,
     finalVerifierVerdict: best ? 'PASS' : attempts[attempts.length - 1]?.verifierVerdict ?? null,
     recommendedPlan: best?.plan ?? null,
@@ -345,7 +419,7 @@ function unresolvable(verified: VerificationResult, task: RecoveryTaskView): boo
 
 function planSignature(raw: string): string {
   const parsed = parseRecoveryPlan(raw);
-  return parsed.ok ? JSON.stringify(parsed.plan) : raw.trim();
+  return parsed.ok ? JSON.stringify(parsed.assignments) : raw.trim();
 }
 
 function baseAttempt(attempt: number, completion: LlmCompletion, planningLatencyMs: number) {
@@ -367,6 +441,7 @@ function blankAttempt(attempt: number, planningLatencyMs: number, providerError:
     parsedPlan: null,
     parseErrors: [],
     providerError,
+    feasibility: null,
     verifierVerdict: null,
     violationCodes: [],
     notEvaluated: [],
@@ -407,13 +482,14 @@ function identity(input: { task: RecoveryTaskView; client: LlmClient; method: Ll
 
 function emptyResult(
   input: { task: RecoveryTaskView; client: LlmClient; method: LlmMethod; firstGenerationReused?: boolean },
-  extra: { stopReason: string; finalOutcome: FinalOutcome; generations: number }
+  extra: { stopReason: string; finalOutcome: FinalOutcome; generations: number; feasibility: PlanFeasibility | null }
 ): LlmScenarioResult {
   return {
     ...identity(input),
     generations: extra.generations,
     stopReason: extra.stopReason,
     finalOutcome: extra.finalOutcome,
+    feasibility: extra.feasibility,
     initialVerifierVerdict: null,
     finalVerifierVerdict: null,
     recommendedPlan: null,

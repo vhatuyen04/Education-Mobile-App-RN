@@ -1,0 +1,6372 @@
+{
+  "experimentId": "phase3e-scenarios",
+  "recordedAt": "2026-11-28T02:40:00.000Z",
+  "asOf": "2026-11-21",
+  "scenarioCount": 30,
+  "preservedResults": [
+    "research-output/phase3a",
+    "research-output/phase3b",
+    "research-output/phase3c",
+    "research-output/phase3d"
+  ],
+  "plannerInputs": "snapshot, constraints, and requiredRecovery are identical for both planners. unverified lists gaps that must not be treated as checked.",
+  "tasks": [
+    {
+      "scenarioId": "daily-feasible",
+      "adaptedFrom": "goal-a-valid-recovery",
+      "assumption": "Two missed 30-minute study days fit under a 60-minute cap before 28 Nov.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 7,
+          "total": 13
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "daily-infeasible-workload",
+      "adaptedFrom": "goal-b-workload",
+      "assumption": "The same two 30-minute misses cannot fit under a 20-minute cap.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 20
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "INFEASIBLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 7,
+          "total": 13
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "daily-missing-duration",
+      "adaptedFrom": "goal-a-missing-constraints",
+      "assumption": "Missed study days are known, but the step duration is null, so workload is not evaluable.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": null
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": null
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 7,
+          "total": 13
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "taskDurationMinutes",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day",
+          "step_durations_missing"
+        ]
+      }
+    },
+    {
+      "scenarioId": "daily-approaching-deadline",
+      "adaptedFrom": "goal-a-valid-recovery",
+      "assumption": "Deadline is 22 Nov. Two 30-minute misses still fit across 21 and 22 Nov under a 60-minute cap.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-22"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-22",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-22",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-22",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 1,
+          "total": 7
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-22",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "daily-deadline-too-tight",
+      "adaptedFrom": "goal-a-after-deadline",
+      "assumption": "Deadline is asOf. Two 30-minute misses exceed one 30-minute day.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-21"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 30
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "INFEASIBLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-21",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-21",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-21",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 0,
+          "total": 6
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-21",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "weekly-many-days",
+      "adaptedFrom": "goal-c-off-schedule-completion",
+      "assumption": "Monday, Wednesday, and Friday are one step. Thursday 19 Nov is not a scheduled day. Friday 20 Nov is the miss.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "weekly",
+          "title": "Band Practice",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "bands",
+            "order": 0,
+            "text": "Practice",
+            "description": null,
+            "dueAt": null,
+            "repeat": "weekly",
+            "repeatDay": 0,
+            "repeatDays": [
+              5,
+              1,
+              3
+            ],
+            "repeatMonth": null,
+            "durationMinutes": 25
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "bands",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "bands",
+            "date": "2026-11-18"
+          },
+          {
+            "stepId": "bands",
+            "date": "2026-11-19"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "bands",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "weekly",
+          "title": "Band Practice",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "bands",
+            "order": 0,
+            "text": "Practice",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "weekly",
+              "repeatDay": 1,
+              "repeatDays": [
+                1,
+                3,
+                5
+              ]
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 25
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "bands",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "bands",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "bands",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "bands",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "bands",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "bands",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 2,
+          "missed": 1,
+          "todo": 0,
+          "future": 3,
+          "total": 6
+        },
+        "unscheduledCompletions": [
+          {
+            "stepId": "bands",
+            "date": "2026-11-19",
+            "evidence": "self_report",
+            "reason": "not_a_scheduled_date"
+          }
+        ],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "monthly-many-days",
+      "adaptedFrom": null,
+      "assumption": "The 15th and 30th are one monthly step. October is done. 15 Nov is missed. 30 Nov is still ahead. A 40-minute activity fits under 60.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "monthly",
+          "title": "Pay Bills",
+          "createdAt": "2026-10-01",
+          "deadline": "2026-11-30"
+        },
+        "steps": [
+          {
+            "id": "bills",
+            "order": 0,
+            "text": "Pay",
+            "description": null,
+            "dueAt": null,
+            "repeat": "monthly",
+            "repeatDay": 1,
+            "repeatDays": [
+              30,
+              15
+            ],
+            "repeatMonth": null,
+            "durationMinutes": 40
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "bills",
+            "date": "2026-10-15"
+          },
+          {
+            "stepId": "bills",
+            "date": "2026-10-30"
+          }
+        ],
+        "pastHorizonDays": 40,
+        "futureHorizonDays": 20
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "bills",
+          "missedDate": "2026-11-15"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-10-12",
+          "to": "2026-11-30",
+          "futureHorizonDays": 20,
+          "pastHorizonDays": 40,
+          "goalCreatedAt": "2026-10-01",
+          "goalDeadline": "2026-11-30",
+          "horizonEnd": "2026-12-11",
+          "truncatedPast": true,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "monthly",
+          "title": "Pay Bills",
+          "deadline": "2026-11-30",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "bills",
+            "order": 0,
+            "text": "Pay",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "monthly",
+              "repeatDay": 15,
+              "repeatDays": [
+                15,
+                30
+              ]
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 40
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "bills",
+            "date": "2026-10-15",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "bills",
+            "date": "2026-10-30",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "bills",
+            "date": "2026-11-15",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "bills",
+            "date": "2026-11-30",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 2,
+          "missed": 1,
+          "todo": 0,
+          "future": 1,
+          "total": 4
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-30",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "history_truncated_by_past_horizon",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "monthly-infeasible-workload",
+      "adaptedFrom": "goal-b-workload",
+      "assumption": "The same monthly snapshot cannot place a 40-minute activity under a 30-minute cap.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "monthly",
+          "title": "Pay Bills",
+          "createdAt": "2026-10-01",
+          "deadline": "2026-11-30"
+        },
+        "steps": [
+          {
+            "id": "bills",
+            "order": 0,
+            "text": "Pay",
+            "description": null,
+            "dueAt": null,
+            "repeat": "monthly",
+            "repeatDay": 1,
+            "repeatDays": [
+              30,
+              15
+            ],
+            "repeatMonth": null,
+            "durationMinutes": 40
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "bills",
+            "date": "2026-10-15"
+          },
+          {
+            "stepId": "bills",
+            "date": "2026-10-30"
+          }
+        ],
+        "pastHorizonDays": 40,
+        "futureHorizonDays": 20
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 30
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "bills",
+          "missedDate": "2026-11-15"
+        }
+      ],
+      "expectedFeasibility": "INFEASIBLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-10-12",
+          "to": "2026-11-30",
+          "futureHorizonDays": 20,
+          "pastHorizonDays": 40,
+          "goalCreatedAt": "2026-10-01",
+          "goalDeadline": "2026-11-30",
+          "horizonEnd": "2026-12-11",
+          "truncatedPast": true,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "monthly",
+          "title": "Pay Bills",
+          "deadline": "2026-11-30",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "bills",
+            "order": 0,
+            "text": "Pay",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "monthly",
+              "repeatDay": 15,
+              "repeatDays": [
+                15,
+                30
+              ]
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 40
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "bills",
+            "date": "2026-10-15",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "bills",
+            "date": "2026-10-30",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "bills",
+            "date": "2026-11-15",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "bills",
+            "date": "2026-11-30",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 2,
+          "missed": 1,
+          "todo": 0,
+          "future": 1,
+          "total": 4
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-30",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "history_truncated_by_past_horizon",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "custom-dates",
+      "adaptedFrom": null,
+      "assumption": "Only 18, 20, 24, and 27 Nov are scheduled. 18 Nov is done, 20 Nov is missed, and 45 minutes fits under 60.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "custom",
+          "title": "Studio Sessions",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "picked",
+            "order": 0,
+            "text": "Record",
+            "description": null,
+            "dueAt": null,
+            "repeat": "custom",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "customDates": [
+              "2026-11-24",
+              "2026-11-18",
+              "2026-11-20",
+              "2026-11-27"
+            ],
+            "durationMinutes": 45
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "picked",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "picked",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "custom",
+          "title": "Studio Sessions",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "picked",
+            "order": 0,
+            "text": "Record",
+            "description": null,
+            "schedule": {
+              "type": "custom",
+              "dates": [
+                "2026-11-18",
+                "2026-11-20",
+                "2026-11-24",
+                "2026-11-27"
+              ]
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 45
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "picked",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "picked",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "picked",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "picked",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 1,
+          "missed": 1,
+          "todo": 0,
+          "future": 2,
+          "total": 4
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "mixed-schedules-mixed-durations",
+      "adaptedFrom": null,
+      "assumption": "Daily practice is 30 minutes, the show is 20, and the custom studio step has no duration. Workload stays not evaluable.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "mixed",
+          "title": "Mixed Practice",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "practice",
+            "order": 0,
+            "text": "Practice",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          },
+          {
+            "id": "studio",
+            "order": 1,
+            "text": "Studio",
+            "description": null,
+            "dueAt": null,
+            "repeat": "custom",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "customDates": [
+              "2026-11-20",
+              "2026-11-24"
+            ],
+            "durationMinutes": null
+          },
+          {
+            "id": "show",
+            "order": 2,
+            "text": "Show",
+            "description": null,
+            "dueAt": "2026-11-27",
+            "repeat": null,
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 20
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "practice",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "practice",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "practice",
+          "missedDate": "2026-11-20"
+        },
+        {
+          "stepId": "studio",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "mixed",
+          "title": "Mixed Practice",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "practice",
+            "order": 0,
+            "text": "Practice",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          },
+          {
+            "id": "studio",
+            "order": 1,
+            "text": "Studio",
+            "description": null,
+            "schedule": {
+              "type": "custom",
+              "dates": [
+                "2026-11-20",
+                "2026-11-24"
+              ]
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": null
+          },
+          {
+            "id": "show",
+            "order": 2,
+            "text": "Show",
+            "description": null,
+            "schedule": {
+              "type": "once",
+              "due": "2026-11-27"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 20
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "practice",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "studio",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "studio",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "show",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "practice",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 3,
+          "todo": 1,
+          "future": 9,
+          "total": 16
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "taskDurationMinutes",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day",
+          "some_step_durations_missing"
+        ]
+      }
+    },
+    {
+      "scenarioId": "ambiguous-weekly",
+      "adaptedFrom": "goal-d-ambiguous-schedule",
+      "assumption": "A weekly step with no weekday produces no occurrences.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "ambiguous",
+          "title": "Loose Notes",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "loose",
+            "order": 0,
+            "text": "Notes",
+            "description": null,
+            "dueAt": null,
+            "repeat": "weekly",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": null
+          }
+        ],
+        "completions": [],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60
+      },
+      "requiredRecovery": [],
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "ambiguous",
+          "title": "Loose Notes",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "loose",
+            "order": 0,
+            "text": "Notes",
+            "description": null,
+            "schedule": {
+              "type": "none"
+            },
+            "occurrenceStatus": "ambiguous",
+            "ambiguity": "weekly_missing_weekday",
+            "taskDurationMinutes": null
+          }
+        ],
+        "occurrences": [],
+        "summary": {
+          "done": 0,
+          "missed": 0,
+          "todo": 0,
+          "future": 0,
+          "total": 0
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [
+          {
+            "stepId": "loose",
+            "reason": "weekly_missing_weekday"
+          }
+        ],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "taskDurationMinutes",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day",
+          "step_durations_missing"
+        ]
+      }
+    },
+    {
+      "scenarioId": "conflicting-schedule",
+      "adaptedFrom": "goal-e-synthetic-conflict",
+      "assumption": "A due date combined with a daily repeat produces no occurrences.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "conflict",
+          "title": "Conflicting Step",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "both",
+            "order": 0,
+            "text": "Both",
+            "description": null,
+            "dueAt": "2026-11-23",
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60
+      },
+      "requiredRecovery": [],
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "conflict",
+          "title": "Conflicting Step",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "both",
+            "order": 0,
+            "text": "Both",
+            "description": null,
+            "schedule": {
+              "type": "none"
+            },
+            "occurrenceStatus": "ambiguous",
+            "ambiguity": "conflicting_due_and_repeat",
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [],
+        "summary": {
+          "done": 0,
+          "missed": 0,
+          "todo": 0,
+          "future": 0,
+          "total": 0
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [
+          {
+            "stepId": "both",
+            "reason": "conflicting_due_and_repeat"
+          }
+        ],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "unavailable-saturday",
+      "adaptedFrom": null,
+      "assumption": "21 Nov is Saturday and blocked. One 30-minute miss still fits on 22 or 23 Nov under 60.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-23"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [
+            6
+          ],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-23",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-23",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-23",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 2,
+          "total": 8
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-23",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "unavailable-specific-dates",
+      "adaptedFrom": null,
+      "assumption": "21 and 22 Nov are blocked. The only open day is 23 Nov, which holds 30 minutes.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-23"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [
+            "2026-11-21",
+            "2026-11-22"
+          ],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-23",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-23",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-23",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 2,
+          "total": 8
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-23",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "unavailable-no-open-day",
+      "adaptedFrom": null,
+      "assumption": "The deadline is 22 Nov and both 21 and 22 Nov are blocked, so no recovery date remains.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-22"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [
+            "2026-11-21",
+            "2026-11-22"
+          ],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "INFEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-22",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-22",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-22",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 1,
+          "total": 7
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-22",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "blocked-weekday-and-date",
+      "adaptedFrom": null,
+      "assumption": "Saturday and 22 Nov are blocked. Monday 23 Nov still holds one 30-minute recovery.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-23"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [
+            6
+          ],
+          "unavailableDates": [
+            "2026-11-22"
+          ],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-23",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-23",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-23",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 2,
+          "total": 8
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-23",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "limit-30-separate-days",
+      "adaptedFrom": null,
+      "assumption": "Two 30-minute misses fit on different days under a 30-minute cap. They cannot share a day.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 30,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 30
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 7,
+          "total": 13
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "limit-50-shared-day",
+      "adaptedFrom": null,
+      "assumption": "A 30-minute study and a 20-minute reading sum to the 50-minute cap, so they can share a day.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-22"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          },
+          {
+            "id": "read",
+            "order": 1,
+            "text": "Read",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 20
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 50,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 50
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "read",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-22",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-22",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-22",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          },
+          {
+            "id": "read",
+            "order": 1,
+            "text": "Read",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 20
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-16",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-17",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-18",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 7,
+          "todo": 2,
+          "future": 2,
+          "total": 14
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-22",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "limit-zero",
+      "adaptedFrom": null,
+      "assumption": "A 30-minute activity cannot fit under an explicit zero-minute cap.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 0,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 0
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "INFEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 7,
+          "total": 13
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "mixed-existing-room",
+      "adaptedFrom": null,
+      "assumption": "A 30-minute anchor already occupies 22 Nov. The 40-minute miss still fits on another day under 60.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 40
+          },
+          {
+            "id": "anchor",
+            "order": 1,
+            "text": "Anchor",
+            "description": null,
+            "dueAt": "2026-11-22",
+            "repeat": null,
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 40
+          },
+          {
+            "id": "anchor",
+            "order": 1,
+            "text": "Anchor",
+            "description": null,
+            "schedule": {
+              "type": "once",
+              "due": "2026-11-22"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "anchor",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 8,
+          "total": 14
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "mixed-durations-two-steps",
+      "adaptedFrom": null,
+      "assumption": "Study is 30 minutes and reading is 45. The 60-minute cap holds either activity, but not both on one day.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          },
+          {
+            "id": "read",
+            "order": 1,
+            "text": "Read",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 45
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-20"
+        },
+        {
+          "stepId": "read",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          },
+          {
+            "id": "read",
+            "order": 1,
+            "text": "Read",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 45
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-16",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-17",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-18",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "read",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 7,
+          "todo": 2,
+          "future": 14,
+          "total": 26
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "existing-only-day-exceeds",
+      "adaptedFrom": null,
+      "assumption": "The only open day already has 30 minutes of study and a 40-minute anchor. Together they exceed 60 before any recovery is added.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-21"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          },
+          {
+            "id": "anchor",
+            "order": 1,
+            "text": "Anchor",
+            "description": null,
+            "dueAt": "2026-11-21",
+            "repeat": null,
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 40
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "INFEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-21",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-21",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-21",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          },
+          {
+            "id": "anchor",
+            "order": 1,
+            "text": "Anchor",
+            "description": null,
+            "schedule": {
+              "type": "once",
+              "due": "2026-11-21"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 40
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "anchor",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 2,
+          "future": 0,
+          "total": 7
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-21",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "backtrack-mixed-load",
+      "adaptedFrom": null,
+      "assumption": "Five recoveries are 40, 40, 30, 30, and 20 minutes. A 10-minute anchor is already on 23 Nov. Earliest placement of both 40-minute steps leaves no room for both 30-minute steps, so one 40 must move to 23 Nov.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "backtrack",
+          "title": "Backtrack Packing",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-23"
+        },
+        "steps": [
+          {
+            "id": "long-a",
+            "order": 0,
+            "text": "Long A",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 40
+          },
+          {
+            "id": "long-b",
+            "order": 1,
+            "text": "Long B",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 40
+          },
+          {
+            "id": "mid-a",
+            "order": 2,
+            "text": "Mid A",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          },
+          {
+            "id": "mid-b",
+            "order": 3,
+            "text": "Mid B",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          },
+          {
+            "id": "short",
+            "order": 4,
+            "text": "Short",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 20
+          },
+          {
+            "id": "anchor",
+            "order": 5,
+            "text": "Anchor",
+            "description": null,
+            "dueAt": "2026-11-23",
+            "repeat": null,
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 10
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "anchor",
+            "date": "2026-11-23"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "long-a",
+          "missedDate": "2026-11-20"
+        },
+        {
+          "stepId": "long-b",
+          "missedDate": "2026-11-20"
+        },
+        {
+          "stepId": "mid-a",
+          "missedDate": "2026-11-20"
+        },
+        {
+          "stepId": "mid-b",
+          "missedDate": "2026-11-20"
+        },
+        {
+          "stepId": "short",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "FEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": true,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-23",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-23",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "backtrack",
+          "title": "Backtrack Packing",
+          "deadline": "2026-11-23",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "long-a",
+            "order": 0,
+            "text": "Long A",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 40
+          },
+          {
+            "id": "long-b",
+            "order": 1,
+            "text": "Long B",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 40
+          },
+          {
+            "id": "mid-a",
+            "order": 2,
+            "text": "Mid A",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          },
+          {
+            "id": "mid-b",
+            "order": 3,
+            "text": "Mid B",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          },
+          {
+            "id": "short",
+            "order": 4,
+            "text": "Short",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 20
+          },
+          {
+            "id": "anchor",
+            "order": 5,
+            "text": "Anchor",
+            "description": null,
+            "schedule": {
+              "type": "once",
+              "due": "2026-11-23"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 10
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "long-a",
+            "date": "2026-11-16",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-b",
+            "date": "2026-11-16",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-a",
+            "date": "2026-11-16",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-b",
+            "date": "2026-11-16",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "short",
+            "date": "2026-11-16",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-a",
+            "date": "2026-11-17",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-b",
+            "date": "2026-11-17",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-a",
+            "date": "2026-11-17",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-b",
+            "date": "2026-11-17",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "short",
+            "date": "2026-11-17",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-a",
+            "date": "2026-11-18",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-b",
+            "date": "2026-11-18",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-a",
+            "date": "2026-11-18",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-b",
+            "date": "2026-11-18",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "short",
+            "date": "2026-11-18",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-a",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-b",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-a",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-b",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "short",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-a",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-b",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-a",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-b",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "short",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-a",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-b",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-a",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-b",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "short",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-a",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-b",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-a",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-b",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "short",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-a",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "long-b",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-a",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "mid-b",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "short",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "anchor",
+            "date": "2026-11-23",
+            "status": "DONE",
+            "evidence": "self_report"
+          }
+        ],
+        "summary": {
+          "done": 1,
+          "missed": 25,
+          "todo": 5,
+          "future": 10,
+          "total": 41
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-23",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "duration-exceeds-limit",
+      "adaptedFrom": null,
+      "assumption": "A 50-minute step cannot fit under a 40-minute cap on any day.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 50
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 40,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 40
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "INFEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 50
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 7,
+          "total": 13
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "deadline-already-past",
+      "adaptedFrom": null,
+      "assumption": "The deadline is 20 Nov, before asOf, so no recovery date is both today-or-later and on time.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-20"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "INFEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-20",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-20",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-20",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 0,
+          "future": 0,
+          "total": 5
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-20",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "one-day-two-recoveries",
+      "adaptedFrom": null,
+      "assumption": "Two misses of the same step and only 21 Nov remain. One step cannot occupy that day twice.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-21"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "INFEASIBLE",
+      "unverified": [],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-21",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-21",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-21",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 0,
+          "total": 6
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-21",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "missing-workload-limit",
+      "adaptedFrom": null,
+      "assumption": "Duration and schedule are known, but neither daily cap is set. The gap stays unverified.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": null,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "UNSPECIFIED"
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "unverified": [
+        "dailyWorkloadLimitMinutes",
+        "workload"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 7,
+          "total": 13
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "unspecified-availability",
+      "adaptedFrom": null,
+      "assumption": "The workload cap is 60, but availability is null. Null is not an explicit empty block list.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": null
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        }
+      ],
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "unverified": [
+        "availability"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 2,
+          "todo": 1,
+          "future": 7,
+          "total": 13
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day"
+        ]
+      }
+    },
+    {
+      "scenarioId": "partial-step-duration",
+      "adaptedFrom": null,
+      "assumption": "Practice is 30 minutes and the studio step has no duration, so workload cannot be verified.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "dueAt": null,
+            "repeat": "daily",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": 30
+          },
+          {
+            "id": "studio",
+            "order": 1,
+            "text": "Studio",
+            "description": null,
+            "dueAt": null,
+            "repeat": "custom",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "customDates": [
+              "2026-11-20",
+              "2026-11-24"
+            ],
+            "durationMinutes": null
+          }
+        ],
+        "completions": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18"
+          }
+        ],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "LIMITED",
+            "minutes": 60
+          }
+        }
+      },
+      "requiredRecovery": [
+        {
+          "stepId": "study",
+          "missedDate": "2026-11-19"
+        },
+        {
+          "stepId": "studio",
+          "missedDate": "2026-11-20"
+        }
+      ],
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "unverified": [
+        "taskDurationMinutes"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "daily",
+          "title": "Learn Java Every Day",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "study",
+            "order": 0,
+            "text": "Study Java",
+            "description": null,
+            "schedule": {
+              "type": "repeat",
+              "repeat": "daily"
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": 30
+          },
+          {
+            "id": "studio",
+            "order": 1,
+            "text": "Studio",
+            "description": null,
+            "schedule": {
+              "type": "custom",
+              "dates": [
+                "2026-11-20",
+                "2026-11-24"
+              ]
+            },
+            "occurrenceStatus": "scheduled",
+            "ambiguity": null,
+            "taskDurationMinutes": null
+          }
+        ],
+        "occurrences": [
+          {
+            "stepId": "study",
+            "date": "2026-11-16",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-17",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-18",
+            "status": "DONE",
+            "evidence": "self_report"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-19",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "studio",
+            "date": "2026-11-20",
+            "status": "MISSED",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-21",
+            "status": "TODO",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-22",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-23",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "studio",
+            "date": "2026-11-24",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-25",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-26",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-27",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          },
+          {
+            "stepId": "study",
+            "date": "2026-11-28",
+            "status": "FUTURE",
+            "evidence": "no_completion_row"
+          }
+        ],
+        "summary": {
+          "done": 3,
+          "missed": 3,
+          "todo": 1,
+          "future": 8,
+          "total": 15
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "taskDurationMinutes",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day",
+          "some_step_durations_missing"
+        ]
+      }
+    },
+    {
+      "scenarioId": "ambiguous-explicit-empty",
+      "adaptedFrom": null,
+      "assumption": "A weekly step with no weekday has no occurrences. Required recovery is an explicit empty list, and the schedule stays unverified.",
+      "asOf": "2026-11-21",
+      "source": {
+        "goal": {
+          "id": "ambiguous",
+          "title": "Loose Notes",
+          "createdAt": "2026-11-16",
+          "deadline": "2026-11-28"
+        },
+        "steps": [
+          {
+            "id": "loose",
+            "order": 0,
+            "text": "Notes",
+            "description": null,
+            "dueAt": null,
+            "repeat": "weekly",
+            "repeatDay": null,
+            "repeatMonth": null,
+            "durationMinutes": null
+          }
+        ],
+        "completions": [],
+        "pastHorizonDays": 14,
+        "futureHorizonDays": 14
+      },
+      "constraints": {
+        "dailyWorkloadLimitMinutes": 60,
+        "availability": {
+          "unavailableWeekdays": [],
+          "unavailableDates": [],
+          "workload": {
+            "status": "UNRESTRICTED"
+          }
+        }
+      },
+      "requiredRecovery": [],
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "unverified": [
+        "schedule",
+        "taskDurationMinutes"
+      ],
+      "requiresBacktracking": false,
+      "snapshot": {
+        "snapshotVersion": "0.1",
+        "recurrencePolicy": "clamp-last-valid-day-v1",
+        "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+        "asOf": "2026-11-21",
+        "dateConvention": "civil-date",
+        "weekdayIndex": "0=Sunday..6=Saturday",
+        "window": {
+          "from": "2026-11-16",
+          "to": "2026-11-28",
+          "futureHorizonDays": 14,
+          "pastHorizonDays": 14,
+          "goalCreatedAt": "2026-11-16",
+          "goalDeadline": "2026-11-28",
+          "horizonEnd": "2026-12-05",
+          "truncatedPast": false,
+          "truncatedFuture": false,
+          "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow."
+        },
+        "goal": {
+          "id": "ambiguous",
+          "title": "Loose Notes",
+          "deadline": "2026-11-28",
+          "completed": false,
+          "failedAt": null,
+          "completionEvidence": "stored_flag_only"
+        },
+        "steps": [
+          {
+            "id": "loose",
+            "order": 0,
+            "text": "Notes",
+            "description": null,
+            "schedule": {
+              "type": "none"
+            },
+            "occurrenceStatus": "ambiguous",
+            "ambiguity": "weekly_missing_weekday",
+            "taskDurationMinutes": null
+          }
+        ],
+        "occurrences": [],
+        "summary": {
+          "done": 0,
+          "missed": 0,
+          "todo": 0,
+          "future": 0,
+          "total": 0
+        },
+        "unscheduledCompletions": [],
+        "completionsOutsideWindow": [],
+        "ambiguousSteps": [
+          {
+            "stepId": "loose",
+            "reason": "weekly_missing_weekday"
+          }
+        ],
+        "constraints": {
+          "goalDeadline": "2026-11-28",
+          "schedules": "step_rows",
+          "workloadLimit": null,
+          "taskDurationMinutes": null,
+          "userPreferences": null,
+          "verifiedAchievement": null
+        },
+        "missing": [
+          "workloadLimit",
+          "taskDurationMinutes",
+          "timeOfDay",
+          "userPreferences",
+          "verifiedAchievement"
+        ],
+        "limitations": [
+          "goal_completed_is_a_stored_flag_not_step_progress",
+          "goal_step_done_flag_is_not_a_completion_source",
+          "no_user_preferences_in_source_data",
+          "no_workload_limit_in_source_data",
+          "recorded_step_completion_is_self_report",
+          "short_months_clamp_to_last_valid_day",
+          "step_durations_missing"
+        ]
+      }
+    }
+  ]
+}

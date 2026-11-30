@@ -3,13 +3,15 @@
  * dates the existing verifier can accept. It does not invent duration, a daily
  * limit, a start time, or a weekday for an ambiguous step.
  *
- * Search is depth-first, earliest date first, and stops at maxSearchNodes.
- * Hitting that cap is SEARCH_FAILED. A finished count that cannot fit is
- * INFEASIBLE. Those two outcomes are not interchangeable.
+ * Search tries the earliest feasible date, then backtracks. A branch whose
+ * remaining minutes cannot fit is pruned. Hitting the node cap is
+ * SEARCH_FAILED. INFEASIBLE is used only when a bound or the finished search
+ * proves that no plan exists. Missing inputs stay INSUFFICIENT_INFORMATION.
  */
 
 import type { ProgressSnapshot } from '../goals/progressSnapshot.js';
 import type { RecoveryPlan } from '../goals/verifyRecoveryPlan.js';
+import { validateUserAvailability, type UserAvailability } from './availability.js';
 import type { RequiredRecoveryItem } from './experiment/requiredRecovery.js';
 
 export const RULE_SEARCH_NODE_LIMIT = 256;
@@ -17,8 +19,11 @@ export const RULE_MAX_CANDIDATE_DAYS = 366;
 
 export type RulePlanningConstraints = {
   dailyWorkloadLimitMinutes?: number | null;
+  /** Explicitly supplied legacy duration for required activities lacking a step duration. */
   activityDurationMinutes?: number | null;
   availabilityStartMinute?: number | null;
+  /** Omitted: this call does not supply availability. Null: unspecified, not an empty block list. */
+  availability?: UserAvailability | null;
 };
 
 export type PlannerOutcome = 'PLAN_GENERATED' | 'INSUFFICIENT_INFORMATION' | 'INFEASIBLE' | 'SEARCH_FAILED';
@@ -32,7 +37,7 @@ export type RulePlanningResult = {
   unplaced: RequiredRecoveryItem[];
   searchNodes: number;
   searchNodeLimit: number;
-  /** False when a count proves the selected items cannot fit. Null when the inputs are incomplete. */
+  /** False when the items are proven not to fit. Null when the inputs are incomplete. */
   countBoundFeasible: boolean | null;
 };
 
@@ -52,6 +57,7 @@ export function planRuleRecovery(input: {
   const base = {
     searchNodes: 0,
     searchNodeLimit,
+    missing: [] as string[],
     placed: [] as RequiredRecoveryItem[],
     unplaced: required.map(item => ({ ...item })),
     plan: null,
@@ -59,27 +65,59 @@ export function planRuleRecovery(input: {
   };
 
   const deadline = input.snapshot.goal.deadline;
-  const limit = readNonNegativeInt(constraints.dailyWorkloadLimitMinutes);
-  const duration = readPositiveInt(constraints.activityDurationMinutes);
+  if (constraints.availability === null) {
+    return {
+      ...base,
+      outcome: 'INSUFFICIENT_INFORMATION',
+      reasons: ['unspecified_availability'],
+      missing: ['unspecified_availability'],
+    };
+  }
+  if (constraints.availability != null && validateUserAvailability(constraints.availability).length > 0) {
+    return {
+      ...base,
+      outcome: 'INSUFFICIENT_INFORMATION',
+      reasons: ['invalid_availability'],
+      missing: ['invalid_availability'],
+    };
+  }
+  const dailyLimit = planningLimit(constraints);
+  const unrestricted = dailyLimit == null && constraints.availability?.workload.status === 'UNRESTRICTED';
+  const limit = unrestricted ? Infinity : dailyLimit;
+  const suppliedDuration = readPositiveInt(constraints.activityDurationMinutes);
+  const requiredStepIds = new Set(required.map(item => item.stepId));
   const startMinute = readMinute(constraints.availabilityStartMinute);
+  const durationOf = (stepId: string): number | null => {
+    const step = input.snapshot.steps.find(item => item.id === stepId);
+    return readPositiveInt(step?.taskDurationMinutes) ?? (requiredStepIds.has(stepId) ? suppliedDuration : null);
+  };
   const scheduleProblems = scheduleBlockers(input.snapshot, required);
-  const preserved = preservedByStep(input.snapshot);
-  const touchedCount = estimateActivities(required, preserved);
-  const missing = missingConstraints({
-    deadline,
-    limit,
-    duration,
-    startMinute,
-    needsDuration: required.length > 0,
-    needsStart: required.length > 0 && touchedCount >= 2,
-    ambiguous: scheduleProblems.ambiguous,
-  });
+  const preserved = preservedByStep(input.snapshot, requiredStepIds);
+  const unknownLoadDates = new Set<string>();
+  for (const [stepId, dates] of preserved) {
+    if (durationOf(stepId) == null) for (const date of dates) unknownLoadDates.add(date);
+  }
+  // Optimistic bound for proof and search only. Plans retain actual durations.
+  const minimumMinutes = (stepId: string): number => durationOf(stepId) ?? 1;
+  const missing = missingConstraints({ deadline, limit, ambiguous: scheduleProblems.ambiguous });
+  if (missing.length > 0 && required.some(item => durationOf(item.stepId) == null) && (!unrestricted || startMinute != null)) {
+    missing.push('missing_activity_duration');
+  }
+  const requiredExceedsDailyLimit = dailyLimit != null && required.some(item => minimumMinutes(item.stepId) > dailyLimit);
   if (required.length > 0 && deadline != null && isCivil(deadline) && deadline < input.snapshot.asOf) {
     return {
       ...base,
       outcome: 'INFEASIBLE',
       reasons: ['no_feasible_date'],
       missing: [],
+      countBoundFeasible: false,
+    };
+  }
+  if (dailyLimit != null && [...new Set([...preserved.values()].flat())].some(date => preservedMinutes(date, preserved, minimumMinutes) > dailyLimit)) {
+    return {
+      ...base,
+      outcome: 'INFEASIBLE',
+      reasons: [requiredExceedsDailyLimit ? 'duration_exceeds_daily_limit' : 'existing_workload'],
       countBoundFeasible: false,
     };
   }
@@ -120,7 +158,7 @@ export function planRuleRecovery(input: {
       countBoundFeasible: false,
     };
   }
-  if (deadline == null || limit == null || duration == null) {
+  if (deadline == null || limit == null) {
     return { ...base, outcome: 'INSUFFICIENT_INFORMATION', reasons: missing, missing };
   }
   if (deadline < input.snapshot.asOf) {
@@ -143,17 +181,18 @@ export function planRuleRecovery(input: {
       countBoundFeasible: null,
     };
   }
-  const dates = enumerateDates(input.snapshot.asOf, deadline);
-  const needsStart = touchedCount >= 2;
-  if (needsStart && startMinute == null) {
-    return {
-      ...base,
-      outcome: 'INSUFFICIENT_INFORMATION',
-      reasons: ['missing_availability_start'],
-      missing: ['missing_availability_start'],
-    };
-  }
-  if (duration > limit) {
+  const dates = openDates(enumerateDates(input.snapshot.asOf, deadline), constraints.availability);
+  const packClock = startMinute != null;
+  orderRecovery(required, {
+    dates,
+    preserved,
+    durationOf: minimumMinutes,
+    limit,
+    startMinute: startMinute ?? 0,
+    packClock,
+    deadline,
+  });
+  if (requiredExceedsDailyLimit) {
     return {
       ...base,
       outcome: 'INFEASIBLE',
@@ -162,7 +201,7 @@ export function planRuleRecovery(input: {
       countBoundFeasible: false,
     };
   }
-  if (startMinute != null && startMinute + duration > 1440) {
+  if (startMinute != null && required.some(item => startMinute + minimumMinutes(item.stepId) > 1440)) {
     return {
       ...base,
       outcome: 'INFEASIBLE',
@@ -172,55 +211,53 @@ export function planRuleRecovery(input: {
     };
   }
 
-  const prefix = longestFeasiblePrefix({
-    items: required,
-    dates,
+  const durationMatters = !unrestricted || packClock;
+  const unknownRequired = durationMatters && required.some(item => durationOf(item.stepId) == null);
+  const verifiedDates = durationMatters ? dates.filter(date => !unknownLoadDates.has(date)) : dates;
+  const hasUncertainty = unknownRequired || verifiedDates.length < dates.length;
+  const searchInput = {
     preserved,
-    duration,
+    durationOf: minimumMinutes,
     limit,
     startMinute: startMinute ?? 0,
-    packClock: needsStart,
-  });
-  if (prefix.length === 0) {
+    packClock,
+  };
+  const full = { ...searchInput, items: required, dates };
+  let usedNodes = 0;
+  if (hasUncertainty && !unknownRequired && prefixFits(required, { ...searchInput, dates: verifiedDates })) {
+    const verified = searchAssignments({ ...full, dates: verifiedDates, maxSearchNodes: searchNodeLimit });
+    usedNodes = verified.nodes;
+    if (verified.status === 'found') return complete(verified.placements, usedNodes);
+    if (verified.status === 'limit') return searchFailed(usedNodes);
+  }
+
+  const prefix = longestFeasiblePrefix(full);
+  if (prefix.length === 0 || (hasUncertainty && prefix.length < required.length)) {
     return {
       ...base,
       outcome: 'INFEASIBLE',
-      reasons: infeasibleReasons(required, dates, preserved, duration, limit, startMinute ?? 0, needsStart),
-      missing: [],
+      reasons: infeasibleReasons(required, dates, preserved, minimumMinutes, limit, startMinute ?? 0, packClock),
+      searchNodes: usedNodes,
       countBoundFeasible: false,
     };
   }
-
-  const search = searchAssignments({
-    items: prefix,
-    dates,
-    preserved,
-    duration,
-    limit,
-    startMinute: startMinute ?? 0,
-    packClock: needsStart,
-    maxSearchNodes: searchNodeLimit,
-  });
-  if (search.status === 'limit') {
-    return {
-      ...base,
-      outcome: 'SEARCH_FAILED',
-      reasons: ['search_node_limit'],
-      missing: [],
-      searchNodes: search.nodes,
-      countBoundFeasible: true,
-      unplaced: required.map(item => ({ ...item })),
-    };
-  }
-  if (search.status !== 'found') {
+  const search = searchAssignments({ ...full, items: prefix, maxSearchNodes: searchNodeLimit - usedNodes });
+  const searchNodes = usedNodes + search.nodes;
+  if (search.status === 'limit') return searchFailed(searchNodes);
+  if (search.status === 'none') {
     return {
       ...base,
       outcome: 'INFEASIBLE',
       reasons: ['no_assignment'],
       missing: [],
-      searchNodes: search.nodes,
+      searchNodes,
       countBoundFeasible: false,
     };
+  }
+
+  if (hasUncertainty) {
+    const reason = unknownRequired ? 'missing_activity_duration' : 'unknown_existing_workload';
+    return { ...base, outcome: 'INSUFFICIENT_INFORMATION', reasons: [reason], missing: [reason], searchNodes };
   }
 
   const remaining = [...search.placements];
@@ -236,40 +273,53 @@ export function planRuleRecovery(input: {
       placed.push({ ...item });
     }
   }
-  const reasons = unplaced.length > 0 ? ['full_recovery_exceeds_capacity'] : [];
-  return {
-    outcome: 'PLAN_GENERATED',
-    reasons,
-    missing: [],
-    placed,
-    unplaced,
-    searchNodes: search.nodes,
-    searchNodeLimit,
-    countBoundFeasible: unplaced.length === 0,
-    plan: buildPlan({
-      goalId: input.snapshot.goal.id,
-      placements: search.placements,
-      preserved,
-      duration,
-      startMinute,
-    }),
-  };
+  if (unplaced.length > 0) {
+    return {
+      ...base,
+      outcome: 'INFEASIBLE',
+      reasons: ['full_recovery_exceeds_capacity'],
+      missing: [],
+      placed,
+      unplaced,
+      searchNodes,
+      countBoundFeasible: false,
+    };
+  }
+  return complete(search.placements, searchNodes);
+
+  function complete(placements: Placement[], nodes: number): RulePlanningResult {
+    return {
+      ...base,
+      outcome: 'PLAN_GENERATED',
+      reasons: [],
+      missing: [],
+      placed: required,
+      unplaced: [],
+      searchNodes: nodes,
+      countBoundFeasible: true,
+      plan: buildPlan({ goalId: input.snapshot.goal.id, placements, preserved, durationOf, startMinute }),
+    };
+  }
+
+  function searchFailed(nodes: number): RulePlanningResult {
+    return {
+      ...base,
+      outcome: 'SEARCH_FAILED',
+      reasons: ['search_node_limit'],
+      searchNodes: nodes,
+      countBoundFeasible: true,
+    };
+  }
 }
 
 function missingConstraints(input: {
   deadline: string | null;
   limit: number | null;
-  duration: number | null;
-  startMinute: number | null;
-  needsDuration: boolean;
-  needsStart: boolean;
   ambiguous: string[];
 }): string[] {
   const missing: string[] = [];
   if (input.deadline == null || !isCivil(input.deadline)) missing.push('missing_deadline');
   if (input.limit == null) missing.push('missing_daily_workload_limit');
-  if (input.needsDuration && input.duration == null) missing.push('missing_activity_duration');
-  if (input.needsStart && input.startMinute == null) missing.push('missing_availability_start');
   if (input.ambiguous.length > 0) missing.push('ambiguous_schedule');
   return missing;
 }
@@ -279,11 +329,13 @@ function scheduleBlockers(snapshot: ProgressSnapshot, required: RequiredRecovery
   const ambiguous: string[] = [];
   const unknown: string[] = [];
   const archived: string[] = [];
+  for (const step of snapshot.steps) {
+    if (step.occurrenceStatus !== 'scheduled') ambiguous.push(step.id);
+  }
   for (const item of required) {
     const step = steps.get(item.stepId);
     if (!step) unknown.push(item.stepId);
     else if (step.lifecycle === 'archived') archived.push(item.stepId);
-    else if (step.occurrenceStatus !== 'scheduled') ambiguous.push(item.stepId);
   }
   return {
     ambiguous: [...new Set(ambiguous)].sort(),
@@ -292,10 +344,12 @@ function scheduleBlockers(snapshot: ProgressSnapshot, required: RequiredRecovery
   };
 }
 
-function preservedByStep(snapshot: ProgressSnapshot): Map<string, string[]> {
+function preservedByStep(snapshot: ProgressSnapshot, requiredStepIds: Set<string>): Map<string, string[]> {
   const byStep = new Map<string, string[]>();
   for (const occurrence of snapshot.occurrences) {
-    if (occurrence.status !== 'DONE') continue;
+    const otherStep = !requiredStepIds.has(occurrence.stepId);
+    const occupies = occurrence.status === 'DONE' || (otherStep && (occurrence.status === 'TODO' || occurrence.status === 'FUTURE'));
+    if (!occupies) continue;
     const dates = byStep.get(occurrence.stepId) ?? [];
     dates.push(occurrence.date);
     byStep.set(occurrence.stepId, dates);
@@ -304,18 +358,56 @@ function preservedByStep(snapshot: ProgressSnapshot): Map<string, string[]> {
   return byStep;
 }
 
-function estimateActivities(required: RequiredRecoveryItem[], preserved: Map<string, string[]>): number {
-  const steps = new Set(required.map(item => item.stepId));
-  let preservedCount = 0;
-  for (const stepId of steps) preservedCount += preserved.get(stepId)?.length ?? 0;
-  return preservedCount + required.length;
+function orderRecovery(
+  items: RequiredRecoveryItem[],
+  input: {
+    dates: string[];
+    preserved: Map<string, string[]>;
+    durationOf: (stepId: string) => number;
+    limit: number;
+    startMinute: number;
+    packClock: boolean;
+    deadline: string;
+  }
+) {
+  const openCount = new Map<RequiredRecoveryItem, number>();
+  for (const item of items) openCount.set(item, feasibleDateCount(item, input));
+  items.sort(
+    (left, right) =>
+      input.deadline.localeCompare(input.deadline) ||
+      (openCount.get(left) ?? 0) - (openCount.get(right) ?? 0) ||
+      input.durationOf(right.stepId) - input.durationOf(left.stepId) ||
+      left.missedDate.localeCompare(right.missedDate) ||
+      left.stepId.localeCompare(right.stepId)
+  );
+}
+
+function feasibleDateCount(
+  item: RequiredRecoveryItem,
+  input: {
+    dates: string[];
+    preserved: Map<string, string[]>;
+    durationOf: (stepId: string) => number;
+    limit: number;
+    startMinute: number;
+    packClock: boolean;
+  }
+): number {
+  const taken = new Set(input.preserved.get(item.stepId) ?? []);
+  const minutes = input.durationOf(item.stepId);
+  return input.dates.filter(date => {
+    if (taken.has(date)) return false;
+    const used = preservedMinutes(date, input.preserved, input.durationOf);
+    if (used + minutes > input.limit) return false;
+    return !input.packClock || input.startMinute + used + minutes <= 1440;
+  }).length;
 }
 
 function longestFeasiblePrefix(input: {
   items: RequiredRecoveryItem[];
   dates: string[];
   preserved: Map<string, string[]>;
-  duration: number;
+  durationOf: (stepId: string) => number;
   limit: number;
   startMinute: number;
   packClock: boolean;
@@ -332,7 +424,7 @@ function prefixFits(
   input: {
     dates: string[];
     preserved: Map<string, string[]>;
-    duration: number;
+    durationOf: (stepId: string) => number;
     limit: number;
     startMinute: number;
     packClock: boolean;
@@ -347,26 +439,24 @@ function prefixFits(
   }
   let capacity = 0;
   for (const date of input.dates) {
-    const preservedCount = preservedOnDate(date, steps, input.preserved);
-    const preservedMinutes = preservedCount * input.duration;
-    if (preservedMinutes > input.limit) return false;
-    const workSlots = Math.floor((input.limit - preservedMinutes) / input.duration);
-    const clockSlots = input.packClock
-      ? Math.floor((1440 - input.startMinute - preservedMinutes) / input.duration)
-      : workSlots;
-    capacity += Math.max(0, Math.min(workSlots, clockSlots));
+    const used = preservedMinutes(date, input.preserved, input.durationOf);
+    if (used > input.limit) return false;
+    const workRoom = input.limit - used;
+    const clockRoom = input.packClock ? 1440 - input.startMinute - used : workRoom;
+    capacity += Math.max(0, Math.min(workRoom, clockRoom));
   }
-  if (pastOverload(steps, input.preserved, input.dates, input.duration, input.limit, input.startMinute, input.packClock)) {
+  if (pastOverload(steps, input.preserved, input.dates, input.durationOf, input.limit, input.startMinute, input.packClock)) {
     return false;
   }
-  return items.length <= capacity;
+  const needed = items.reduce((sum, item) => sum + input.durationOf(item.stepId), 0);
+  return needed <= capacity;
 }
 
 function pastOverload(
   steps: Set<string>,
   preserved: Map<string, string[]>,
   candidateDates: string[],
-  duration: number,
+  durationOf: (stepId: string) => number,
   limit: number,
   startMinute: number,
   packClock: boolean
@@ -376,7 +466,7 @@ function pastOverload(
   for (const stepId of steps) {
     for (const date of preserved.get(stepId) ?? []) {
       if (candidate.has(date)) continue;
-      perDate.set(date, (perDate.get(date) ?? 0) + duration);
+      perDate.set(date, (perDate.get(date) ?? 0) + durationOf(stepId));
     }
   }
   for (const minutes of perDate.values()) {
@@ -390,7 +480,7 @@ function infeasibleReasons(
   items: RequiredRecoveryItem[],
   dates: string[],
   preserved: Map<string, string[]>,
-  duration: number,
+  durationOf: (stepId: string) => number,
   limit: number,
   startMinute: number,
   packClock: boolean
@@ -403,8 +493,8 @@ function infeasibleReasons(
   for (const [stepId, count] of counts) {
     if (count > dates.length - (blocked.get(stepId)?.size ?? 0)) reasons.push('step_exceeds_available_days');
   }
-  if (pastOverload(steps, preserved, dates, duration, limit, startMinute, packClock)) reasons.push('preserved_workload');
-  if (!prefixFits(items.slice(0, 1), { dates, preserved, duration, limit, startMinute, packClock }) && reasons.length === 0) {
+  if (pastOverload(steps, preserved, dates, durationOf, limit, startMinute, packClock)) reasons.push('preserved_workload');
+  if (!prefixFits(items.slice(0, 1), { dates, preserved, durationOf, limit, startMinute, packClock }) && reasons.length === 0) {
     reasons.push('workload_capacity');
   }
   if (reasons.length === 0) reasons.push('workload_capacity');
@@ -415,28 +505,21 @@ function searchAssignments(input: {
   items: RequiredRecoveryItem[];
   dates: string[];
   preserved: Map<string, string[]>;
-  duration: number;
+  durationOf: (stepId: string) => number;
   limit: number;
   startMinute: number;
   packClock: boolean;
   maxSearchNodes: number;
 }): { status: 'found' | 'limit' | 'none'; nodes: number; placements: Placement[] } {
   const steps = new Set(input.items.map(item => item.stepId));
-  const preservedCount = new Map<string, number>();
   const preservedSteps = new Map<string, Set<string>>();
   for (const date of input.dates) {
     const present = new Set<string>();
-    let count = 0;
     for (const stepId of steps) {
-      if ((input.preserved.get(stepId) ?? []).includes(date)) {
-        present.add(stepId);
-        count += 1;
-      }
+      if ((input.preserved.get(stepId) ?? []).includes(date)) present.add(stepId);
     }
-    preservedCount.set(date, count);
     preservedSteps.set(date, present);
   }
-  const addedCount = new Map<string, number>();
   const addedSteps = new Map<string, string[]>();
   const placements: Placement[] = [];
   let nodes = 0;
@@ -448,25 +531,45 @@ function searchAssignments(input: {
     if (nodes >= input.maxSearchNodes) return 'limit';
     nodes += 1;
     if (index === input.items.length) return 'found';
+    if (remainingMinutes(index) > freeCapacity()) return 'none';
     const item = input.items[index];
     for (const date of input.dates) {
       if ((preservedSteps.get(date)?.has(item.stepId) ?? false) || (addedSteps.get(date) ?? []).includes(item.stepId)) continue;
-      const count = (preservedCount.get(date) ?? 0) + (addedCount.get(date) ?? 0);
-      const minutes = count * input.duration;
-      if (minutes + input.duration > input.limit) continue;
-      if (input.packClock && input.startMinute + minutes + input.duration > 1440) continue;
+      const minutes = usedMinutes(date);
+      const activityMinutes = input.durationOf(item.stepId);
+      if (minutes + activityMinutes > input.limit) continue;
+      if (input.packClock && input.startMinute + minutes + activityMinutes > 1440) continue;
       placements.push({ item, date });
-      addedCount.set(date, (addedCount.get(date) ?? 0) + 1);
       const stepsOnDate = addedSteps.get(date) ?? [];
       stepsOnDate.push(item.stepId);
       addedSteps.set(date, stepsOnDate);
       const next = visit(index + 1);
       if (next !== 'none') return next;
       placements.pop();
-      addedCount.set(date, (addedCount.get(date) ?? 1) - 1);
       stepsOnDate.pop();
     }
     return 'none';
+  }
+
+  function usedMinutes(date: string): number {
+    return preservedMinutes(date, input.preserved, input.durationOf) + (addedSteps.get(date) ?? []).reduce((sum, stepId) => sum + input.durationOf(stepId), 0);
+  }
+
+  function freeCapacity(): number {
+    let capacity = 0;
+    for (const date of input.dates) {
+      const used = usedMinutes(date);
+      const workRoom = input.limit - used;
+      const clockRoom = input.packClock ? 1440 - input.startMinute - used : workRoom;
+      capacity += Math.max(0, Math.min(workRoom, clockRoom));
+    }
+    return capacity;
+  }
+
+  function remainingMinutes(index: number): number {
+    let needed = 0;
+    for (let cursor = index; cursor < input.items.length; cursor += 1) needed += input.durationOf(input.items[cursor].stepId);
+    return needed;
   }
 }
 
@@ -474,7 +577,7 @@ function buildPlan(input: {
   goalId: string;
   placements: Placement[];
   preserved: Map<string, string[]>;
-  duration: number;
+  durationOf: (stepId: string) => number | null;
   startMinute: number | null;
 }): RecoveryPlan {
   const steps = [...new Set(input.placements.map(item => item.item.stepId))].sort();
@@ -485,7 +588,7 @@ function buildPlan(input: {
         activityId: `preserve:${stepId}:${date}`,
         stepId,
         date,
-        durationMinutes: input.duration,
+        durationMinutes: input.durationOf(stepId),
         ...(input.startMinute == null ? {} : { startMinuteOfDay: input.startMinute }),
       });
     }
@@ -501,16 +604,16 @@ function buildPlan(input: {
       activityId: `recover:${placement.item.stepId}:${placement.item.missedDate}:${index}`,
       stepId: placement.item.stepId,
       date: placement.date,
-      durationMinutes: input.duration,
+      durationMinutes: input.durationOf(placement.item.stepId),
       ...(input.startMinute == null ? {} : { startMinuteOfDay: input.startMinute }),
     });
   });
-  if (input.startMinute != null) assignStarts(activities, input.startMinute, input.duration);
+  if (input.startMinute != null) assignStarts(activities, input.startMinute);
   activities.sort((left, right) => left.date.localeCompare(right.date) || left.activityId.localeCompare(right.activityId));
   return { goalId: input.goalId, activities };
 }
 
-function assignStarts(activities: RecoveryPlan['activities'], startMinute: number, duration: number) {
+function assignStarts(activities: RecoveryPlan['activities'], startMinute: number) {
   const byDate = new Map<string, RecoveryPlan['activities']>();
   for (const activity of activities) {
     const group = byDate.get(activity.date) ?? [];
@@ -519,10 +622,21 @@ function assignStarts(activities: RecoveryPlan['activities'], startMinute: numbe
   }
   for (const group of byDate.values()) {
     group.sort((left, right) => left.activityId.localeCompare(right.activityId));
-    group.forEach((activity, index) => {
-      activity.startMinuteOfDay = startMinute + index * duration;
-    });
+    let cursor = startMinute;
+    for (const activity of group) {
+      activity.startMinuteOfDay = cursor;
+      if (activity.durationMinutes == null) throw new Error('Cannot assign start times without confirmed durations.');
+      cursor += activity.durationMinutes;
+    }
   }
+}
+
+function preservedMinutes(date: string, preserved: Map<string, string[]>, durationOf: (stepId: string) => number): number {
+  let total = 0;
+  for (const [stepId, dates] of preserved) {
+    if (dates.includes(date)) total += durationOf(stepId);
+  }
+  return total;
 }
 
 function blockedDates(steps: Set<string>, preserved: Map<string, string[]>, dates: string[]): Map<string, Set<string>> {
@@ -547,6 +661,28 @@ function normalizeLimit(value: number | undefined): number {
   if (value == null) return RULE_SEARCH_NODE_LIMIT;
   if (!Number.isInteger(value) || value < 0) throw new RangeError('maxSearchNodes must be an integer >= 0');
   return value;
+}
+
+function planningLimit(constraints: RulePlanningConstraints): number | null {
+  const stated = readNonNegativeInt(constraints.dailyWorkloadLimitMinutes);
+  const workload = constraints.availability?.workload;
+  if (workload?.status !== 'LIMITED') return stated;
+  const cap = readNonNegativeInt(workload.minutes);
+  if (cap == null) return stated;
+  return stated == null ? cap : Math.min(stated, cap);
+}
+
+function openDates(dates: string[], availability: UserAvailability | null | undefined): string[] {
+  if (availability == null) return dates;
+  const weekdays = new Set(availability.unavailableWeekdays);
+  const blocked = new Set(availability.unavailableDates);
+  return dates.filter(date => !blocked.has(date) && !weekdays.has(weekdayNumber(date)));
+}
+
+function weekdayNumber(date: string): number {
+  const parsed = parseCivil(date);
+  if (!parsed) return -1;
+  return new Date(Date.UTC(parsed.y, parsed.m - 1, parsed.d)).getUTCDay();
 }
 
 function readNonNegativeInt(value: number | null | undefined): number | null {

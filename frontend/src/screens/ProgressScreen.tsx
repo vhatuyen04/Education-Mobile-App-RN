@@ -9,6 +9,7 @@ import { Pill } from '../components/Pill';
 import { colors } from '../theme/colors';
 import { toast } from '../utils/toast';
 import { useAuth } from '../auth/AuthContext';
+import { useSettings } from '../settings/SettingsContext';
 import * as authApi from '../api/auth';
 import { getFailedGoalsMap, type FailedReason } from '../motivation/failedGoals';
 import { countVisibleGoals } from '../motivation/goalSummary';
@@ -121,6 +122,7 @@ export function ProgressScreen() {
   const didFocusProofs = useRef(false);
   const holdScroll = useRef(false);
   const { state } = useAuth();
+  const { settings } = useSettings();
 
   const [goals, setGoals] = useState<Goal[]>([]);
   const [loading, setLoading] = useState(false);
@@ -321,9 +323,11 @@ export function ProgressScreen() {
             <Text style={styles.hTitle}>Progress</Text>
             <View style={styles.hSub}>
               <Pill dot>Achievements</Pill>
-              <Pill>
-                Score: <Text style={styles.bold}>{score}</Text>
-              </Pill>
+              {settings.rankingMode ? (
+                <Pill>
+                  Score: <Text style={styles.bold}>{score}</Text>
+                </Pill>
+              ) : null}
               <Pill>
                 Goal streak: <Text style={styles.bold}>{goalStreakDays}</Text>
               </Pill>
@@ -342,21 +346,23 @@ export function ProgressScreen() {
           </Pressable>
         </View>
 
-        <Card>
-          <View style={styles.cardTitleRow}>
-            <Text style={styles.cardTitle}>Trend</Text>
-          </View>
-          <View style={{ height: 10 }} />
-          {scoreHistory.length === 0 ? (
-            <Text style={styles.meta}>No progress data yet.</Text>
-          ) : (
-            <View style={{ alignItems: 'center' }}>
-              <TrendChart data={scoreHistory} />
-              <View style={{ height: 10 }} />
-              <Text style={styles.meta}>Score over time</Text>
+        {settings.rankingMode ? (
+          <Card>
+            <View style={styles.cardTitleRow}>
+              <Text style={styles.cardTitle}>Trend</Text>
             </View>
-          )}
-        </Card>
+            <View style={{ height: 10 }} />
+            {scoreHistory.length === 0 ? (
+              <Text style={styles.meta}>No progress data yet.</Text>
+            ) : (
+              <View style={{ alignItems: 'center' }}>
+                <TrendChart data={scoreHistory} />
+                <View style={{ height: 10 }} />
+                <Text style={styles.meta}>Score over time</Text>
+              </View>
+            )}
+          </Card>
+        ) : null}
 
         <Card>
           <View style={styles.cardTitleRow}>

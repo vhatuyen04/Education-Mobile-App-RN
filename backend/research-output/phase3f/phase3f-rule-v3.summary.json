@@ -1,0 +1,199 @@
+{
+  "experimentId": "phase3f-rule-v3",
+  "recordedAt": "2026-11-28T05:07:03.033Z",
+  "plannerVersion": "rule-v3",
+  "searchNodeLimit": 256,
+  "scenarios": 12,
+  "feasibilityMatches": 10,
+  "feasibilityDenominator": 12,
+  "planner": {
+    "PLAN_GENERATED": 8,
+    "INSUFFICIENT_INFORMATION": 0,
+    "INFEASIBLE": 2,
+    "SEARCH_FAILED": 2
+  },
+  "provenInfeasible": [
+    "oversize-10",
+    "pigeon-20"
+  ],
+  "searchFailed": [
+    "overflow-28",
+    "halfcap-48"
+  ],
+  "verifier": {
+    "PASS": 8,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "notRun": 4
+  },
+  "coverage": {
+    "definition": {
+      "denominator": "Sum of required recovery items declared on every row, including rows with no plan.",
+      "rawCoverage": "Sum of rawCovered. A matching activity counts before any verdict.",
+      "verifiedCoverage": "Sum of rawCovered on rows whose date-level verdict is PASS. FAIL, UNKNOWN, and a missing verdict contribute 0."
+    },
+    "rawCoverage": {
+      "covered": 202,
+      "required": 308,
+      "percentage": 0.6558441558441559
+    },
+    "verifiedCoverage": {
+      "covered": 202,
+      "required": 308,
+      "percentage": 0.6558441558441559
+    }
+  },
+  "maxPlanningRuntimeMs": 18.539,
+  "planningRuntimeMs": 54.985,
+  "searchNodes": 738,
+  "scale": [
+    {
+      "scenarioId": "fit-4",
+      "requiredCount": 4,
+      "candidateDates": 4,
+      "plannerOutcome": "PLAN_GENERATED",
+      "planningRuntimeMs": 18.539,
+      "searchNodes": 5,
+      "verifierVerdict": "PASS",
+      "verifiedCovered": 4,
+      "required": 4
+    },
+    {
+      "scenarioId": "mix-8",
+      "requiredCount": 8,
+      "candidateDates": 6,
+      "plannerOutcome": "PLAN_GENERATED",
+      "planningRuntimeMs": 0.918,
+      "searchNodes": 9,
+      "verifierVerdict": "PASS",
+      "verifiedCovered": 8,
+      "required": 8
+    },
+    {
+      "scenarioId": "oversize-10",
+      "requiredCount": 10,
+      "candidateDates": 8,
+      "plannerOutcome": "INFEASIBLE",
+      "planningRuntimeMs": 1.084,
+      "searchNodes": 0,
+      "verifierVerdict": null,
+      "verifiedCovered": 0,
+      "required": 10
+    },
+    {
+      "scenarioId": "backtrack-17",
+      "requiredCount": 17,
+      "candidateDates": 9,
+      "plannerOutcome": "PLAN_GENERATED",
+      "planningRuntimeMs": 0.63,
+      "searchNodes": 20,
+      "verifierVerdict": "PASS",
+      "verifiedCovered": 17,
+      "required": 17
+    },
+    {
+      "scenarioId": "pigeon-20",
+      "requiredCount": 20,
+      "candidateDates": 11,
+      "plannerOutcome": "INFEASIBLE",
+      "planningRuntimeMs": 0.906,
+      "searchNodes": 12,
+      "verifierVerdict": null,
+      "verifiedCovered": 0,
+      "required": 20
+    },
+    {
+      "scenarioId": "fit-24",
+      "requiredCount": 24,
+      "candidateDates": 13,
+      "plannerOutcome": "PLAN_GENERATED",
+      "planningRuntimeMs": 1.545,
+      "searchNodes": 25,
+      "verifierVerdict": "PASS",
+      "verifiedCovered": 24,
+      "required": 24
+    },
+    {
+      "scenarioId": "overflow-28",
+      "requiredCount": 28,
+      "candidateDates": 15,
+      "plannerOutcome": "SEARCH_FAILED",
+      "planningRuntimeMs": 9.832,
+      "searchNodes": 256,
+      "verifierVerdict": null,
+      "verifiedCovered": 0,
+      "required": 28
+    },
+    {
+      "scenarioId": "tight-32",
+      "requiredCount": 32,
+      "candidateDates": 17,
+      "plannerOutcome": "PLAN_GENERATED",
+      "planningRuntimeMs": 3.27,
+      "searchNodes": 33,
+      "verifierVerdict": "PASS",
+      "verifiedCovered": 32,
+      "required": 32
+    },
+    {
+      "scenarioId": "fit-36",
+      "requiredCount": 36,
+      "candidateDates": 18,
+      "plannerOutcome": "PLAN_GENERATED",
+      "planningRuntimeMs": 2.995,
+      "searchNodes": 37,
+      "verifierVerdict": "PASS",
+      "verifiedCovered": 36,
+      "required": 36
+    },
+    {
+      "scenarioId": "weekend-40",
+      "requiredCount": 40,
+      "candidateDates": 20,
+      "plannerOutcome": "PLAN_GENERATED",
+      "planningRuntimeMs": 2.7,
+      "searchNodes": 41,
+      "verifierVerdict": "PASS",
+      "verifiedCovered": 40,
+      "required": 40
+    },
+    {
+      "scenarioId": "backtrack-41",
+      "requiredCount": 41,
+      "candidateDates": 21,
+      "plannerOutcome": "PLAN_GENERATED",
+      "planningRuntimeMs": 3.267,
+      "searchNodes": 44,
+      "verifierVerdict": "PASS",
+      "verifiedCovered": 41,
+      "required": 41
+    },
+    {
+      "scenarioId": "halfcap-48",
+      "requiredCount": 48,
+      "candidateDates": 24,
+      "plannerOutcome": "SEARCH_FAILED",
+      "planningRuntimeMs": 9.299,
+      "searchNodes": 256,
+      "verifierVerdict": null,
+      "verifiedCovered": 0,
+      "required": 48
+    }
+  ],
+  "discrepancies": [
+    {
+      "scenarioId": "overflow-28",
+      "expectedFeasibility": "INFEASIBLE",
+      "predictedFeasibility": "SEARCH_FAILED",
+      "plannerOutcome": "SEARCH_FAILED",
+      "searchNodes": 256
+    },
+    {
+      "scenarioId": "halfcap-48",
+      "expectedFeasibility": "INFEASIBLE",
+      "predictedFeasibility": "SEARCH_FAILED",
+      "plannerOutcome": "SEARCH_FAILED",
+      "searchNodes": 256
+    }
+  ]
+}

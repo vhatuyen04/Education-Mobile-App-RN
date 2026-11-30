@@ -547,9 +547,9 @@ export const pipelineScenarios: PipelineScenario[] = [
     id: 'goal-b-time-conflict',
     category: 'application-realistic',
     goalId: GOAL_B_ID,
-    note: '22 Nov starts one hour at 08:00 and another at 08:30. The daily limit is 180, so the overlap is the only violation.',
-    expectedVerdict: 'FAIL',
-    expectedViolationCodes: ['TIME_CONFLICT'],
+    note: '22 Nov starts one hour at 08:00 and another at 08:30. The daily limit is 180. Overlap is outside the date-level verdict.',
+    expectedVerdict: 'PASS',
+    expectedViolationCodes: [],
     expectedNotEvaluated: [],
     expectRecoversMissedWork: true,
     plan: {
@@ -569,7 +569,7 @@ export const pipelineScenarios: PipelineScenario[] = [
     note: 'Dates are present, but no duration, start time, or daily limit is supplied. This must stay UNKNOWN.',
     expectedVerdict: 'UNKNOWN',
     expectedViolationCodes: [],
-    expectedNotEvaluated: ['TIME_CONFLICT', 'WORKLOAD'],
+    expectedNotEvaluated: ['WORKLOAD'],
     expectRecoversMissedWork: null,
     plan: {
       goalId: GOAL_A_ID,

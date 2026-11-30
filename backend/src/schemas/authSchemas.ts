@@ -63,22 +63,43 @@ export const UpdateGoalSchema = z.object({
 
 export const CreateEventSchema = z.object({
   title: z.string().min(1),
+  description: z.string().optional().nullable(),
   startAt: z.string().datetime(),
   endAt: z.string().datetime().optional(),
   repeat: z.string().min(1).optional(),
   seriesEndAt: z.string().datetime().optional(),
 });
 
+export const EventDefinitionSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().optional().nullable(),
+  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  startTime: z.string().regex(/^\d{2}:\d{2}$/),
+  endTime: z.string().regex(/^\d{2}:\d{2}$/),
+  repeat: z.string().min(1),
+  repeatDay: z.number().int().optional().nullable(),
+  repeatMonth: z.number().int().optional().nullable(),
+  repeatDays: z.array(z.number().int()).optional(),
+  customDates: z.array(z.string()).optional(),
+  excludedDates: z.array(z.string()).optional(),
+});
+
+export const UpdateEventDefinitionSchema = EventDefinitionSchema.partial();
+
 export const ListRangeSchema = z.object({
   from: z.string().datetime().optional(),
   to: z.string().datetime().optional(),
+  view: z.enum(['definitions', 'occurrences']).optional(),
 });
 
 export const UpdateEventSchema = z.object({
   title: z.string().min(1).optional(),
+  description: z.string().optional().nullable(),
   startAt: z.string().datetime().optional(),
   endAt: z.string().datetime().optional().nullable(),
   repeat: z.string().min(1).optional().nullable(),
+  seriesEndAt: z.string().datetime().optional().nullable(),
 });
 
 export const LeaderboardFieldQuerySchema = z.object({

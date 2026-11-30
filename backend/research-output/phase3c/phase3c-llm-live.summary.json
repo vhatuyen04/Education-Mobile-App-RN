@@ -36,13 +36,13 @@
         "PASS": 0,
         "FAIL": 0,
         "UNKNOWN": 2,
-        "notRun": 0
+        "unavailable": 0
       },
       "finalVerifier": {
         "PASS": 0,
         "FAIL": 0,
         "UNKNOWN": 2,
-        "notRun": 0
+        "unavailable": 0
       },
       "rawCoverage": {
         "covered": 1,
@@ -81,13 +81,13 @@
         "PASS": 0,
         "FAIL": 0,
         "UNKNOWN": 2,
-        "notRun": 0
+        "unavailable": 0
       },
       "finalVerifier": {
         "PASS": 1,
         "FAIL": 0,
         "UNKNOWN": 1,
-        "notRun": 0
+        "unavailable": 0
       },
       "rawCoverage": {
         "covered": 1,
@@ -110,5 +110,6 @@
       "unknownCountedAsPass": false,
       "notRequiredCountedAsRecoverySuccess": false
     }
-  }
+  },
+  "verdict": "date-level"
 }

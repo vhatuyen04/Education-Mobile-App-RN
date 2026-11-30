@@ -1,8 +1,8 @@
 /**
  * Missed occurrences the experiment wants a recovery method to reschedule.
  *
- * This list is not an input to verifyRecoveryPlan. A plan can PASS every
- * constraint while leaving these dates uncovered.
+ * Pass this list as constraints.requiredRecovery to verify completeness.
+ * Omitted there, a plan can still pass the other checks while leaving dates uncovered.
  */
 
 import { STEP_FRI_ID, STEP_IMPLEMENT_ID, STEP_STUDY_ID } from '../fixtures/pipelineFixtures.js';

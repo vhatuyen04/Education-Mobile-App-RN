@@ -11,7 +11,7 @@ import { verifyRecoveryPlan, type RecoveryConstraints } from '../../goals/verify
 import { planRuleRecovery, type PlannerOutcome, type RulePlanningResult } from '../rulePlanner.js';
 import { measureRecoveryCoverage } from './coverage.js';
 import type { ExperimentTask } from './experimentRunner.js';
-import { assertRecordedAt } from './experimentRunner.js';
+import { assertRecordedAt, dateLevelRecord } from './experimentRunner.js';
 
 export const RULE_EXPERIMENT_ID = 'phase3b-rule';
 export const RULE_METHOD_ID = 'RULE_BASED';
@@ -48,9 +48,19 @@ export type RuleExperimentSummary = {
   planner: Record<PlannerOutcome, number>;
   verifier: { PASS: number; FAIL: number; UNKNOWN: number; notRun: number };
   recoveryClass: Record<RecoveryClass, number>;
-  rawCoverage: { covered: number; required: number; percentage: number | null };
-  verifiedCoverage: { covered: number; required: number; percentage: number | null };
+  rawCoverage: CoverageCount;
+  verifiedCoverage: CoverageCount;
 };
+
+export type CoverageCount = { covered: number; required: number; percentage: number | null };
+export type DateVerdict = 'PASS' | 'FAIL' | 'UNKNOWN' | null;
+
+/** Both ratios use the same denominator: declared required items, including rows with no plan. */
+export const COVERAGE_DEFINITION = {
+  denominator: 'Sum of required recovery items declared on every row, including rows with no plan.',
+  rawCoverage: 'Sum of rawCovered. A matching activity counts before any verdict.',
+  verifiedCoverage: 'Sum of rawCovered on rows whose date-level verdict is PASS. FAIL, UNKNOWN, and a missing verdict contribute 0.',
+} as const;
 
 export function classifyVerifiedRecovery(input: {
   required: number;
@@ -111,17 +121,16 @@ export function summarizeRuleResults(input: {
     NO_RECOVERY: 0,
     NOT_GENERATED: 0,
   };
-  let rawCovered = 0;
-  let verifiedCovered = 0;
-  let required = 0;
+  const coverage = summarizeCoverageMetrics(input.results.map(result => ({
+    required: result.required,
+    rawCovered: result.rawCovered,
+    dateVerdict: result.verifierVerdict,
+  })));
   for (const result of input.results) {
     planner[result.plannerOutcome] += 1;
     if (result.verifierVerdict == null) verifier.notRun += 1;
     else verifier[result.verifierVerdict] += 1;
     recoveryClass[result.recoveryClass] += 1;
-    rawCovered += result.rawCovered;
-    verifiedCovered += result.verifiedCovered;
-    required += result.required;
   }
   return {
     experimentId: input.experimentId,
@@ -132,6 +141,30 @@ export function summarizeRuleResults(input: {
     planner,
     verifier,
     recoveryClass,
+    rawCoverage: coverage.rawCoverage,
+    verifiedCoverage: coverage.verifiedCoverage,
+  };
+}
+
+export function summarizeCoverageMetrics(rows: Array<{
+  required: number;
+  rawCovered: number;
+  dateVerdict: DateVerdict;
+}>): {
+  definition: typeof COVERAGE_DEFINITION;
+  rawCoverage: CoverageCount;
+  verifiedCoverage: CoverageCount;
+} {
+  let required = 0;
+  let rawCovered = 0;
+  let verifiedCovered = 0;
+  for (const row of rows) {
+    required += row.required;
+    rawCovered += row.rawCovered;
+    if (row.dateVerdict === 'PASS') verifiedCovered += row.rawCovered;
+  }
+  return {
+    definition: COVERAGE_DEFINITION,
     rawCoverage: coverageRatio(rawCovered, required),
     verifiedCoverage: coverageRatio(verifiedCovered, required),
   };
@@ -187,10 +220,11 @@ function finishRuleResult(input: {
     plan: input.planned.plan,
     requiredRecovery: input.requiredRecovery,
   });
+  const dated = dateLevelRecord(verified);
   const classified = classifyVerifiedRecovery({
     required: input.requiredRecovery.length,
     covered: coverage.covered.length,
-    verdict: verified.verdict,
+    verdict: dated.verdict,
   });
   return {
     experimentId: input.experimentId,
@@ -203,9 +237,9 @@ function finishRuleResult(input: {
     reasons: input.planned.reasons,
     missing: input.planned.missing,
     plan: input.planned.plan,
-    verifierVerdict: verified.verdict,
-    violationCodes: verified.violations.map(item => item.code),
-    notEvaluated: verified.notEvaluated.map(item => item.code),
+    verifierVerdict: dated.verdict,
+    violationCodes: dated.violationCodes,
+    notEvaluated: dated.notEvaluated,
     rawCovered: coverage.covered.length,
     required: input.requiredRecovery.length,
     verifiedCovered: classified.verifiedCovered,

@@ -1,0 +1,181 @@
+{
+  "experimentId": "phase3e-llm-gpt-4.1",
+  "recordedAt": "2026-11-28T04:39:06.786Z",
+  "promptVersion": "tdk-recovery-prompt-v7",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "temperature": 0,
+  "jsonObject": true,
+  "maxOutputTokens": 2000,
+  "requestsPerScenario": 1,
+  "repairOrRetry": false,
+  "scenarios": 30,
+  "modelCalls": 29,
+  "feasibilityMatches": 25,
+  "labelled": 29,
+  "unlabelled": [
+    "unspecified-availability"
+  ],
+  "discrepancies": [
+    {
+      "scenarioId": "mixed-schedules-mixed-durations",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "existing-only-day-exceeds",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "WORKLOAD_EXCEEDED"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "one-day-two-recoveries",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ],
+      "parseErrors": [],
+      "providerError": null
+    },
+    {
+      "scenarioId": "missing-workload-limit",
+      "expectedFeasibility": "NOT_EVALUABLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "UNKNOWN",
+      "violationCodes": [],
+      "parseErrors": [],
+      "providerError": null
+    }
+  ],
+  "verifier": {
+    "PASS": 7,
+    "FAIL": 11,
+    "UNKNOWN": 1,
+    "notRun": 11
+  },
+  "rawCoverage": {
+    "covered": 19,
+    "required": 43,
+    "percentage": 0.4418604651162791
+  },
+  "verifiedCoverage": {
+    "covered": 7,
+    "required": 43,
+    "percentage": 0.16279069767441862
+  },
+  "maxPlanningRuntimeMs": 1197.609,
+  "planningRuntimeMs": 23243.94,
+  "wallClockMs": 23280.182,
+  "inputTokens": 36381,
+  "outputTokens": 965,
+  "tokensUnavailable": [
+    "deadline-already-past"
+  ],
+  "estimatedCostUsd": null,
+  "invalidResponses": [
+    {
+      "scenarioId": "unspecified-availability",
+      "parseErrors": [
+        "assignments[0].recoveryDate"
+      ],
+      "providerError": null
+    }
+  ],
+  "apiErrors": [],
+  "constraintViolations": [
+    {
+      "scenarioId": "daily-feasible",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "daily-approaching-deadline",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "mixed-schedules-mixed-durations",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "limit-30-separate-days",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "limit-50-shared-day",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    },
+    {
+      "scenarioId": "limit-zero",
+      "violationCodes": [
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "mixed-durations-two-steps",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "existing-only-day-exceeds",
+      "violationCodes": [
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "backtrack-mixed-load",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "duration-exceeds-limit",
+      "violationCodes": [
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED",
+        "WORKLOAD_EXCEEDED"
+      ]
+    },
+    {
+      "scenarioId": "one-day-two-recoveries",
+      "violationCodes": [
+        "REQUIRED_MISSING"
+      ]
+    }
+  ]
+}

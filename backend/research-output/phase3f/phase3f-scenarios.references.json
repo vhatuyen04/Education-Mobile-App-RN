@@ -1,0 +1,1145 @@
+{
+  "experimentId": "phase3f-scenarios",
+  "recordedAt": "2026-11-28T05:04:07.163Z",
+  "excludedFromPlannerInputs": true,
+  "references": [
+    {
+      "scenarioId": "fit-4",
+      "expectedFeasibility": "FEASIBLE",
+      "evidence": "assignment",
+      "assignments": [
+        {
+          "stepId": "piece-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "piece-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "piece-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "piece-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        }
+      ],
+      "demandMinutes": null,
+      "capacityMinutes": null,
+      "exclusiveItems": null,
+      "openDates": null
+    },
+    {
+      "scenarioId": "mix-8",
+      "expectedFeasibility": "FEASIBLE",
+      "evidence": "assignment",
+      "assignments": [
+        {
+          "stepId": "wide-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "narrow-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "wide-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "narrow-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "wide-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "narrow-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "wide-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "narrow-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        }
+      ],
+      "demandMinutes": null,
+      "capacityMinutes": null,
+      "exclusiveItems": null,
+      "openDates": null
+    },
+    {
+      "scenarioId": "oversize-10",
+      "expectedFeasibility": "INFEASIBLE",
+      "evidence": "item_exceeds_daily_limit",
+      "assignments": [],
+      "demandMinutes": 270,
+      "capacityMinutes": 480,
+      "exclusiveItems": null,
+      "openDates": 8
+    },
+    {
+      "scenarioId": "backtrack-17",
+      "expectedFeasibility": "FEASIBLE",
+      "evidence": "assignment",
+      "assignments": [
+        {
+          "stepId": "long-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-29"
+        },
+        {
+          "stepId": "mid-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "mid-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "long-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "short-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "long-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "short-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "long-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "short-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "long-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "short-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "long-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "short-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "long-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "short-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "long-08",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        },
+        {
+          "stepId": "short-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        }
+      ],
+      "demandMinutes": null,
+      "capacityMinutes": null,
+      "exclusiveItems": null,
+      "openDates": null
+    },
+    {
+      "scenarioId": "pigeon-20",
+      "expectedFeasibility": "INFEASIBLE",
+      "evidence": "same_step_exceeds_dates",
+      "assignments": [],
+      "demandMinutes": 600,
+      "capacityMinutes": 660,
+      "exclusiveItems": null,
+      "openDates": 11
+    },
+    {
+      "scenarioId": "fit-24",
+      "expectedFeasibility": "FEASIBLE",
+      "evidence": "assignment",
+      "assignments": [
+        {
+          "stepId": "piece-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "piece-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "piece-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "piece-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "piece-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "piece-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "piece-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "piece-08",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "piece-09",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "piece-10",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "piece-11",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "piece-12",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "piece-13",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "piece-14",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "piece-15",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        },
+        {
+          "stepId": "piece-16",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        },
+        {
+          "stepId": "piece-17",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-29"
+        },
+        {
+          "stepId": "piece-18",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-29"
+        },
+        {
+          "stepId": "piece-19",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "piece-20",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "piece-21",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "piece-22",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "piece-23",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-02"
+        },
+        {
+          "stepId": "piece-24",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-02"
+        }
+      ],
+      "demandMinutes": null,
+      "capacityMinutes": null,
+      "exclusiveItems": null,
+      "openDates": null
+    },
+    {
+      "scenarioId": "overflow-28",
+      "expectedFeasibility": "INFEASIBLE",
+      "evidence": "exclusive_days_exceed_dates",
+      "assignments": [],
+      "demandMinutes": 840,
+      "capacityMinutes": 750,
+      "exclusiveItems": 28,
+      "openDates": 15
+    },
+    {
+      "scenarioId": "tight-32",
+      "expectedFeasibility": "FEASIBLE",
+      "evidence": "assignment",
+      "assignments": [
+        {
+          "stepId": "wide-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "narrow-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "wide-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "narrow-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "wide-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "narrow-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "wide-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "narrow-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "wide-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "narrow-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "wide-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        },
+        {
+          "stepId": "narrow-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        },
+        {
+          "stepId": "wide-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-29"
+        },
+        {
+          "stepId": "narrow-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-29"
+        },
+        {
+          "stepId": "wide-08",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "narrow-08",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "wide-09",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "narrow-09",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "wide-10",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "stepId": "narrow-10",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "stepId": "wide-11",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "stepId": "narrow-11",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "stepId": "wide-12",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "stepId": "narrow-12",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "stepId": "wide-13",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "stepId": "narrow-13",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "stepId": "wide-14",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "stepId": "narrow-14",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "stepId": "wide-15",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "stepId": "narrow-15",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "stepId": "wide-16",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "stepId": "narrow-16",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-10"
+        }
+      ],
+      "demandMinutes": null,
+      "capacityMinutes": null,
+      "exclusiveItems": null,
+      "openDates": null
+    },
+    {
+      "scenarioId": "fit-36",
+      "expectedFeasibility": "FEASIBLE",
+      "evidence": "assignment",
+      "assignments": [
+        {
+          "stepId": "piece-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "piece-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "piece-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "piece-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "piece-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "piece-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "piece-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "piece-08",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "piece-09",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "piece-10",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "piece-11",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "piece-12",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "piece-13",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "piece-14",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "piece-15",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        },
+        {
+          "stepId": "piece-16",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        },
+        {
+          "stepId": "piece-17",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-29"
+        },
+        {
+          "stepId": "piece-18",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-29"
+        },
+        {
+          "stepId": "piece-19",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "piece-20",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "piece-21",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "piece-22",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "piece-23",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-02"
+        },
+        {
+          "stepId": "piece-24",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-02"
+        },
+        {
+          "stepId": "piece-25",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "stepId": "piece-26",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "stepId": "piece-27",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "stepId": "piece-28",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "stepId": "piece-29",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "stepId": "piece-30",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "stepId": "piece-31",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "stepId": "piece-32",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "stepId": "piece-33",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "stepId": "piece-34",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "stepId": "piece-35",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "stepId": "piece-36",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-08"
+        }
+      ],
+      "demandMinutes": null,
+      "capacityMinutes": null,
+      "exclusiveItems": null,
+      "openDates": null
+    },
+    {
+      "scenarioId": "weekend-40",
+      "expectedFeasibility": "FEASIBLE",
+      "evidence": "assignment",
+      "assignments": [
+        {
+          "stepId": "wide-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "narrow-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "wide-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "narrow-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "wide-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "narrow-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "wide-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "narrow-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "wide-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "narrow-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "wide-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "narrow-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "wide-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "narrow-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "wide-08",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-02"
+        },
+        {
+          "stepId": "narrow-08",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-02"
+        },
+        {
+          "stepId": "wide-09",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "stepId": "narrow-09",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "stepId": "wide-10",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "stepId": "narrow-10",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "stepId": "wide-11",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "stepId": "narrow-11",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "stepId": "wide-12",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "stepId": "narrow-12",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "stepId": "wide-13",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "stepId": "narrow-13",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "stepId": "wide-14",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "stepId": "narrow-14",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "stepId": "wide-15",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-11"
+        },
+        {
+          "stepId": "narrow-15",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-11"
+        },
+        {
+          "stepId": "wide-16",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-14"
+        },
+        {
+          "stepId": "narrow-16",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-14"
+        },
+        {
+          "stepId": "wide-17",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-15"
+        },
+        {
+          "stepId": "narrow-17",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-15"
+        },
+        {
+          "stepId": "wide-18",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-16"
+        },
+        {
+          "stepId": "narrow-18",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-16"
+        },
+        {
+          "stepId": "wide-19",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-17"
+        },
+        {
+          "stepId": "narrow-19",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-17"
+        },
+        {
+          "stepId": "wide-20",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-18"
+        },
+        {
+          "stepId": "narrow-20",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-18"
+        }
+      ],
+      "demandMinutes": null,
+      "capacityMinutes": null,
+      "exclusiveItems": null,
+      "openDates": null
+    },
+    {
+      "scenarioId": "backtrack-41",
+      "expectedFeasibility": "FEASIBLE",
+      "evidence": "assignment",
+      "assignments": [
+        {
+          "stepId": "long-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-11"
+        },
+        {
+          "stepId": "mid-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "mid-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-21"
+        },
+        {
+          "stepId": "long-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "short-01",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-22"
+        },
+        {
+          "stepId": "long-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "short-02",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-23"
+        },
+        {
+          "stepId": "long-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "short-03",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-24"
+        },
+        {
+          "stepId": "long-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "short-04",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-25"
+        },
+        {
+          "stepId": "long-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "short-05",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-26"
+        },
+        {
+          "stepId": "long-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "short-06",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-27"
+        },
+        {
+          "stepId": "long-08",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        },
+        {
+          "stepId": "short-07",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-28"
+        },
+        {
+          "stepId": "long-09",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-29"
+        },
+        {
+          "stepId": "short-08",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-29"
+        },
+        {
+          "stepId": "long-10",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "short-09",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-11-30"
+        },
+        {
+          "stepId": "long-11",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "short-10",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-01"
+        },
+        {
+          "stepId": "long-12",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-02"
+        },
+        {
+          "stepId": "short-11",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-02"
+        },
+        {
+          "stepId": "long-13",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "stepId": "short-12",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "stepId": "long-14",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "stepId": "short-13",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "stepId": "long-15",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "stepId": "short-14",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "stepId": "long-16",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "stepId": "short-15",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "stepId": "long-17",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "stepId": "short-16",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "stepId": "long-18",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "stepId": "short-17",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "stepId": "long-19",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "stepId": "short-18",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "stepId": "long-20",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "stepId": "short-19",
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-10"
+        }
+      ],
+      "demandMinutes": null,
+      "capacityMinutes": null,
+      "exclusiveItems": null,
+      "openDates": null
+    },
+    {
+      "scenarioId": "halfcap-48",
+      "expectedFeasibility": "INFEASIBLE",
+      "evidence": "exclusive_days_exceed_dates",
+      "assignments": [],
+      "demandMinutes": 2160,
+      "capacityMinutes": 1440,
+      "exclusiveItems": 48,
+      "openDates": 24
+    }
+  ]
+}

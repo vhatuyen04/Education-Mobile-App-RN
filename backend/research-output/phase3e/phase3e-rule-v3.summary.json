@@ -1,0 +1,42 @@
+{
+  "experimentId": "phase3e-rule-v3",
+  "recordedAt": "2026-11-28T03:28:43.399Z",
+  "scenarios": 30,
+  "planner": {
+    "PLAN_GENERATED": 13,
+    "INSUFFICIENT_INFORMATION": 8,
+    "INFEASIBLE": 9,
+    "SEARCH_FAILED": 0
+  },
+  "verifier": {
+    "PASS": 13,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "notRun": 17
+  },
+  "feasibilityMatches": 30,
+  "discrepancies": [],
+  "maxPlanningRuntimeMs": 12.371,
+  "recovery": {
+    "FULL_RECOVERY": 13,
+    "PARTIAL_RECOVERY": 0,
+    "NO_RECOVERY": 0,
+    "NOT_GENERATED": 17
+  },
+  "rawCovered": 22,
+  "verifiedCovered": 22,
+  "required": 43,
+  "planningRuntimeMs": 15.349,
+  "verificationRuntimeMs": 3.723,
+  "rawCoverage": {
+    "covered": 22,
+    "required": 43,
+    "percentage": 0.5116279069767442
+  },
+  "verifiedCoverage": {
+    "covered": 22,
+    "required": 43,
+    "percentage": 0.5116279069767442
+  },
+  "verdict": "date-level"
+}

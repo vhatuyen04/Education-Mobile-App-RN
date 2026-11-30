@@ -1,0 +1,129 @@
+{
+  "experimentId": "phase3f-llm-v8-gpt-4o-mini",
+  "recordedAt": "2026-11-28T05:12:48.489Z",
+  "promptVersion": "tdk-recovery-prompt-v8",
+  "model": "gpt-4o-mini",
+  "reasoningEffort": null,
+  "temperature": 0,
+  "requestsPerScenario": 1,
+  "repairOrRetry": false,
+  "scenarios": 12,
+  "modelCalls": 12,
+  "feasibilityMatches": 7,
+  "feasibilityDenominator": 12,
+  "verifier": {
+    "PASS": 1,
+    "FAIL": 10,
+    "UNKNOWN": 0,
+    "notRun": 1
+  },
+  "rawCoverage": {
+    "covered": 144,
+    "required": 308,
+    "percentage": 0.4675324675324675
+  },
+  "verifiedCoverage": {
+    "covered": 4,
+    "required": 308,
+    "percentage": 0.012987012987012988
+  },
+  "planningRuntimeMs": 79469.666,
+  "maxPlanningRuntimeMs": 18071.597,
+  "inputTokens": 81187,
+  "outputTokens": 4032,
+  "reasoningTokens": null,
+  "tokensUnavailable": [],
+  "estimatedCostUsd": null,
+  "ruleSearchFailed": [
+    {
+      "scenarioId": "overflow-28",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ],
+      "infeasibilityClaimIsProof": false
+    },
+    {
+      "scenarioId": "halfcap-48",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ],
+      "infeasibilityClaimIsProof": false
+    }
+  ],
+  "discrepancies": [
+    {
+      "scenarioId": "oversize-10",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "parseErrors": []
+    },
+    {
+      "scenarioId": "pigeon-20",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "parseErrors": []
+    },
+    {
+      "scenarioId": "overflow-28",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "parseErrors": []
+    },
+    {
+      "scenarioId": "weekend-40",
+      "expectedFeasibility": "FEASIBLE",
+      "modelFeasibility": "NOT_EVALUABLE",
+      "verifierVerdict": null,
+      "parseErrors": []
+    },
+    {
+      "scenarioId": "halfcap-48",
+      "expectedFeasibility": "INFEASIBLE",
+      "modelFeasibility": "FEASIBLE",
+      "verifierVerdict": "FAIL",
+      "parseErrors": []
+    }
+  ]
+}

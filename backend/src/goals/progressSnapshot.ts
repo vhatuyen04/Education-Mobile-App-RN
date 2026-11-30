@@ -94,6 +94,8 @@ export type ProgressSnapshotStep = {
   effectiveUntil?: CivilDateString | null;
   /** Civil date of the archive instant. A later asOf is required before it applies. */
   archivedOn?: CivilDateString | null;
+  /** Stored GoalStep.durationMinutes. Omitted and invalid values stay missing. */
+  durationMinutes?: number | null;
 };
 
 export type ProgressSnapshotCompletion = {
@@ -127,6 +129,8 @@ export type SnapshotStep = {
   schedule: SnapshotSchedule;
   occurrenceStatus: StepOccurrenceStatus;
   ambiguity: string | null;
+  /** Positive integer minutes, or null when the step has no valid duration. */
+  taskDurationMinutes: number | null;
   lifecycle?: 'active' | 'archived';
 };
 
@@ -238,7 +242,8 @@ export function buildProgressSnapshot(input: BuildProgressSnapshotInput): Progre
   const limitations = new Set<string>([
     'recorded_step_completion_is_self_report',
     'goal_completed_is_a_stored_flag_not_step_progress',
-    'no_duration_workload_or_preferences_in_source_data',
+    'no_workload_limit_in_source_data',
+    'no_user_preferences_in_source_data',
     'short_months_clamp_to_last_valid_day',
     'goal_step_done_flag_is_not_a_completion_source',
   ]);
@@ -341,6 +346,9 @@ export function buildProgressSnapshot(input: BuildProgressSnapshotInput): Progre
   const steps = classified
     .filter(item => byId.get(item.step.id) === item && knownAt(item.step, asOf))
     .map(item => toSnapshotStep(item, createdAt, deadline, asOf));
+  const knownDurations = steps.filter(step => step.taskDurationMinutes != null).length;
+  if (knownDurations === 0) limitations.add('step_durations_missing');
+  else if (knownDurations < steps.length) limitations.add('some_step_durations_missing');
   const lifecyclePolicy = input.steps.some(hasLifecycle) ? 'immutable-step-archive-v1' as const : undefined;
   const ambiguousSteps = steps
     .filter(step => step.ambiguity)
@@ -391,7 +399,7 @@ export function buildProgressSnapshot(input: BuildProgressSnapshotInput): Progre
       userPreferences: null,
       verifiedAchievement: null,
     },
-    missing: [...MISSING_FIELDS],
+    missing: missingFields(steps),
     limitations: [...limitations].sort(),
     ...(lifecyclePolicy ? { lifecyclePolicy } : {}),
   };
@@ -534,6 +542,16 @@ function scheduledOn(schedule: DefiniteSchedule, date: Civil, createdAt: Civil, 
   return date.m === schedule.repeatMonth && date.d === clampedMonthDay(date.y, date.m, schedule.repeatDay);
 }
 
+function taskDurationMinutes(value: number | null | undefined): number | null {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value <= 0) return null;
+  return value;
+}
+
+function missingFields(steps: SnapshotStep[]): string[] {
+  const durationsKnown = steps.length > 0 && steps.every(step => step.taskDurationMinutes != null);
+  return MISSING_FIELDS.filter(field => field !== 'taskDurationMinutes' || !durationsKnown);
+}
+
 function toSnapshotStep(item: ClassifiedStep, goalCreated: Civil, deadline: Civil | null, asOf: Civil): SnapshotStep {
   const step = {
     id: item.step.id,
@@ -543,6 +561,7 @@ function toSnapshotStep(item: ClassifiedStep, goalCreated: Civil, deadline: Civi
     schedule: toPublicSchedule(item),
     occurrenceStatus: item.occurrenceStatus,
     ambiguity: item.ambiguity,
+    taskDurationMinutes: taskDurationMinutes(item.step.durationMinutes),
   };
   if (!hasLifecycle(item.step)) return step;
   return { ...step, lifecycle: lifecycleBounds(item.step, goalCreated, deadline, asOf).archived ? 'archived' as const : 'active' as const };

@@ -1,0 +1,306 @@
+{
+  "experimentId": "phase3d-rule",
+  "method": "RULE_BASED",
+  "recordedAt": "2026-11-27T23:57:00.000Z",
+  "unknownCountedAsPass": false,
+  "scenarios": [
+    {
+      "scenarioId": "daily-feasible",
+      "datasetWorkloadBound": "FEASIBLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 2,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 13.561199999999985,
+      "verificationRuntimeMs": 0,
+      "incompatibility": "planner_ignores_taskDurationMinutes"
+    },
+    {
+      "scenarioId": "daily-infeasible-workload",
+      "datasetWorkloadBound": "INFEASIBLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 2,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.058100000000024465,
+      "verificationRuntimeMs": 0,
+      "incompatibility": "planner_ignores_taskDurationMinutes"
+    },
+    {
+      "scenarioId": "daily-missing-duration",
+      "datasetWorkloadBound": "NOT_EVALUABLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 2,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.046699999999987085,
+      "verificationRuntimeMs": 0,
+      "incompatibility": null
+    },
+    {
+      "scenarioId": "daily-approaching-deadline",
+      "datasetWorkloadBound": "FEASIBLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 2,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.0191000000000372,
+      "verificationRuntimeMs": 0,
+      "incompatibility": "planner_ignores_taskDurationMinutes"
+    },
+    {
+      "scenarioId": "daily-deadline-too-tight",
+      "datasetWorkloadBound": "INFEASIBLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 2,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.10769999999996571,
+      "verificationRuntimeMs": 0,
+      "incompatibility": "planner_ignores_taskDurationMinutes"
+    },
+    {
+      "scenarioId": "weekly-many-days",
+      "datasetWorkloadBound": "FEASIBLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 1,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.02800000000002001,
+      "verificationRuntimeMs": 0,
+      "incompatibility": "planner_ignores_taskDurationMinutes"
+    },
+    {
+      "scenarioId": "monthly-many-days",
+      "datasetWorkloadBound": "FEASIBLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 1,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.017699999999990723,
+      "verificationRuntimeMs": 0,
+      "incompatibility": "planner_ignores_taskDurationMinutes"
+    },
+    {
+      "scenarioId": "monthly-infeasible-workload",
+      "datasetWorkloadBound": "INFEASIBLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 1,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.010300000000029286,
+      "verificationRuntimeMs": 0,
+      "incompatibility": "planner_ignores_taskDurationMinutes"
+    },
+    {
+      "scenarioId": "custom-dates",
+      "datasetWorkloadBound": "FEASIBLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 1,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.055900000000008276,
+      "verificationRuntimeMs": 0,
+      "incompatibility": "planner_ignores_taskDurationMinutes"
+    },
+    {
+      "scenarioId": "mixed-schedules-mixed-durations",
+      "datasetWorkloadBound": "NOT_EVALUABLE",
+      "plannerOutcome": "INSUFFICIENT_INFORMATION",
+      "reasons": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "missing": [
+        "missing_activity_duration",
+        "missing_availability_start"
+      ],
+      "verifierVerdict": null,
+      "violationCodes": [],
+      "recoveryClass": "NOT_GENERATED",
+      "rawCovered": 0,
+      "required": 3,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.028599999999983083,
+      "verificationRuntimeMs": 0,
+      "incompatibility": "planner_ignores_taskDurationMinutes"
+    },
+    {
+      "scenarioId": "ambiguous-weekly",
+      "datasetWorkloadBound": "NOT_EVALUABLE",
+      "plannerOutcome": "PLAN_GENERATED",
+      "reasons": [],
+      "missing": [],
+      "verifierVerdict": "PASS",
+      "violationCodes": [],
+      "recoveryClass": "FULL_RECOVERY",
+      "rawCovered": 0,
+      "required": 0,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.018699999999967076,
+      "verificationRuntimeMs": 0.6795999999999935,
+      "incompatibility": null
+    },
+    {
+      "scenarioId": "conflicting-schedule",
+      "datasetWorkloadBound": "NOT_EVALUABLE",
+      "plannerOutcome": "PLAN_GENERATED",
+      "reasons": [],
+      "missing": [],
+      "verifierVerdict": "PASS",
+      "violationCodes": [],
+      "recoveryClass": "FULL_RECOVERY",
+      "rawCovered": 0,
+      "required": 0,
+      "verifiedCovered": 0,
+      "planningRuntimeMs": 0.02740000000000009,
+      "verificationRuntimeMs": 0.026400000000023738,
+      "incompatibility": null
+    }
+  ],
+  "planner": {
+    "PLAN_GENERATED": 2,
+    "INSUFFICIENT_INFORMATION": 10,
+    "INFEASIBLE": 0,
+    "SEARCH_FAILED": 0
+  },
+  "verifier": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "notRun": 10
+  },
+  "recoveryClass": {
+    "FULL_RECOVERY": 2,
+    "PARTIAL_RECOVERY": 0,
+    "NO_RECOVERY": 0,
+    "NOT_GENERATED": 10
+  },
+  "rawCoverage": {
+    "covered": 0,
+    "required": 17,
+    "percentage": 0
+  },
+  "verifiedCoverage": {
+    "covered": 0,
+    "required": 17,
+    "percentage": 0
+  },
+  "durationReadFromSnapshot": false,
+  "ignoredKnownDurations": [
+    "daily-feasible",
+    "daily-infeasible-workload",
+    "daily-approaching-deadline",
+    "daily-deadline-too-tight",
+    "weekly-many-days",
+    "monthly-many-days",
+    "monthly-infeasible-workload",
+    "custom-dates",
+    "mixed-schedules-mixed-durations"
+  ],
+  "datasetBounds": {
+    "FEASIBLE": 5,
+    "INFEASIBLE": 3,
+    "NOT_EVALUABLE": 4
+  },
+  "verdict": "date-level"
+}

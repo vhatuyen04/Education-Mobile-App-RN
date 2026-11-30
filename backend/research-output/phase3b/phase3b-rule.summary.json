@@ -31,5 +31,6 @@
     "covered": 0,
     "required": 19,
     "percentage": 0
-  }
+  },
+  "verdict": "date-level"
 }

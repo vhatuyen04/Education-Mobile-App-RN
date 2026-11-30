@@ -6,6 +6,7 @@ export type RootStackParamList = {
   TodayDetails: undefined;
   GoalsDetails: undefined;
   ScheduleWeek: undefined;
+  EventDetail: { id?: string } | undefined;
   NotificationList: undefined;
   NotificationSettings: undefined;
   AiGoalRecommendation: { id: string };
