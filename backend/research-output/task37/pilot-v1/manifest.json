@@ -1,0 +1,88 @@
+{
+  "frozenAt": "2026-11-30T21:50:02.467Z",
+  "selection": [
+    {
+      "caseId": "C01",
+      "rationale": "Routine feasible daily recovery"
+    },
+    {
+      "caseId": "C04",
+      "rationale": "Feasible recovery with only two dates before deadline"
+    },
+    {
+      "caseId": "C06",
+      "rationale": "Weekly recurrence with multiple eligible weekdays in its schedule"
+    },
+    {
+      "caseId": "C16",
+      "rationale": "Blocked weekday and blocked date restrict recovery choices"
+    },
+    {
+      "caseId": "C18",
+      "rationale": "Workload balance versus deadline buffer"
+    },
+    {
+      "caseId": "C24",
+      "rationale": "Provable duration overload"
+    },
+    {
+      "caseId": "C29",
+      "rationale": "Partly unknown duration and provisional recovery"
+    },
+    {
+      "caseId": "C34",
+      "rationale": "Feasible backtracking with 17 recovery items"
+    },
+    {
+      "caseId": "C37",
+      "rationale": "Rule search exhaustion on independently infeasible workload"
+    },
+    {
+      "caseId": "C41",
+      "rationale": "Large feasible recovery with 41 items"
+    }
+  ],
+  "settings": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "endpoint": "chat/completions",
+    "temperature": 0,
+    "jsonObject": true,
+    "maxOutputTokens": 2000,
+    "retries": 0
+  },
+  "hybridPrompt": "tdk-hybrid-v1",
+  "independentPrompt": "v8-system+hybrid-v1-projected-context",
+  "historicalPrompt": "tdk-recovery-prompt-v8",
+  "pricing": {
+    "inputPerMillionUsd": 0.15,
+    "outputPerMillionUsd": 0.6,
+    "cachedInputPerMillionUsd": 0.075,
+    "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+  },
+  "maxAttempts": 19,
+  "ruleSearchNodeLimit": 256,
+  "branch": "research/tdk",
+  "sourceCommit": "6f1791d3b17ce17a76a0eca00e4408f67953ea27",
+  "thesisCommit": "80116b9",
+  "inputSha256": {
+    "research-output/phase3e/phase3e-scenarios.tasks.json": "728cb1804d217d39e18ea2539fdce414390a4cb72196ec277b68a39ba04c98a2",
+    "research-output/phase3f/phase3f-scenarios.tasks.json": "2f43345a82aa0fcdd0cebc59b08b62028d4dc5cd5f2cee48710ee50670aee4dc",
+    "research-output/phase3e/phase3e-llm-v8-gpt-4o-mini.results.jsonl": "8022f8e946115bb595af494124f3bb25515045356780bbb6ccf1ea3adaed4ca1",
+    "research-output/phase3f/phase3f-llm-v8-gpt-4o-mini.results.jsonl": "62fc1f926abd5454ed011cb73c558d93da138d51a2502e3aa999ecf5d2a5a9e9",
+    "src/research/hybridRecovery.ts": "02a600a8858e6fd002879343af6f4acc1971cb9f04e74b885bb84db9254b1953",
+    "src/research/llm/llmRecoveryLoop.ts": "74c6952e35231d9e6d9d668f9ac2d24b5499599c493196bf3710505b3700f0a6",
+    "src/research/llm/recoveryPrompt.ts": "2159997b7059310a5556060f9fe3c57fd2046f08cb6521854f5c0729f673c949",
+    "src/research/llm/llmClient.ts": "3894c098a65a566982d986b8906ac04626887966bbe4480287b6540a805b37b2",
+    "src/research/llm/schedulingContext.ts": "32ef238d577bf3048e17bc8bd4d000b8c4cc8253ae8a61149911d6fbd5862406",
+    "src/research/llm/parseRecoveryPlan.ts": "8449fe05c2078de5b3cd0966e11067fd2409a16330a7b898d9ba947deb4b7c39",
+    "src/research/llm/mergeRecoveryAssignments.ts": "83388379d8f13e73390fb6f04f827bdbe58e38d97e78127f889e336c8aad0a0a",
+    "src/research/mcp/service.ts": "579fce7b6b918de887ece129283c7b017efac754bae545b5a59f0d8c0634b014",
+    "src/research/mcp/server.ts": "f1e588f72dab51c42167ed9c53aa9f88b96150de2abe3e8dcb3f5d1c737497c8",
+    "src/research/rulePlanner.ts": "8a0b73894c1d907bf1e3056a5aca7d304200b5784bee146fddee57a42b8423eb",
+    "src/goals/verifyRecoveryPlan.ts": "4fb4eb698f9ec9bbd766a5a62ccbc6d09b1513ddc2dfa060e7bf6b123e1728bd",
+    "package-lock.json": "afff022ed1b1760e9e70eb99e2d340a31167bf9be027b390f75a2193c5b8add1",
+    "src/research/runTask37.ts": "f8e43b72a56bd7c029011dcac4c55686a2216efd513416f30441518073e6a50f"
+  },
+  "coldStarts": 5,
+  "warmPairedReplaysPerCase": 20
+}

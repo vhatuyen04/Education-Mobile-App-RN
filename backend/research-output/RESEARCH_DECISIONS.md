@@ -70,3 +70,59 @@ The Phase 3E rule-v1 summary records five mismatches. The planner was then chang
 In a separate task, an LLM may propose estimates for activities with unknown duration using activity semantics, complexity and available workload. Users may adjust estimates. Estimated durations must be explicitly distinguished from confirmed durations.
 
 A mathematically valid schedule may still be semantically unrealistic. Implementing a Java application in one minute is an example of an unrealistic full recovery. Reducing the original activity scope cannot count as complete recovery. Task 34.1 leaves semantic estimation for that separate task.
+
+## Task 35 — Read-only MCP research tools
+
+Run `npm run --silent research:mcp` from the backend for a standalone stdio process. The official MCP server and test client are pinned to 2.4.0 with the existing Zod v4 export. The process opens the two frozen task files and maps Phase 3E, then Phase 3F, in frozen order to opaque IDs `C01`–`C42`. Express startup is independent. A local host supplies the case ID. The tool process uses no model credentials or database.
+
+| Tool | Arguments | Result |
+| --- | --- | --- |
+| `get_recovery_context` | `{caseId}` | As-of date, deadline, projected step schedules and durations, occurrence history, constraints, eligible dates, and remaining capacity. |
+| `generate_rule_recovery_plan` | `{caseId}` | Rule outcome, reasons, search counts, and a projected date-level candidate and verification when available. The cap remains 256 nodes. |
+| `verify_recovery_plan` | `{caseId, assignments: [{itemId, recoveryDate}]}` | Date verdict, violation and unevaluated check codes, and verified coverage. The service derives durations and preserves completed history using the existing merge. |
+
+MCP returns one JSON text payload per call. Direct dispatch returns the same payload object. Strict shared validation and fixed error messages keep request values and internal details out of failures. Output projections replace step IDs with aliases and omit original scenario identifiers, free text, expected labels, and scoring metadata. Reference files are never opened. Plans are hypothetical and cannot be applied through these tools.
+
+The fixture-only design supports offline parity and transport timing. It does not establish real-user authorization or model effectiveness. Compare identical direct and MCP call traces, separating startup from warm-call latency. A live evaluation must hold model, prompt, context payloads, and call budgets fixed when varying transport. Evaluate changes in context acquisition separately.
+
+## Task 35.1 — Custom-date workload regression
+
+The custom-date fixture has an unchanged daily occurrence with unknown duration on both the selected date and the proposed alternate date. The proposed activity takes 20 minutes and the daily limit is 60. The known load plus the one-minute lower bound does not prove overload, but the unknown daily duration prevents a workload pass under Task 34.1. The schedule check still passes on both dates, while workload is `NOT_EVALUATED` and the overall verdict is `UNKNOWN`.
+
+The regression now checks both outcomes and retains a positive control on each date. Supplying a confirmed 30-minute daily duration in a copy of the fixture gives a 50-minute workload and `PASS`. The verifier required no changes.
+
+## Task 36 — Hybrid recovery and provisional proposals
+
+The Hybrid runner uses A from the existing Rule planner, B from the one-shot LLM runner, and C from one consolidation request. The direct and MCP dispatch paths use the same frozen-case handlers. B and C receive the same projected context, and C also sees the original assignments and date verdicts. The independent v8 baseline retains its prompt and input path. Hybrid outcomes and prompts use a separate version.
+
+Among fully covered date-level PASS plans, maximise the minimum post-recovery capacity across the same open dates from the snapshot date through the deadline. Remaining capacity includes existing workload from the shared scheduling context. Compare this metric only when all days and required durations are known. Compare deadline buffer second, expressed as civil days between the latest assigned recovery and deadline. Omit a metric if it is unavailable for any candidate in the comparison. Ties prefer A, then B, then C. The score measures peak daily load and schedule slack. It does not estimate task difficulty, semantic realism, or actual completion.
+
+A structurally complete UNKNOWN candidate with no confirmed date-level violations can be retained as a provisional proposal only when no verified plan exists and there is no deterministic infeasibility proof. Proposals remain separate from verified selection and record zero verified coverage. Neither verified nor provisional plans are applied by the research runner.
+
+The runner records A/B/C independently, including raw and verified coverage, quality, latency, attempted model calls, available tokens, and skip or failure reasons. It records the best verified original before consolidation and whether consolidation improved quality, rescued verification, or left the original selected. Deterministic proof and verified empty recovery skip inference. Consolidation is skipped when both originals lack a candidate. Unsupported model infeasibility claims remain evidence about the reply only. No live evaluation was performed.
+
+## Task 37 — Ten-case comparative pilot
+
+The [frozen manifest](task37/pilot-v1/manifest.json) records the six original cases and four additions before live capture. The additions were C04 (tight deadline), C06 (multi-weekday recurrence), C16 (restricted availability), and C41 (large recovery). Selection is purposive and uses frozen Phase 3E/3F cases.
+
+From the backend, `node --import tsx src/research/runTask37.ts` supports `freeze`, `offline`, `capture`, `replay`, and `score`. The current pilot is complete. Started-attempt and completed-case artifacts are persisted individually. An interrupted or failed request is never retried. Reuse requires an exact request hash. Independent B uses the projected Hybrid context; the archived v8 results remain descriptive because their context and recorded model designation differ. Replay makes zero provider calls.
+
+All 10 scenarios completed with 19 attempts and estimated cost of $0.00800. Final Hybrid and Rule both verified 66/97 items overall and 66/66 independently feasible items. Consolidation gave zero verified rescues or strict improvements. One UNKNOWN proposal was recorded separately. Identical replies yielded exact direct and MCP parity on all 10 cases. The [per-case report](task37/pilot-v1/report.md), [summary](task37/pilot-v1/summary.json), and [MCP measurements](task37/pilot-v1/mcp-parity.json) retain the results. The pilot estimates neither generalization nor a reasoning benefit from MCP.
+
+## Task 37.2 — Full evaluation scoring and reuse
+
+The full evaluation uses a separate versioned runner and archive so the ten-case pilot and its source hashes remain reproducible. Offlining and replay precede live capture. A pilot case may only reuse a recorded reply with the same request hash. The full archive imports those 19 attempts verbatim, so the 72-attempt ceiling is cumulative. Each start and reply is persisted separately, and completed cases survive interruption. Neither failures nor interrupted requests are retried.
+
+Best verified A/B is a selection arm and may have no date-level verdict. Its feasibility scorer now retains deterministic INFEASIBLE, NOT_EVALUABLE, or SEARCH_FAILED in that situation. C24 and C29 each gain one correct pilot classification under that rule. C37 remains unresolved. The old 7/10 and revised 9/10 are recorded in [the pilot reuse audit](task37/full-v1/pilot-reuse.json). A model's unsupported infeasibility claim does not change the proof status. Coverage, verifier verdicts, and planner decisions are identical to the captured runs.
+
+Full Hybrid and Rule reached the same verified coverage. Consolidation generated no rescue or strict improvement in this evaluation. UNKNOWN proposals are reported separately and add zero verified coverage. The historical v8 comparator differs in context and snapshot provenance. The study uses development fixtures and one reply per request. MCP replay measures the local transport on identical calls and does not establish a model reasoning effect.
+
+## Task 38.1 — Recovery Backend API
+
+The authenticated routes under `/auth/goals/:goalId/recovery` expose `GET /context`, `POST /plans`, and `POST /apply`. Generation accepts `dailyWorkloadLimitMinutes` and optional structured availability. The response declares goal-only workload, a 14-day missed-occurrence window and a 366-day maximum planning horizon. `VERIFIED_WINDOW_RECOVERY` covers eligible misses in that window. Goals with more than 48 eligible misses or a deadline beyond the planning horizon are rejected for generation. A fully occupied daily schedule has no free same-step date. Recovery of a previously rescheduled occurrence is unsupported at Level 1.
+
+Migration `20261130230000_goal_recovery_moves` adds an occurrence move table with a composite step/goal foreign key and unique source and target dates per step. The ledger records the original miss and new effective date. It preserves the step definition, historical completion rows, and expected obligation count. The dashboard and completion endpoint use the effective date. Step history exposes moved misses separately. Applying or completing a recovery occurrence does not award XP or increment the goal streak. Goal completion retains its existing reward and streak logic.
+
+Distinct verified plans use the existing Hybrid score. Provisional proposals receive no apply token. The 15-minute signed token binds the owner, goal, assignments, constraints, and state. Apply rebuilds that state and verifies it under the goal lock before writing the whole batch. Goal and step edits that would orphan already recorded recovery targets are rejected. The request-scoped adapter sends only scheduling fields and opaque identifiers to the recovery model. It uses `RECOVERY_OPENAI_MODEL` independently of production goal generation. The public MCP process remains fixture-only.
+
+Validation used a disposable PostgreSQL 16 loopback cluster and the named `smartgoal_recovery_381_test` database. The test requires the explicit `SMARTGOAL_ISOLATED_RECOVERY_DB` port to match the supplied loopback database URL. With that isolated URL, apply migrations using `prisma migrate deploy`, then run `node --import tsx --test test/recoveryHttp.integration.ts test/completionHttp.integration.ts test/customDatesHttp.integration.ts`. Model responses were mocked. No frontend or live recovery evaluation was included.

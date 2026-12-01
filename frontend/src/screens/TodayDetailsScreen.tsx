@@ -13,6 +13,7 @@ import { useAuth } from '../auth/AuthContext';
 import * as authApi from '../api/auth';
 import { getFailedGoalsMap, type FailedReason } from '../motivation/failedGoals';
 import { autoScheduleRemindersForSignedInUser } from '../notifications/scheduler';
+import { utcMidnightIsoFromLocalCivil } from '../utils/recurrence';
 
 type ItemType = 'event' | 'goal' | 'step';
 
@@ -25,6 +26,7 @@ type Item = {
   goalId?: string;
   goalTitle?: string;
   doneToday?: boolean;
+  scheduledDate?: string;
 };
 
 export function TodayDetailsScreen() {
@@ -141,8 +143,9 @@ export function TodayDetailsScreen() {
         goalTitle: s.goalTitle,
         type: 'step' as const,
         name: s.text,
-        meta: s.dueAt ? formatDueBadge(s.dueAt) : s.repeat ? `Repeat: ${s.repeat}` : 'Step',
+        meta: s.recoveryToday ? 'Recovery today' : s.dueAt ? formatDueBadge(s.dueAt) : s.repeat ? `Repeat: ${s.repeat}` : 'Step',
         doneToday: s.doneToday,
+        scheduledDate: s.scheduledDate,
       }));
 
     return [...events, ...goals, ...steps];
@@ -200,7 +203,7 @@ export function TodayDetailsScreen() {
       await authApi.toggleGoalStepCompletion(token, {
         goalId: item.goalId,
         stepId: item.id,
-        dateIso: new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())).toISOString(),
+        dateIso: item.scheduledDate ? item.scheduledDate + 'T00:00:00.000Z' : utcMidnightIsoFromLocalCivil(),
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         done: !item.doneToday,
       });

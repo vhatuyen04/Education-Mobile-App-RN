@@ -1,0 +1,78 @@
+{
+  "recordedAt": "2026-11-30T21:51:27.197Z",
+  "exactParityCases": 10,
+  "liveAttempts": 0,
+  "coldLaunchConnectAndDiscovery": {
+    "samples": 5,
+    "medianMs": 610.0006999999999,
+    "p95Ms": 731.1824000000001
+  },
+  "warmToolTraceDirect": {
+    "samples": 200,
+    "medianMs": 0.6306000000013228,
+    "p95Ms": 2.542199999999866
+  },
+  "warmToolTraceMcp": {
+    "samples": 200,
+    "medianMs": 4.274100000001454,
+    "p95Ms": 7.223500000000058
+  },
+  "pairedWarmTraceOverhead": {
+    "samples": 200,
+    "medianMs": 3.441800000002331,
+    "p95Ms": 5.324300000000221
+  },
+  "warmCallsByTool": {
+    "get_recovery_context": {
+      "direct": {
+        "samples": 400,
+        "medianMs": 0.06819999999970605,
+        "p95Ms": 0.23540000000048167
+      },
+      "mcp": {
+        "samples": 400,
+        "medianMs": 0.8087000000004991,
+        "p95Ms": 1.5439000000005763
+      },
+      "pairedOverhead": {
+        "samples": 400,
+        "medianMs": 0.7229999999999563,
+        "p95Ms": 1.3868000000002212
+      }
+    },
+    "generate_rule_recovery_plan": {
+      "direct": {
+        "samples": 200,
+        "medianMs": 0.19750000000021828,
+        "p95Ms": 1.3879000000006272
+      },
+      "mcp": {
+        "samples": 200,
+        "medianMs": 0.9524000000001251,
+        "p95Ms": 1.8581999999996697
+      },
+      "pairedOverhead": {
+        "samples": 200,
+        "medianMs": 0.6027000000003682,
+        "p95Ms": 1.210399999999936
+      }
+    },
+    "verify_recovery_plan": {
+      "direct": {
+        "samples": 360,
+        "medianMs": 0.1592000000000553,
+        "p95Ms": 0.5293999999994412
+      },
+      "mcp": {
+        "samples": 360,
+        "medianMs": 0.8173000000006141,
+        "p95Ms": 1.4742999999998574
+      },
+      "pairedOverhead": {
+        "samples": 360,
+        "medianMs": 0.6065000000007785,
+        "p95Ms": 1.1198000000003958
+      }
+    }
+  }
+}

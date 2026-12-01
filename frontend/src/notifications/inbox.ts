@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
+import { reminderInboxKey } from './inboxIdentity';
 
 type InboxItem = {
   id: string;
@@ -59,13 +60,7 @@ export async function getInbox(): Promise<InboxItem[]> {
   const items = safeParse(raw);
   const bySemantic = new Map<string, InboxItem>();
   for (const it of items) {
-    const d: any = it.data ?? null;
-    const scheduledForMs = Number(d?.scheduledForMs ?? NaN);
-    const kind = String(d?.kind ?? '').trim();
-    const entityId = String(d?.eventId ?? d?.goalId ?? d?.stepId ?? '').trim();
-    const semanticKey = kind && entityId && Number.isFinite(scheduledForMs)
-      ? `k:${kind}|id:${entityId}|t:${Math.floor(scheduledForMs)}`
-      : `id:${it.id}`;
+    const semanticKey = reminderInboxKey(it.id, it.data);
     const prev = bySemantic.get(semanticKey);
     if (!prev || it.receivedAt > prev.receivedAt) bySemantic.set(semanticKey, it);
   }

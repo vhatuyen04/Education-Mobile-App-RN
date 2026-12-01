@@ -17,7 +17,7 @@ import { SchedulePickerModal } from '../components/SchedulePickerModal';
 import { scheduleDraftError, scheduleToShortText, storedScheduleError, parseScheduleShortText, stepDateAfterGoalError, stepOutsideActiveRangeError } from '../utils/stepSchedule';
 import { compactScheduleLabel, scheduleRange } from '../utils/schedulePicker';
 import { DELETE_STEP_MESSAGE, formatStepDate, readDurationMinutes, replaceStepCopy, stepOverviewFacts } from '../utils/stepLifecycle';
-import { classifyDate, monthDays, pageOccurrences, shiftMonth, type DatedOccurrence, type OccurrenceWindow, type ScheduleStep } from '../utils/stepOccurrences';
+import { classifyDate, monthDays, pageOccurrences, recoveryRole, shiftMonth, type DatedOccurrence, type OccurrenceWindow, type ScheduleStep } from '../utils/stepOccurrences';
 import { autoScheduleRemindersForSignedInUser } from '../notifications/scheduler';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
@@ -31,6 +31,7 @@ export function StepDetailScreen() {
   const route = useRoute<R>();
   const { state } = useAuth();
   const goalId = route.params.goalId;
+  const initialOccurrence = route.params.occurrenceDate;
   const stepId = route.params.stepId;
   const [history, setHistory] = useState<authApi.StepHistory | null>(null);
   const [replaceOpen, setReplaceOpen] = useState(false);
@@ -166,6 +167,7 @@ export function StepDetailScreen() {
     () => (bounds && step && monthCursor ? monthDays(step, bounds, monthCursor.year, monthCursor.month) : []),
     [bounds, step, monthCursor]
   );
+  const selectedRecovery = step && selected ? recoveryRole(step, selected) : undefined;
   const selectedStatus = bounds && step && selected ? classifyDate(step, bounds, selected) : null;
   const facts = step && history
     ? stepOverviewFacts({ step, effectiveStart: history.effectiveStart, effectiveEnd: history.effectiveEnd, today: history.today })
@@ -175,14 +177,16 @@ export function StepDetailScreen() {
   const showToday = !!history && ((canChange && history.scheduledToday) || (!canChange && (todayStatus === 'DONE' || todayStatus === 'MISSED')));
 
   useEffect(() => {
-    if (!history || alignedStep.current === stepId) return;
-    alignedStep.current = stepId;
-    const [year, month] = history.today.split('-').map(Number);
+    const key = stepId + '@' + (initialOccurrence ?? '');
+    if (!history || alignedStep.current === key) return;
+    alignedStep.current = key;
+    const date = initialOccurrence ?? history.today;
+    const [year, month] = date.split('-').map(Number);
     setMonthCursor({ year, month });
-    setSelected(history.today);
+    setSelected(date);
     setHistoryOpen(false);
     setUpcomingOpen(false);
-  }, [history, stepId]);
+  }, [history, initialOccurrence, stepId]);
 
   function moveMonth(delta: number) {
     setMonthCursor(current => (current ? shiftMonth(current.year, current.month, delta) : current));
@@ -227,7 +231,7 @@ export function StepDetailScreen() {
 
           {showToday ? (
             <View style={styles.todayBox}>
-              <Text style={styles.kicker}>Today</Text>
+              <Text style={styles.kicker}>{step && recoveryRole(step, today) === 'target' ? 'Recovery today' : 'Today'}</Text>
               {canChange && history?.scheduledToday && history.doneToday ? (
                 <Pressable onPress={() => void toggleToday()} disabled={busy} style={styles.doneRow}>
                   <View style={styles.doneMark}><Text style={styles.doneMarkText}>✓</Text></View>
@@ -285,7 +289,7 @@ export function StepDetailScreen() {
             })}
           </View>
           {selected && monthCursor && selected.slice(0, 7) === `${monthCursor.year}-${String(monthCursor.month).padStart(2, '0')}` ? (
-            <Text style={styles.detail}>{formatStepDate(selected, today)} · {detailLabel(selectedStatus)}</Text>
+            <Text style={styles.detail}>{formatStepDate(selected, today)} · {occurrenceLabel(selectedStatus, selectedRecovery)}</Text>
           ) : null}
 
           <Text style={[styles.section, styles.sectionGap]}>History</Text>
@@ -384,12 +388,17 @@ function detailLabel(status: DatedOccurrence['status'] | null): string {
   return 'Not scheduled';
 }
 
+function occurrenceLabel(status: DatedOccurrence['status'] | null, recovery: DatedOccurrence['recovery']) {
+  if (recovery === 'source') return 'Missed · moved to recovery';
+  return [detailLabel(status), recovery === 'target' ? 'Recovery' : null].filter(Boolean).join(' · ');
+}
+
 function OccurrenceLine({ row, today }: { row: DatedOccurrence; today: string }) {
   const tone = row.status === 'DONE' ? styles.statusDone : row.status === 'MISSED' ? styles.statusMissed : styles.statusFuture;
   return (
     <View style={styles.line}>
       <Text style={styles.lineDate}>{formatStepDate(row.date, today)}</Text>
-      <Text style={[styles.lineStatus, tone]}>{detailLabel(row.status)}</Text>
+      <Text style={[styles.lineStatus, tone]}>{occurrenceLabel(row.status, row.recovery)}</Text>
     </View>
   );
 }

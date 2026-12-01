@@ -31,6 +31,7 @@ export type PlannerOutcome = 'PLAN_GENERATED' | 'INSUFFICIENT_INFORMATION' | 'IN
 export type RulePlanningResult = {
   outcome: PlannerOutcome;
   plan: RecoveryPlan | null;
+  recoveryAssignments: Array<RequiredRecoveryItem & { recoveryDate: string }> | null;
   reasons: string[];
   missing: string[];
   placed: RequiredRecoveryItem[];
@@ -61,6 +62,7 @@ export function planRuleRecovery(input: {
     placed: [] as RequiredRecoveryItem[],
     unplaced: required.map(item => ({ ...item })),
     plan: null,
+    recoveryAssignments: null,
     countBoundFeasible: null as boolean | null,
   };
 
@@ -130,6 +132,7 @@ export function planRuleRecovery(input: {
       unplaced: [],
       countBoundFeasible: true,
       plan: { goalId: input.snapshot.goal.id, activities: [] },
+      recoveryAssignments: [],
     };
   }
   if (missing.length > 0 || scheduleProblems.ambiguous.length > 0) {
@@ -298,6 +301,7 @@ export function planRuleRecovery(input: {
       searchNodes: nodes,
       countBoundFeasible: true,
       plan: buildPlan({ goalId: input.snapshot.goal.id, placements, preserved, durationOf, startMinute }),
+      recoveryAssignments: placements.map(({ item, date }) => ({ ...item, recoveryDate: date })),
     };
   }
 

@@ -1,0 +1,14 @@
+{
+  "httpStatus": 200,
+  "reportedModel": "gpt-4o-mini-2024-07-18",
+  "cachedInputTokens": 7296,
+  "requestHash": "02b6675a0088ebef95634c5bfed4b9e4f598ff26abd31ef9aa7c17e8d42031b7",
+  "elapsedMs": 4453.652999999991,
+  "completion": {
+    "text": "{\"feasibility\":\"FEASIBLE\",\"assignments\":[{\"itemId\":\"R1\",\"recoveryDate\":\"2026-11-21\"},{\"itemId\":\"R2\",\"recoveryDate\":\"2026-11-23\"},{\"itemId\":\"R3\",\"recoveryDate\":\"2026-11-24\"},{\"itemId\":\"R4\",\"recoveryDate\":\"2026-11-26\"},{\"itemId\":\"R5\",\"recoveryDate\":\"2026-11-27\"},{\"itemId\":\"R6\",\"recoveryDate\":\"2026-11-28\"},{\"itemId\":\"R7\",\"recoveryDate\":\"2026-11-29\"},{\"itemId\":\"R8\",\"recoveryDate\":\"2026-11-30\"},{\"itemId\":\"R9\",\"recoveryDate\":\"2026-12-01\"},{\"itemId\":\"R10\",\"recoveryDate\":\"2026-12-03\"},{\"itemId\":\"R11\",\"recoveryDate\":\"2026-12-04\"},{\"itemId\":\"R12\",\"recoveryDate\":\"2026-12-05\"},{\"itemId\":\"R13\",\"recoveryDate\":\"2026-12-06\"},{\"itemId\":\"R14\",\"recoveryDate\":\"2026-12-07\"},{\"itemId\":\"R15\",\"recoveryDate\":\"2026-12-08\"},{\"itemId\":\"R16\",\"recoveryDate\":\"2026-12-10\"}]}",
+    "inputTokens": 8231,
+    "outputTokens": 286,
+    "estimatedCostUsd": null
+  },
+  "error": null
+}

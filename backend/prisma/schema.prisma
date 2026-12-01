@@ -112,6 +112,7 @@ model Goal {
   updatedAt   DateTime @updatedAt
 
   steps GoalStep[]
+  recoveryMoves GoalRecoveryMove[]
   proofAttempts SmartGoalProofAttempt[]
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -172,6 +173,7 @@ model GoalStep {
 
   goal        Goal                 @relation(fields: [goalId], references: [id], onDelete: Cascade)
   completions GoalStepCompletion[]
+  recoveryMoves GoalRecoveryMove[]
   replacesStep GoalStep?  @relation("StepReplacement", fields: [replacesStepId], references: [id], onDelete: SetNull)
   replacements GoalStep[] @relation("StepReplacement")
 
@@ -182,6 +184,23 @@ model GoalStep {
   @@index([repeat, repeatDay])
   @@index([archivedAt])
   @@index([replacesStepId])
+  @@unique([id, goalId])
+}
+
+model GoalRecoveryMove {
+  id           String   @id @default(uuid())
+  goalId       String
+  stepId       String
+  missedDate   DateTime @db.Date
+  recoveryDate DateTime @db.Date
+  createdAt    DateTime @default(now())
+
+  goal Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  step GoalStep  @relation(fields: [stepId, goalId], references: [id, goalId], onDelete: Cascade)
+
+  @@unique([stepId, missedDate])
+  @@unique([stepId, recoveryDate])
+  @@index([goalId])
 }
 
 model GoalStepCompletion {

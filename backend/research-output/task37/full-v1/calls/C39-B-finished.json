@@ -1,0 +1,14 @@
+{
+  "httpStatus": 200,
+  "reportedModel": "gpt-4o-mini-2024-07-18",
+  "cachedInputTokens": 0,
+  "requestHash": "997f571be3e38151efcc6236f7909503b05eefa9617f547919b5b10c187f5f27",
+  "elapsedMs": 7810.402500000011,
+  "completion": {
+    "text": "{\n  \"feasibility\": \"FEASIBLE\",\n  \"assignments\": [\n    {\n      \"itemId\": \"R1\",\n      \"recoveryDate\": \"2026-11-21\"\n    },\n    {\n      \"itemId\": \"R2\",\n      \"recoveryDate\": \"2026-11-22\"\n    },\n    {\n      \"itemId\": \"R3\",\n      \"recoveryDate\": \"2026-11-23\"\n    },\n    {\n      \"itemId\": \"R4\",\n      \"recoveryDate\": \"2026-11-24\"\n    },\n    {\n      \"itemId\": \"R5\",\n      \"recoveryDate\": \"2026-11-25\"\n    },\n    {\n      \"itemId\": \"R6\",\n      \"recoveryDate\": \"2026-11-26\"\n    },\n    {\n      \"itemId\": \"R7\",\n      \"recoveryDate\": \"2026-11-27\"\n    },\n    {\n      \"itemId\": \"R8\",\n      \"recoveryDate\": \"2026-11-28\"\n    },\n    {\n      \"itemId\": \"R9\",\n      \"recoveryDate\": \"2026-11-29\"\n    },\n    {\n      \"itemId\": \"R10\",\n      \"recoveryDate\": \"2026-11-30\"\n    },\n    {\n      \"itemId\": \"R11\",\n      \"recoveryDate\": \"2026-12-01\"\n    },\n    {\n      \"itemId\": \"R12\",\n      \"recoveryDate\": \"2026-12-02\"\n    },\n    {\n      \"itemId\": \"R13\",\n      \"recoveryDate\": \"2026-12-03\"\n    },\n    {\n      \"itemId\": \"R14\",\n      \"recoveryDate\": \"2026-12-04\"\n    },\n    {\n      \"itemId\": \"R15\",\n      \"recoveryDate\": \"2026-12-05\"\n    },\n    {\n      \"itemId\": \"R16\",\n      \"recoveryDate\": \"2026-12-06\"\n    },\n    {\n      \"itemId\": \"R17\",\n      \"recoveryDate\": \"2026-12-07\"\n    },\n    {\n      \"itemId\": \"R18\",\n      \"recoveryDate\": \"2026-12-08\"\n    }\n  ]\n}",
+    "inputTokens": 8405,
+    "outputTokens": 507,
+    "estimatedCostUsd": null
+  },
+  "error": null
+}

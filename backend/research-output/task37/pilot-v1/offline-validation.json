@@ -1,0 +1,7 @@
+{
+  "validatedAt": "2026-11-30T21:50:04.225Z",
+  "manifestSha256": "8b0d5029b3319acce9b84a21a148f750d2f54ef0aa61f93e461219e403475b48",
+  "parityCases": 10,
+  "mockProviderFailure": true,
+  "liveAttempts": 0
+}

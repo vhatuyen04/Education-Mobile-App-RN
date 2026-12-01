@@ -38,7 +38,13 @@ export const OPEN_ENDED_REPEAT_HORIZON = 100;
  * never land on that millisecond.
  */
 
+export type OccurrenceMoveDates = {
+  missedDate: Date | string;
+  recoveryDate: Date | string;
+};
+
 export type StoredSchedule = {
+  recoveryMoves?: OccurrenceMoveDates[];
   dueAt?: Date | string | null;
   repeat?: string | null;
   repeatDay?: number | null;
@@ -413,6 +419,9 @@ export function hasScheduleConflict(step: StoredSchedule): boolean {
 
 export function isStepScheduledOnCivilDay(step: StoredSchedule, civilToday: string, legacyTimeZone?: string | null): boolean {
   if (!utcMidnightFromCivil(civilToday) || hasScheduleConflict(step)) return false;
+  const moves = step.recoveryMoves ?? [];
+  if (moves.some(move => utcCivilDate(new Date(move.missedDate)) === civilToday)) return false;
+  if (moves.some(move => utcCivilDate(new Date(move.recoveryDate)) === civilToday)) return true;
   const repeat = normalizeRepeat(step.repeat);
   if (repeat === 'custom') return customDateSet(step).has(civilToday);
   if (!repeat || repeat === 'once') {
@@ -587,6 +596,12 @@ export function dashboardProgressPercent(args: {
     } else if (isDeterminateRepeat(step)) {
       expected = expectedRepeatOccurrences(step, startDay, endDay);
     }
+    for (const move of step.recoveryMoves ?? []) {
+      const missed = utcCivilDate(new Date(move.missedDate));
+      const recovery = utcCivilDate(new Date(move.recoveryDate));
+      if (missed >= window.start && missed <= window.end) expected--;
+      if (recovery >= window.start && recovery <= window.end) expected++;
+    }
     if (expected <= 0) continue;
     totalExpected += expected;
     bounds.set(step.id, { start: window.start, due: window.end });
@@ -647,7 +662,9 @@ export function todayOccurrencePercent(args: {
     });
     if (!window || args.civilToday < window.start || (window.end && args.civilToday > window.end)) continue;
     const repeat = normalizeRepeat(step.repeat);
-    const scheduled = step.dueAt && !repeat
+    const scheduled = step.recoveryMoves?.length
+      ? isStepScheduledOnCivilDay(step, args.civilToday, args.legacyTimeZone)
+      : step.dueAt && !repeat
       ? storedInstantCivilDate(new Date(step.dueAt), args.legacyTimeZone) === args.civilToday
       : (isCustomSchedule(step) || isDeterminateRepeat(step)) && isStepScheduledOnCivilDay(step, args.civilToday, args.legacyTimeZone);
     if (!scheduled) continue;

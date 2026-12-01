@@ -10,7 +10,7 @@ import { verifyRecoveryPlan, type RecoveryPlan, type VerificationResult } from '
 import { dateLevelRecord } from '../experiment/experimentRunner.js';
 import { measureRecoveryCoverage } from '../experiment/coverage.js';
 import type { RequiredRecoveryItem } from '../experiment/requiredRecovery.js';
-import { LLM_MAX_OUTPUT_TOKENS, LLM_TEMPERATURE, redactSecrets, type LlmClient, type LlmCompletion } from './llmClient.js';
+import { LLM_MAX_OUTPUT_TOKENS, LLM_TEMPERATURE, redactSecrets, type LlmClient, type LlmCompletion, type LlmMessage } from './llmClient.js';
 import { mergeRecoveryAssignments } from './mergeRecoveryAssignments.js';
 import { mapRecoveryItems, parseRecoveryPlan, type PlanFeasibility } from './parseRecoveryPlan.js';
 import {
@@ -94,6 +94,7 @@ export async function runLlmRecovery(input: {
   method: LlmMethod;
   firstGenerationReused?: boolean;
   initialCompletion?: LlmCompletion;
+  initialMessages?: LlmMessage[];
 }): Promise<LlmScenarioResult> {
   const maxAttempts = input.method === 'DIRECT_CONTEXT_LLM' ? 1 : MAX_LLM_GENERATIONS;
   if (proveInfeasible(input.task)) {
@@ -118,7 +119,7 @@ export async function runLlmRecovery(input: {
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const messages =
       attempt === 1
-        ? buildInitialMessages(input.task)
+        ? (input.method === 'DIRECT_CONTEXT_LLM' ? input.initialMessages : undefined) ?? buildInitialMessages(input.task)
         : buildRevisionMessages({
             task: input.task,
             previousRaw: attempts[attempts.length - 1]?.rawResponse ?? '',

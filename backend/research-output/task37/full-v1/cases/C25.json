@@ -1,0 +1,372 @@
+{
+  "caseId": "C25",
+  "context": {
+    "asOf": "2026-11-21",
+    "deadline": "2026-11-20",
+    "steps": [
+      {
+        "stepId": "S1",
+        "schedule": {
+          "type": "repeat",
+          "repeat": "daily"
+        },
+        "scheduleStatus": "scheduled",
+        "lifecycle": null,
+        "durationMinutes": 30
+      }
+    ],
+    "occurrences": [
+      {
+        "stepId": "S1",
+        "date": "2026-11-16",
+        "status": "DONE",
+        "evidence": "self_report"
+      },
+      {
+        "stepId": "S1",
+        "date": "2026-11-17",
+        "status": "DONE",
+        "evidence": "self_report"
+      },
+      {
+        "stepId": "S1",
+        "date": "2026-11-18",
+        "status": "DONE",
+        "evidence": "self_report"
+      },
+      {
+        "stepId": "S1",
+        "date": "2026-11-19",
+        "status": "MISSED",
+        "evidence": "no_completion_row"
+      },
+      {
+        "stepId": "S1",
+        "date": "2026-11-20",
+        "status": "MISSED",
+        "evidence": "no_completion_row"
+      }
+    ],
+    "constraints": {
+      "dailyWorkloadLimitMinutes": 60,
+      "availability": {
+        "unavailableWeekdays": [],
+        "unavailableDates": [],
+        "workload": {
+          "status": "LIMITED",
+          "minutes": 60
+        }
+      }
+    },
+    "required": [
+      {
+        "itemId": "R1",
+        "stepId": "S1",
+        "missedDate": "2026-11-19",
+        "eligibleDates": []
+      }
+    ],
+    "candidateDates": []
+  },
+  "independent": {
+    "assignments": null,
+    "returnedAssignments": null,
+    "verdict": null,
+    "violationCodes": [],
+    "notEvaluated": [],
+    "parseErrors": [],
+    "feasibilityClaim": null,
+    "classification": "INFEASIBLE",
+    "deterministicPrecheck": true,
+    "rawCoverage": {
+      "covered": 0,
+      "required": 1
+    },
+    "verifiedCoverage": {
+      "covered": 0,
+      "required": 1
+    },
+    "reason": "infeasible_deadline",
+    "quality": null,
+    "latencyMs": 0.2738000000026659,
+    "modelLatencyMs": 0,
+    "verificationLatencyMs": 0,
+    "apiCalls": 0,
+    "inputTokens": null,
+    "outputTokens": null
+  },
+  "hybrid": {
+    "caseId": "C25",
+    "promptVersion": "tdk-hybrid-v1",
+    "model": "gpt-4o-mini-2024-07-18",
+    "provider": "openai",
+    "outcome": "INFEASIBLE",
+    "selectionReason": "no_eligible_candidate",
+    "proof": "no_feasible_date",
+    "ruleOutcome": "INFEASIBLE",
+    "ruleReasons": [
+      "no_feasible_date"
+    ],
+    "ruleSearchNodes": 0,
+    "candidates": {
+      "A": {
+        "source": "A",
+        "status": "no_candidate",
+        "reason": "INFEASIBLE",
+        "assignments": null,
+        "verdict": null,
+        "violationCodes": [],
+        "notEvaluated": [],
+        "rawCoverage": {
+          "covered": 0,
+          "required": 1
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 1
+        },
+        "quality": null,
+        "feasibilityClaim": null,
+        "latencyMs": 0.1253999999971711,
+        "apiCalls": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "B": {
+        "source": "B",
+        "status": "skipped",
+        "reason": "proven_infeasible",
+        "assignments": null,
+        "verdict": null,
+        "violationCodes": [],
+        "notEvaluated": [],
+        "rawCoverage": {
+          "covered": 0,
+          "required": 1
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 1
+        },
+        "quality": null,
+        "feasibilityClaim": null,
+        "latencyMs": 0,
+        "apiCalls": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "C": {
+        "source": "C",
+        "status": "skipped",
+        "reason": "proven_infeasible",
+        "assignments": null,
+        "verdict": null,
+        "violationCodes": [],
+        "notEvaluated": [],
+        "rawCoverage": {
+          "covered": 0,
+          "required": 1
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 1
+        },
+        "quality": null,
+        "feasibilityClaim": null,
+        "latencyMs": 0,
+        "apiCalls": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      }
+    },
+    "bestVerifiedOriginal": null,
+    "selectedVerified": null,
+    "provisional": null,
+    "latencyMs": 0.31349999999656575,
+    "apiCalls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0
+  },
+  "hashes": {
+    "B": null,
+    "C": null
+  },
+  "reusedB": false,
+  "traces": [
+    {
+      "name": "get_recovery_context",
+      "args": {
+        "caseId": "C25"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "asOf": "2026-11-21",
+          "deadline": "2026-11-20",
+          "steps": [
+            {
+              "stepId": "S1",
+              "schedule": {
+                "type": "repeat",
+                "repeat": "daily"
+              },
+              "scheduleStatus": "scheduled",
+              "lifecycle": null,
+              "durationMinutes": 30
+            }
+          ],
+          "occurrences": [
+            {
+              "stepId": "S1",
+              "date": "2026-11-16",
+              "status": "DONE",
+              "evidence": "self_report"
+            },
+            {
+              "stepId": "S1",
+              "date": "2026-11-17",
+              "status": "DONE",
+              "evidence": "self_report"
+            },
+            {
+              "stepId": "S1",
+              "date": "2026-11-18",
+              "status": "DONE",
+              "evidence": "self_report"
+            },
+            {
+              "stepId": "S1",
+              "date": "2026-11-19",
+              "status": "MISSED",
+              "evidence": "no_completion_row"
+            },
+            {
+              "stepId": "S1",
+              "date": "2026-11-20",
+              "status": "MISSED",
+              "evidence": "no_completion_row"
+            }
+          ],
+          "constraints": {
+            "dailyWorkloadLimitMinutes": 60,
+            "availability": {
+              "unavailableWeekdays": [],
+              "unavailableDates": [],
+              "workload": {
+                "status": "LIMITED",
+                "minutes": 60
+              }
+            }
+          },
+          "required": [
+            {
+              "itemId": "R1",
+              "stepId": "S1",
+              "missedDate": "2026-11-19",
+              "eligibleDates": []
+            }
+          ],
+          "candidateDates": []
+        }
+      }
+    },
+    {
+      "name": "get_recovery_context",
+      "args": {
+        "caseId": "C25"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "asOf": "2026-11-21",
+          "deadline": "2026-11-20",
+          "steps": [
+            {
+              "stepId": "S1",
+              "schedule": {
+                "type": "repeat",
+                "repeat": "daily"
+              },
+              "scheduleStatus": "scheduled",
+              "lifecycle": null,
+              "durationMinutes": 30
+            }
+          ],
+          "occurrences": [
+            {
+              "stepId": "S1",
+              "date": "2026-11-16",
+              "status": "DONE",
+              "evidence": "self_report"
+            },
+            {
+              "stepId": "S1",
+              "date": "2026-11-17",
+              "status": "DONE",
+              "evidence": "self_report"
+            },
+            {
+              "stepId": "S1",
+              "date": "2026-11-18",
+              "status": "DONE",
+              "evidence": "self_report"
+            },
+            {
+              "stepId": "S1",
+              "date": "2026-11-19",
+              "status": "MISSED",
+              "evidence": "no_completion_row"
+            },
+            {
+              "stepId": "S1",
+              "date": "2026-11-20",
+              "status": "MISSED",
+              "evidence": "no_completion_row"
+            }
+          ],
+          "constraints": {
+            "dailyWorkloadLimitMinutes": 60,
+            "availability": {
+              "unavailableWeekdays": [],
+              "unavailableDates": [],
+              "workload": {
+                "status": "LIMITED",
+                "minutes": 60
+              }
+            }
+          },
+          "required": [
+            {
+              "itemId": "R1",
+              "stepId": "S1",
+              "missedDate": "2026-11-19",
+              "eligibleDates": []
+            }
+          ],
+          "candidateDates": []
+        }
+      }
+    },
+    {
+      "name": "generate_rule_recovery_plan",
+      "args": {
+        "caseId": "C25"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "outcome": "INFEASIBLE",
+          "reasons": [
+            "no_feasible_date"
+          ],
+          "searchNodes": 0,
+          "searchNodeLimit": 256,
+          "assignments": null,
+          "candidate": null,
+          "verification": null
+        }
+      }
+    }
+  ],
+  "completedAt": "2026-11-30T22:00:34.619Z"
+}

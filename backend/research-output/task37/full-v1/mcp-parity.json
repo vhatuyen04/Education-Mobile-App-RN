@@ -1,0 +1,116 @@
+{
+  "recordedAt": "2026-11-30T22:03:31.527Z",
+  "exactParityCases": 42,
+  "liveAttempts": 0,
+  "coldLaunchConnectAndDiscovery": {
+    "samples": 5,
+    "medianMs": 666.9250000000006,
+    "p95Ms": 727.2364000000001
+  },
+  "warmToolTraceDirect": {
+    "samples": 840,
+    "medianMs": 1.0369999999993524,
+    "p95Ms": 3.0866000000005442
+  },
+  "warmToolTraceMcp": {
+    "samples": 840,
+    "medianMs": 5.396899999999732,
+    "p95Ms": 12.247399999998379
+  },
+  "pairedWarmTraceOverhead": {
+    "samples": 840,
+    "medianMs": 4.418700000000172,
+    "p95Ms": 9.539600000001883
+  },
+  "phases": {
+    "phase3e": {
+      "exactParityCases": 30,
+      "direct": {
+        "samples": 600,
+        "medianMs": 0.8261000000011336,
+        "p95Ms": 1.8618999999989683
+      },
+      "mcp": {
+        "samples": 600,
+        "medianMs": 5.126100000000406,
+        "p95Ms": 10.393199999999524
+      },
+      "overhead": {
+        "samples": 600,
+        "medianMs": 4.332499999999527,
+        "p95Ms": 8.741799999999785
+      }
+    },
+    "phase3f": {
+      "exactParityCases": 12,
+      "direct": {
+        "samples": 240,
+        "medianMs": 1.9433000000008178,
+        "p95Ms": 4.41110000000117
+      },
+      "mcp": {
+        "samples": 240,
+        "medianMs": 6.92609999999695,
+        "p95Ms": 14.333800000000338
+      },
+      "overhead": {
+        "samples": 240,
+        "medianMs": 4.906100000000151,
+        "p95Ms": 10.503100000001723
+      }
+    }
+  },
+  "warmCallsByTool": {
+    "get_recovery_context": {
+      "direct": {
+        "samples": 1680,
+        "medianMs": 0.13649999999961437,
+        "p95Ms": 0.3024999999997817
+      },
+      "mcp": {
+        "samples": 1680,
+        "medianMs": 1.3251000000000204,
+        "p95Ms": 2.416299999998955
+      },
+      "pairedOverhead": {
+        "samples": 1680,
+        "medianMs": 1.1754999999993743,
+        "p95Ms": 2.1700999999993655
+      }
+    },
+    "generate_rule_recovery_plan": {
+      "direct": {
+        "samples": 840,
+        "medianMs": 0.3172000000004118,
+        "p95Ms": 1.439300000000003
+      },
+      "mcp": {
+        "samples": 840,
+        "medianMs": 1.419499999999971,
+        "p95Ms": 3.154099999999744
+      },
+      "pairedOverhead": {
+        "samples": 840,
+        "medianMs": 1.0115000000005239,
+        "p95Ms": 2.1109000000005835
+      }
+    },
+    "verify_recovery_plan": {
+      "direct": {
+        "samples": 1080,
+        "medianMs": 0.30709999999999127,
+        "p95Ms": 0.7035999999989144
+      },
+      "mcp": {
+        "samples": 1080,
+        "medianMs": 1.3700000000008004,
+        "p95Ms": 2.6423999999988155
+      },
+      "pairedOverhead": {
+        "samples": 1080,
+        "medianMs": 1.0455999999994674,
+        "p95Ms": 2.1818999999995867
+      }
+    }
+  }
+}

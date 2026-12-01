@@ -263,9 +263,9 @@ export function HomeScreen() {
   const nextGoal = useMemo(() => {
     const g = dash?.nextGoal ?? null;
     if (!g) return null;
-    if (isExpiredDueAt(g.dueAt)) return null;
+    if (isExpiredDueAt(g.dueAt) && !dash?.todaySteps.some(step => step.goalId === g.id && step.scheduledDate)) return null;
     return g;
-  }, [dash?.nextGoal]);
+  }, [dash?.nextGoal, dash?.todaySteps]);
   const nextEvent = dash?.nextEvent ?? null;
   const level = dash?.level ?? 1;
   const goalStreakDays = dash?.goalStreakDays ?? 0;
@@ -520,7 +520,7 @@ export function HomeScreen() {
                         <View style={{ marginTop: 8, gap: 6 }}>
                           {g.steps.slice(0, 3).map(s => (
                             <Text key={s.id} style={styles.itemMeta}>
-                              - {s.text}
+                              - {s.text}{s.recoveryToday ? ' · Recovery today' : ''}
                             </Text>
                           ))}
                           {g.steps.length > 3 ? <Text style={styles.itemMeta}>- …</Text> : null}

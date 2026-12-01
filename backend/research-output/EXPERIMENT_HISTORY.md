@@ -1,6 +1,6 @@
 # TDK experiment history
 
-Labels: **file** = stored artifact, **git** = commit, **reconstruction** = inference from those records, **unavailable** = not recorded. No result below was rerun for this note. `recordedAt` is the timestamp stored in the artifact. For runs that take `--recorded-at`, that value is not an independent wall-clock log.
+Labels: **file** = stored artifact, **git** = commit, **reconstruction** = inference from those records, **unavailable** = not recorded. The original artifacts remain separate from the Task 34.2 revalidation. `recordedAt` is the timestamp stored in the artifact. For runs that take `--recorded-at`, that value is not an independent wall-clock log.
 
 ## Preserved outputs
 
@@ -9,8 +9,8 @@ Labels: **file** = stored artifact, **git** = commit, **reconstruction** = infer
 | 3A | `phase3a/phase3a-manual.*` | **git** `d805b17` (2026-11-22) |
 | 3B | `phase3b/phase3b-rule.*` | **git** `d805b17` |
 | 3C | `phase3c/phase3c-llm-mock.*`, `phase3c/phase3c-llm-live.*` | **git** `d805b17` |
-| 3D | `phase3d/phase3d-scenarios.tasks.json`, `phase3d/phase3d-rule.*` | Working tree only. Not in `git log` |
-| 3E | `phase3e/phase3e-scenarios.tasks.json`, `phase3e/phase3e-rule.*` | Working tree only |
+| 3D | `phase3d/phase3d-scenarios.tasks.json`, `phase3d/phase3d-rule.*` | **git** `6f1791d` |
+| 3E | `phase3e/phase3e-scenarios.tasks.json`, `phase3e/phase3e-rule.*` | **git** `6f1791d` |
 | 3E rule-v1 | `phase3e/phase3e-rule-v1.summary.json`, `phase3e/phase3e-rule-v1.results.jsonl` | Copy of the first 3E rule run. The unsuffixed `phase3e-rule.*` files match this copy |
 | 3E rule-v2 | `phase3e/phase3e-rule-v2.summary.json`, `phase3e/phase3e-rule-v2.results.jsonl` | Second rule run, after the planner fixes. Not copied over v1 |
 | 3E rule-v3 | `phase3e/phase3e-rule-v3.summary.json`, `phase3e/phase3e-rule-v3.results.jsonl` | Third rule run. Verdicts below are date-level |
@@ -32,7 +32,7 @@ Labels: **file** = stored artifact, **git** = commit, **reconstruction** = infer
 
 ## Date-level standardisation
 
-The copies made before this edit are in `C:\Thesis_1\tdk-research-backup-2026-11-28`. Stored verdicts are the date-level verdict. Time overlap and the old combined verdict are not metrics. A row's date verdict was taken from its stored `dateVerdict` when present, otherwise from its stored violation and not-evaluated codes. Planner outcomes were left as recorded. Comparisons with combined-era expected labels are `unavailable`. No experiment was rerun.
+The copies made before this edit are in `C:\Thesis_1\tdk-research-backup-2026-11-28`. Stored verdicts are the date-level verdict. Time overlap and the old combined verdict are not metrics. A row's date verdict was taken from its stored `dateVerdict` when present, otherwise from its stored violation and not-evaluated codes. Planner outcomes were left as recorded. Comparisons with combined-era expected labels are `unavailable`. The original date-level standardisation used stored rows.
 
 Phase 3A date verdicts: PASS 4, FAIL 6, UNKNOWN 3. Phase 3E date verdicts: v1 PASS 13, FAIL 3, UNKNOWN 4, notRun 10; v2 PASS 13, FAIL 2, notRun 15; v3 PASS 13, notRun 17. V3 verified coverage is 22/43. V3 recovery class FULL_RECOVERY 13, NOT_GENERATED 17.
 
@@ -40,7 +40,7 @@ Phase 3A date verdicts: PASS 4, FAIL 6, UNKNOWN 3. Phase 3E date verdicts: v1 PA
 
 **file** `phase3e-llm-v2.summary.json`, `recordedAt` `2026-11-28T04:07:09.027Z`. Prompt `tdk-recovery-prompt-v5`, model `gpt-4o-mini`, temperature 0, JSON object, max 2000 tokens. One request per scenario and no repair. 29 model calls. `deadline-already-past` is labelled `INFEASIBLE` without a call. Feasibility matches 23 of 30. Seven labels disagree: `daily-infeasible-workload`, `monthly-infeasible-workload`, and `duration-exceeds-limit` are `NOT_EVALUABLE` instead of `INFEASIBLE`; `daily-deadline-too-tight`, `existing-only-day-exceeds`, and `one-day-two-recoveries` are `FEASIBLE` instead of `INFEASIBLE`; `unavailable-specific-dates` is `INFEASIBLE` instead of `FEASIBLE`. Date verdict PASS 0, FAIL 26, UNKNOWN 3, notRun 1. Raw coverage 27/43. Verified coverage 0/43. Planning sum 52128.399 ms, max 5771.871 ms. Input tokens 45819 and output tokens 2442 on the 29 calls. Cost is null. No invalid JSON and no API error. 26 rows have date-level constraint violations. Scenario counts: `DONE_DROPPED` 18, `REQUIRED_MISSING` 13, `WORKLOAD_EXCEEDED` 7, `DUPLICATE_ACTIVITY` 4, `UNAVAILABLE_DATE` 2.
 
-**reconstruction** Prompt v5, used by llm-v2, leaves omitted availability omitted and stores a pre-request `INFEASIBLE` label. The source prompt is now `tdk-recovery-prompt-v6`: the model returns recovery assignments only, and the backend merges DONE history and unaffected activities. llm-v1 and llm-v2 were not rerun.
+**reconstruction** Prompt v5, used by llm-v2, leaves omitted availability omitted and stores a pre-request `INFEASIBLE` label. Prompt `tdk-recovery-prompt-v6` then changed the response format: the model returns recovery assignments only, and the backend merges DONE history and unaffected activities. llm-v1 and llm-v2 were not rerun.
 
 **file** `phase3e-llm-v3.summary.json`, `recordedAt` `2026-11-28T04:19:20.317Z`. Prompt `tdk-recovery-prompt-v6`, model `gpt-4o-mini`, temperature 0, JSON object, max 2000 tokens. One request per scenario and no repair. 29 model calls. `deadline-already-past` is labelled `INFEASIBLE` without a call. Feasibility matches 23 of 30. Seven labels disagree. Date verdict PASS 7, FAIL 19, UNKNOWN 3, notRun 1. Raw coverage 19/43. Verified coverage 10/43. Planning sum 38899.314 ms, max 4471.405 ms. Input tokens 31490 and output tokens 1396 on the 29 calls. Cost is null. No rejected response and no API error. Scenario counts: `DONE_DROPPED` 0, `REQUIRED_MISSING` 18, `WORKLOAD_EXCEEDED` 6, `DUPLICATE_OCCURRENCE` 2, `PAST_DATE` 1. V1 counts were `DONE_DROPPED` 13 and `REQUIRED_MISSING` 18. V2 counts were `DONE_DROPPED` 18 and `REQUIRED_MISSING` 13.
 
@@ -74,7 +74,7 @@ Phase 3A date verdicts: PASS 4, FAIL 6, UNKNOWN 3. Phase 3E date verdicts: v1 PA
 
 **file** `phase3c-llm-mock.summary.json`, `recordedAt` `2026-11-22T00:57:00.000Z`. Dataset `frozen-phase3a-scenarios`. Source `mock_empty_plan`, model `deterministic-empty-plan`, prompt `tdk-recovery-prompt-v2`, temperature 0. 13 scenarios, 23 model calls. Both DIRECT_CONTEXT_LLM and DIRECT_CONTEXT_LLM_VERIFIED: recovery successes 0, raw coverage 0/19, final verifier PASS 12, UNKNOWN 1. Token totals are null. Cost is null.
 
-**file** `phase3c-llm-live.summary.json`, `recordedAt` `2026-11-22T01:25:00.000Z`. Source `live_openai`, model `gpt-4o-mini`, same prompt v2. Scenarios: `goal-d-ambiguous-schedule`, `goal-b-workload`. 4 model calls. DIRECT_CONTEXT_LLM: final UNKNOWN 2, recovery successes 0, raw coverage 1/1, verified coverage 0/1. DIRECT_CONTEXT_LLM_VERIFIED: VERIFIED_FULL_RECOVERY 1, INSUFFICIENT_INFORMATION 1, final PASS 1, UNKNOWN 1, verified coverage 1/1. Average latency 6360.4 ms and 12811.4 ms. Cost is null. The current source prompt constant is `tdk-recovery-prompt-v3` (`backend/src/research/llm/recoveryPrompt.ts`). **file** The live summary still says v2. No v3 run is stored.
+**file** `phase3c-llm-live.summary.json`, `recordedAt` `2026-11-22T01:25:00.000Z`. Source `live_openai`, model `gpt-4o-mini`, same prompt v2. Scenarios: `goal-d-ambiguous-schedule`, `goal-b-workload`. 4 model calls. DIRECT_CONTEXT_LLM: final UNKNOWN 2, recovery successes 0, raw coverage 1/1, verified coverage 0/1. DIRECT_CONTEXT_LLM_VERIFIED: VERIFIED_FULL_RECOVERY 1, INSUFFICIENT_INFORMATION 1, final PASS 1, UNKNOWN 1, verified coverage 1/1. Average latency 6360.4 ms and 12811.4 ms. Cost is null. The live summary records v2. No v3 run is stored. The source at the Task 34.2 checkpoint uses v8.
 
 ### 2026-11-27 — Phase 3D dataset and rule-v0 evaluation
 
@@ -100,7 +100,7 @@ Discrepancies in that summary:
 
 **file** `phase3e-rule-v2.summary.json`, `recordedAt` `2026-11-28T02:57:42.484Z`. Same 30 frozen scenarios and the same runner metrics as v1. The planner code had changed; the verifier, dataset, and v1 files were not edited. Feasibility matches 30 of 30. Planner PLAN_GENERATED 15, INSUFFICIENT_INFORMATION 8, INFEASIBLE 7, SEARCH_FAILED 0. Date verdict PASS 13, FAIL 2, UNKNOWN 0, notRun 15. Max planning time 13.353 ms. Recovery class FULL_RECOVERY 13, NOT_GENERATED 17.
 
-Compared with v1 on the same metrics: feasibility 25 to 30, planner generated plans 20 to 15, verifier FAIL 3 to 2, UNKNOWN 17 to 13, notRun 10 to 15. The five v1 feasibility mismatches are absent. Max planning time was 13.392 ms in v1.
+Compared with v1 on the same metrics: feasibility 25 to 30, planner generated plans 20 to 15, date verifier FAIL 3 to 2, UNKNOWN 4 to 0, notRun 10 to 15. The five v1 feasibility mismatches are absent. Max planning time was 13.392 ms in v1.
 
 **file** sums from `phase3e-rule-v2.results.jsonl`: raw covered 24 of 43 required, date-level verified coverage 22 of 43. Planning times sum to 16.747 ms. Verification times sum to 4.521 ms. v1 raw coverage was 26 of 43. The two remaining date FAILs are `daily-deadline-too-tight` and `one-day-two-recoveries`.
 
@@ -108,9 +108,9 @@ Compared with v1 on the same metrics: feasibility 25 to 30, planner generated pl
 
 **file** `phase3e-rule-v3.summary.json`, `recordedAt` `2026-11-28T03:28:43.399Z`. Feasibility matches 30 of 30. Planner PLAN_GENERATED 13, INSUFFICIENT_INFORMATION 8, INFEASIBLE 9, SEARCH_FAILED 0. Date verdict PASS 13, FAIL 0, UNKNOWN 0, notRun 17. Max planning time 12.371 ms. Raw covered 22 of 43. Date-level verified coverage 22 of 43. Recovery class FULL_RECOVERY 13, NOT_GENERATED 17.
 
-Comparable counts: feasibility v1 25, v2 30, v3 30. Generated plans 20, 15, 13. Combined FAIL 3, 2, 0. Combined UNKNOWN 17, 13, 13. notRun 10, 15, 17. Raw coverage 26, 24, 22 of 43. Max planning ms 13.392, 13.353, 12.371. The two v2 date-level FAILs, `daily-deadline-too-tight` and `one-day-two-recoveries`, are now INFEASIBLE with no plan. The 13 combined UNKNOWN rows are the same scenarios as v2, and each has `dateVerdict` PASS and `timeVerdict` UNKNOWN.
+Comparable counts: feasibility v1 25, v2 30, v3 30. Generated plans 20, 15, 13. Date FAIL 3, 2, 0. Date UNKNOWN 4, 0, 0. notRun 10, 15, 17. Raw coverage 26, 24, 22 of 43. Max planning ms 13.392, 13.353, 12.371. The two v2 date-level FAILs, `daily-deadline-too-tight` and `one-day-two-recoveries`, are now INFEASIBLE with no plan.
 
-**file** `phase3e-rule-v3.date-coverage.json`, calculated from `phase3e-rule-v3.results.jsonl` without a planner rerun. The denominator for all three ratios is 43, the sum of declared required items, including rows with no plan. Raw coverage is 22/43. Combined verified coverage is 0/43, because the combined verdict is never PASS. Date-level verified coverage is 22/43: `rawCovered` counts only when `dateVerdict` is PASS. FAIL, UNKNOWN, and a missing verdict contribute 0.
+**file** `phase3e-rule-v3.date-coverage.json`, calculated from `phase3e-rule-v3.results.jsonl` without a planner rerun. The denominator is 43, the sum of declared required items, including rows with no plan. Raw and date-level verified coverage are both 22/43: `rawCovered` counts only when `dateVerdict` is PASS. FAIL, UNKNOWN, and a missing verdict contribute 0.
 
 ## Tests
 
@@ -123,5 +123,50 @@ No CI log or archived test report is in `research-output`. Test files exist unde
 - A full 13-scenario live LLM run. Only two scenarios were stored.
 - LLM dollar cost. Both 3C summaries set `estimatedCostUsd` null.
 - Prompt v1, and any run that used `tdk-recovery-prompt-v3`.
-- A Phase 3D or Phase 3E LLM run.
+- A Phase 3D LLM run. Phase 3E LLM runs are listed above.
 - A second rule run after the planner learned step durations, on the frozen 3D tasks.
+
+## 2026-11-30 — Task 34.2 unknown-workload revalidation
+
+[Versioned summary](task34.2/summary.json) and per-run JSONL files contain the historical and updated scenario rows, workload diagnostics, candidate plans for the new rule runs, and hashes of the frozen inputs and historical artifacts. The offline evaluator was run from `backend` with `node --import tsx src/research/revalidateTask34_2.ts 2026-11-30T20:50:13.169Z --write`. Omit `--write` for a dry run. The writer refuses to replace an existing version directory.
+
+Rule planning reran 42 frozen scenarios with the original 256-node cap. Phase 3F still returned `SEARCH_FAILED` for `overflow-28` and `halfcap-48`. For LLM runs, the evaluator reused v4/v5 full-plan replies and reconstructed v6–v8 recovery assignments with the frozen tasks and the deterministic merge. v8 IDs were resolved in the original required-item order. All 213 reconstructed candidates matched historical raw coverage. This is offline verifier replay with zero model calls. Archived feasibility labels and no-candidate outcomes retain their original meaning.
+
+| Phase | Run | Feasibility matches | Date PASS / FAIL / UNKNOWN | Verified coverage |
+| --- | --- | ---: | ---: | ---: |
+| 3E | Rule V3 → Task 34.2 | 30/30 | 13 / 0 / 0 | 22/43 |
+| 3E | Mini v4 | 15/30 | 0 / 26 / 3 | 0/43 |
+| 3E | Mini v5 | 23/30 | 0 / 26 / 3 | 0/43 |
+| 3E | Mini v6 | 23/30 | 7 / 19 / 3 | 10/43 |
+| 3E | Mini v7 | 22/30 | 11 / 7 / 2 | 15/43 |
+| 3E | GPT-4.1 v7 | 25/30 | 7 / 11 / 1 | 7/43 |
+| 3E | GPT-5.4 v7 | 26/30 | 11 / 6 / 3 | 18/43 |
+| 3E | Mini v8 | 21/30 | 12 / 7 / 3 | 17/43 |
+| 3E | GPT-4.1 v8 | 24/30 | 7 / 10 / 0 | 7/43 |
+| 3E | GPT-5.4 v8 | 17/30 | 3 / 0 / 2 | 3/43 |
+| 3F | Rule V3 → Task 34.2 | 10/12 | 8 / 0 / 0 | 202/308 |
+| 3F | Mini v8 | 7/12 | 1 / 10 / 0 | 4/308 |
+| 3F | GPT-5.4 v7 | 11/12 | 8 / 4 / 0 | 202/308 |
+
+Each table value is identical before and after. Feasibility uses all scenarios as the denominator, including archived rejections or missing labels. Verified coverage counts items on date-level PASS rows across the full dataset.
+
+- Phase 3E `mixed-schedules-mixed-durations` and `partial-step-duration` changed diagnostics in Mini v7 and Mini v8. `STEP_DURATION` moved out of the not-evaluated checks because the missing minutes are now handled in `WORKLOAD`. Both verdicts remain UNKNOWN and verified coverage remains zero.
+- Phase 3E GPT-4.1 v7 `unspecified-availability` and GPT-4.1 v8 `duration-exceeds-limit` and `missing-workload-limit` are unavailable for replay. The archived dates were rejected, leaving no accepted candidate. They still contribute zero verified coverage. The remaining 78 LLM rows with no candidate stay not run, including deadline prechecks and empty non-feasible replies skipped by the original runner.
+- No other feasibility, verdict, coverage, or recorded diagnostic changed. Original provider request payloads were unavailable, so replay establishes verifier results for candidates reconstructed from frozen task data and stored replies.
+
+## 2026-11-30 — Task 37.2 — Full controlled evaluation
+
+The [full manifest](task37/full-v1/manifest.json) records the unchanged GPT-4o-mini snapshot, frozen scenarios, planner and prompt code, and pilot archive hashes. All ten pilot cases and 19 responses passed hash-exact direct and MCP replay before live capture. The remaining 32 cases added 49 live attempts, for 68 of the 72 allowed, with no retries. There were 185,152 input tokens and 8,943 output tokens. Estimated cumulative cost was $0.02830, including $0.02030 incremental.
+
+| Method | 3E feasibility matches and verified coverage | 3F feasibility matches and verified coverage | Combined feasibility matches and verified coverage |
+| --- | --- | --- | --- |
+| Rule A | 30/30 · 22/43 | 10/12 · 202/308 | 40/42 · 224/351 |
+| Independent B | 19/30 · 17/43 | 8/12 · 4/308 | 27/42 · 21/351 |
+| Best verified A/B | 30/30 · 22/43 | 10/12 · 202/308 | 40/42 · 224/351 |
+| Consolidation C | 13/30 · 15/43 | 7/12 · 12/308 | 20/42 · 27/351 |
+| Final Hybrid | 30/30 · 22/43 | 10/12 · 202/308 | 40/42 · 224/351 |
+| Historical v8 | 21/30 · 17/43 | 7/12 · 4/308 | 28/42 · 21/351 |
+
+Rule and final Hybrid verified 224/224 items among the independently feasible cases. There were zero consolidation rescues or strict improvements, 21/21 verified originals retained, and four provisional UNKNOWN proposals. C37 and C42 remained SEARCH_FAILED, separate from proof. The full scorer retains the original planner's proven infeasibility and insufficient-information status when Best A/B has no verified candidate. The archived pilot had classified those as NO_VERIFIED_PLAN. The pilot feasibility count becomes 9/10 from 7/10 with unchanged coverage. The pilot archive remains intact.
+
+All 42 captured workflows replayed identically with direct and real MCP stdio dispatch. Median cold startup and discovery was 666.93 ms (five samples). Median paired warm overhead was 4.42 ms overall, 4.33 ms on Phase 3E and 4.91 ms on Phase 3F (840 pairs total, excluding inference). The [per-case report](task37/full-v1/report.md), [grouped summary](task37/full-v1/summary.json), and [MCP measurements](task37/full-v1/mcp-parity.json) preserve the results.

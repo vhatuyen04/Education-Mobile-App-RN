@@ -239,23 +239,31 @@ test('snapshots and the verifier use selected dates only', () => {
   });
   assert.deepEqual(archived.occurrences.map(item => `${item.date}:${item.status}`), ['2026-11-23:DONE', '2026-11-24:MISSED']);
 
-  const onDate = verifyRecoveryPlan(snapshot, {
-    goalId: 'goal',
-    activities: [
-      { activityId: 'kept', stepId: 'picked', date: '2026-11-23', durationMinutes: 20, startMinuteOfDay: 540 },
-      { activityId: 'a', stepId: 'picked', date: '2026-11-30', durationMinutes: 20, startMinuteOfDay: 600 },
-    ],
-  }, { dailyWorkloadLimitMinutes: 60 });
-  assert.equal(onDate.verdict, 'PASS');
-  assert.equal(onDate.checks.find(check => check.code === 'SCHEDULE_KNOWN')?.status, 'PASS');
-  const moved = verifyRecoveryPlan(snapshot, {
-    goalId: 'goal',
-    activities: [
-      { activityId: 'kept-miss', stepId: 'picked', date: '2026-11-23', durationMinutes: 20, startMinuteOfDay: 540 },
-      { activityId: 'b', stepId: 'picked', date: '2026-11-25', durationMinutes: 20, startMinuteOfDay: 600 },
-    ],
-  }, { dailyWorkloadLimitMinutes: 60 });
-  assert.equal(moved.verdict, 'PASS');
+  const knownWorkloadSnapshot = {
+    ...snapshot,
+    steps: snapshot.steps.map(step => step.id === 'daily' ? { ...step, taskDurationMinutes: 30 } : step),
+  };
+  for (const date of ['2026-11-30', '2026-11-25']) {
+    assert.ok(snapshot.occurrences.some(item => item.stepId === 'daily' && item.date === date));
+    const plan = {
+      goalId: 'goal',
+      activities: [
+        { activityId: 'kept', stepId: 'picked', date: '2026-11-23', durationMinutes: 20, startMinuteOfDay: 540 },
+        { activityId: 'proposed', stepId: 'picked', date, durationMinutes: 20, startMinuteOfDay: 600 },
+      ],
+    };
+    const limits = { dailyWorkloadLimitMinutes: 60 };
+    const unknownLoad = verifyRecoveryPlan(snapshot, plan, limits);
+    // The existing daily occurrence occupies both dates and has no confirmed duration.
+    assert.equal(unknownLoad.verdict, 'UNKNOWN');
+    assert.equal(unknownLoad.checks.find(check => check.code === 'WORKLOAD')?.status, 'NOT_EVALUATED');
+    assert.equal(unknownLoad.checks.find(check => check.code === 'SCHEDULE_KNOWN')?.status, 'PASS');
+
+    // Confirming 30 minutes for the daily step brings either proposed date to 50 minutes.
+    const knownLoad = verifyRecoveryPlan(knownWorkloadSnapshot, plan, limits);
+    assert.equal(knownLoad.verdict, 'PASS');
+    assert.equal(knownLoad.checks.find(check => check.code === 'WORKLOAD')?.status, 'PASS');
+  }
   assert.equal(snapshot.occurrences.some(item => item.stepId === 'picked' && item.date === '2026-11-25'), false);
   const archivedPlan = verifyRecoveryPlan(archived, {
     goalId: 'goal',

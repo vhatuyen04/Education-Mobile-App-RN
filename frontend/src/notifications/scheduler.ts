@@ -7,6 +7,7 @@ import * as authApi from '../api/auth';
 import { civilLabel, deviceCivilDate, localReminderInstant, nextReminderOccurrence, occurrenceIsOnOrBeforeGoalDue } from '../utils/recurrence';
 import { eventOccurrences, eventReminderIdentity } from '../utils/eventOccurrences';
 import { appendInbox, rememberUnseen, getInbox } from './inbox';
+import { isMovedReminderDate, recoveryReminderDates, selectPendingReminders } from './recoveryReminders';
 
 function laterDeviceCivil(goalCreatedAt?: string | null, stepCreatedAt?: string | null): string | null {
   const labels = [goalCreatedAt, stepCreatedAt]
@@ -93,6 +94,7 @@ type PendingReminder = {
   body: string;
   data: Record<string, any>;
   osId?: string | null;
+  cancelPending?: boolean;
 };
 
 const HORIZON_MS = 21 * 24 * 60 * 60 * 1000;
@@ -144,7 +146,19 @@ async function notificationPermissionGranted() {
   }
 }
 
-export async function flushDueReminders() {
+let reminderQueue: Promise<void> = Promise.resolve();
+
+function queueReminders(work: () => Promise<void>): Promise<void> {
+  const next = reminderQueue.then(work);
+  reminderQueue = next.catch(() => {});
+  return next;
+}
+
+export function flushDueReminders() {
+  return queueReminders(flushPendingReminders);
+}
+
+async function flushPendingReminders() {
   const now = Date.now();
   const pending = await readPending();
   if (!pending.length) return;
@@ -153,6 +167,14 @@ export async function flushDueReminders() {
 
   const keep: PendingReminder[] = [];
   for (const item of pending) {
+    if (item.cancelPending && item.osId) {
+      try {
+        await Notifications.cancelScheduledNotificationAsync(item.osId);
+      } catch {
+        if (item.fireAt > now) keep.push(item);
+      }
+      continue;
+    }
     if (item.fireAt > now) {
       keep.push(item);
       continue;
@@ -230,11 +252,24 @@ function makeReminder(params: {
 
 async function scheduleReminderList(items: PendingReminder[]) {
   const previous = await readPending();
+  const scheduled = items.length && previous.some(item => item.osId)
+    ? await Notifications.getAllScheduledNotificationsAsync().then(rows => new Set(rows.map(row => row.identifier))).catch(() => null)
+    : null;
+  const wanted = new Map(items.map(item => [item.id, item]));
+  const retained = new Map<string, PendingReminder>();
   for (const item of previous) {
-    if (!item.osId) continue;
+    if (!item.osId || (scheduled && !scheduled.has(item.osId))) continue;
+    const target = wanted.get(item.id);
+    if (!item.cancelPending && item.fireAt > Date.now() && target && item.title === target.title && item.body === target.body &&
+        JSON.stringify(item.data) === JSON.stringify(target.data)) {
+      retained.set(item.id, item);
+      continue;
+    }
     try {
       await Notifications.cancelScheduledNotificationAsync(item.osId);
     } catch {
+      // Keep the OS identifier so a later refresh can retry the cancellation.
+      retained.set(item.id, { ...item, cancelPending: true });
     }
   }
   await cancelAnyIfExists(KEY_EVENT_ID);
@@ -242,7 +277,7 @@ async function scheduleReminderList(items: PendingReminder[]) {
   await cancelAnyIfExists(KEY_STEP_DUE_ID);
 
   if (!items.length) {
-    await writePending([]);
+    await writePending([...retained.values()]);
     return;
   }
 
@@ -252,6 +287,12 @@ async function scheduleReminderList(items: PendingReminder[]) {
   const next: PendingReminder[] = [];
   for (const item of items) {
     if (!withinWindow(item.fireAt, now)) continue;
+    const existing = retained.get(item.id);
+    if (existing) {
+      next.push(existing);
+      retained.delete(item.id);
+      continue;
+    }
     let osId: string | null = null;
     if (allowed && item.fireAt > now) {
       try {
@@ -265,11 +306,15 @@ async function scheduleReminderList(items: PendingReminder[]) {
     }
     next.push({ ...item, osId });
   }
-  await writePending(next);
-  await flushDueReminders();
+  await writePending([...next, ...retained.values()]);
+  await flushPendingReminders();
 }
 
-export async function autoScheduleRemindersFromDashboard(dash: authApi.DashboardResponse | null | undefined) {
+async function autoScheduleRemindersFromDashboard(
+  dash: authApi.DashboardResponse | null,
+  activeGoals: authApi.GoalItem[] = [],
+  allGoals: authApi.GoalItem[] = activeGoals,
+) {
   try {
     const enabled = await AsyncStorage.getItem(KEY_ENABLED);
     if (enabled !== '1') {
@@ -299,8 +344,9 @@ export async function autoScheduleRemindersFromDashboard(dash: authApi.Dashboard
       const title = String(event?.title ?? '');
       const start = new Date(String(event?.startAt ?? ''));
       const occurrenceDate = String((event as { occurrenceDate?: string | null }).occurrenceDate ?? '');
+      if (Number.isNaN(start.getTime())) continue;
       const identity = eventReminderIdentity(id, occurrenceDate || start.toISOString());
-      if (!id || !title || eventSeen.has(identity) || Number.isNaN(start.getTime())) continue;
+      if (!id || !title || eventSeen.has(identity)) continue;
       eventSeen.add(identity);
       const fireAt = start.getTime() - compoundToMs(eventBefore);
       reminders.push(makeReminder({
@@ -345,12 +391,43 @@ export async function autoScheduleRemindersFromDashboard(dash: authApi.Dashboard
         extra: { stepId: step.id, goalId: step.goalId },
       }));
     }
-    await scheduleReminderList(reminders.slice(0, 60));
+    const now = Date.now();
+    const current = reminders.slice(0, 60).filter(item => withinWindow(item.fireAt, now));
+    for (const goal of activeGoals) {
+      if (!goal.dueAt || goal.id === dash?.nextGoal?.id) continue;
+      const fireAt = new Date(goal.dueAt).getTime() - compoundToMs(goalBefore);
+      if (!withinWindow(fireAt, now)) continue;
+      current.push(makeReminder({
+        kind: 'goal',
+        entityId: goal.id,
+        fireAt,
+        title: 'Goal reminder',
+        body: beforeToAnnouncement(goalBefore) + ': ' + goal.title,
+        ownerUserId,
+        extra: { goalId: goal.id },
+      }));
+    }
+    const recovery = recoveryReminderDates(allGoals, now, compoundToMs(stepBefore), LOOKBACK_MS, HORIZON_MS, {
+      asOf: dash?.recoveryAsOf, timeZone: dash?.recoveryTimeZone,
+    }).map(row => makeReminder({
+      kind: 'step',
+      entityId: row.stepId,
+      fireAt: row.fireAt,
+      title: 'Recovery reminder',
+      body: beforeToAnnouncement(stepBefore) + ': ' + row.text,
+      ownerUserId,
+      extra: { stepId: row.stepId, goalId: row.goalId, occurrenceDate: row.date },
+    }));
+    await scheduleReminderList(selectPendingReminders(current, recovery, 60));
   } catch {
   }
 }
 
-export async function autoScheduleRemindersForSignedInUser(opts?: { minIntervalMs?: number }) {
+export function autoScheduleRemindersForSignedInUser(opts?: { minIntervalMs?: number }) {
+  return queueReminders(() => refreshSignedInReminders(opts));
+}
+
+async function refreshSignedInReminders(opts?: { minIntervalMs?: number }) {
   try {
     const minIntervalMs = Number(opts?.minIntervalMs ?? 60_000);
     const lastRaw = await AsyncStorage.getItem(KEY_LAST_AUTO_SCHEDULE_MS);
@@ -369,7 +446,7 @@ export async function autoScheduleRemindersForSignedInUser(opts?: { minIntervalM
     const horizon = new Date(now + HORIZON_MS);
     const [eventResp, goalResp] = await Promise.all([
       authApi.listEvents(token, { view: 'definitions' }).catch(() => null),
-      authApi.listGoals(token).catch(() => ({ goals: [] as authApi.GoalItem[] })),
+      authApi.listGoals(token),
     ]);
     const fromCivil = deviceCivilDate(new Date(now - LOOKBACK_MS));
     const toCivil = deviceCivilDate(horizon);
@@ -403,7 +480,7 @@ export async function autoScheduleRemindersForSignedInUser(opts?: { minIntervalM
       .slice(0, 20);
     const doneStepIds = new Set((dash.todaySteps ?? []).filter(step => step.doneToday).map(step => step.id));
     const stepGroups = await Promise.all(
-      activeGoals.map(goal => authApi.listGoalSteps(token, goal.id).then(resp => ({ goal, steps: resp.steps ?? [] })).catch(() => ({ goal, steps: [] as authApi.GoalStepItem[] })))
+      activeGoals.map(goal => authApi.listGoalSteps(token, goal.id).then(resp => ({ goal, steps: resp.steps ?? [] })))
     );
     const merged: authApi.DashboardResponse = {
       ...dash,
@@ -432,49 +509,24 @@ export async function autoScheduleRemindersForSignedInUser(opts?: { minIntervalM
               })
             : null;
           const picked = conflicting ? null : (repeatDue ?? rawDue);
+          const moved = isMovedReminderDate(picked, step.recoveryMoves);
           const due = picked && occurrenceIsOnOrBeforeGoalDue(picked, goal.dueAt) ? picked : null;
           return {
             id: step.id,
             goalId: goal.id,
             goalTitle: goal.title,
             text: step.text,
-            dueAt: due ? due.toISOString() : null,
-            repeat: conflicting ? null : (step.repeat ?? null) as any,
+            dueAt: due && !moved ? due.toISOString() : null,
+            repeat: conflicting || moved ? null : (step.repeat ?? null) as any,
             repeatDay: step.repeatDay ?? null,
             repeatMonth: step.repeatMonth ?? null,
-            doneToday: doneStepIds.has(step.id),
+            doneToday: doneStepIds.has(step.id) && (!step.recoveryMoves?.length || !due || civilLabel(due) === deviceCivilDate()),
           };
         })
       ),
     };
-    const extraGoals = activeGoals.filter(goal => goal.id !== dash.nextGoal?.id && !!goal.dueAt);
-    await autoScheduleRemindersFromDashboard(merged);
-    if (extraGoals.length) {
-      const pending = await readPending();
-      let ownerUserId = '';
-      try {
-        const rawUser = await SecureStore.getItemAsync('auth_user');
-        const user = rawUser ? JSON.parse(rawUser) : null;
-        ownerUserId = String(user?.id ?? '').trim();
-      } catch {
-        ownerUserId = '';
-      }
-      const goalBefore = await readBefore(KEY_GOAL_BEFORE, DEFAULT_GOAL_BEFORE);
-      const additions = extraGoals.map(goal => {
-        const due = new Date(String(goal.dueAt));
-        return makeReminder({
-          kind: 'goal',
-          entityId: goal.id,
-          fireAt: due.getTime() - compoundToMs(goalBefore),
-          title: 'Goal reminder',
-          body: `${beforeToAnnouncement(goalBefore)}: ${goal.title}`,
-          ownerUserId,
-          extra: { goalId: goal.id },
-        });
-      });
-      const combined = [...pending, ...additions].filter((item, index, all) => all.findIndex(other => other.id === item.id) === index).slice(0, 60);
-      await scheduleReminderList(combined);
-    }
+    if (await SecureStore.getItemAsync('auth_access_token') !== token) return;
+    await autoScheduleRemindersFromDashboard(merged, activeGoals, goalResp.goals);
     await AsyncStorage.setItem(KEY_LAST_AUTO_SCHEDULE_MS, String(now));
   } catch {
   }

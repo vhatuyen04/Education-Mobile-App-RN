@@ -1,0 +1,231 @@
+{
+  "caseId": "C11",
+  "context": {
+    "asOf": "2026-11-21",
+    "deadline": "2026-11-28",
+    "steps": [
+      {
+        "stepId": "S1",
+        "schedule": {
+          "type": "none"
+        },
+        "scheduleStatus": "ambiguous",
+        "lifecycle": null,
+        "durationMinutes": null
+      }
+    ],
+    "occurrences": [],
+    "constraints": {
+      "dailyWorkloadLimitMinutes": 60
+    },
+    "required": [],
+    "candidateDates": null
+  },
+  "independent": {
+    "assignments": null,
+    "returnedAssignments": [],
+    "verdict": null,
+    "violationCodes": [],
+    "notEvaluated": [],
+    "parseErrors": [],
+    "feasibilityClaim": "NOT_EVALUABLE",
+    "classification": "NOT_EVALUABLE",
+    "deterministicPrecheck": false,
+    "rawCoverage": {
+      "covered": 0,
+      "required": 0
+    },
+    "verifiedCoverage": {
+      "covered": 0,
+      "required": 0
+    },
+    "reason": "insufficient_information",
+    "quality": null,
+    "latencyMs": 764.7916999999998,
+    "modelLatencyMs": 764.311099999999,
+    "verificationLatencyMs": 0,
+    "apiCalls": 1,
+    "inputTokens": 342,
+    "outputTokens": 14
+  },
+  "hybrid": {
+    "caseId": "C11",
+    "promptVersion": "tdk-hybrid-v1",
+    "model": "gpt-4o-mini-2024-07-18",
+    "provider": "openai",
+    "outcome": "INSUFFICIENT_INFORMATION",
+    "selectionReason": "no_eligible_candidate",
+    "proof": null,
+    "ruleOutcome": "INSUFFICIENT_INFORMATION",
+    "ruleReasons": [
+      "ambiguous_schedule"
+    ],
+    "ruleSearchNodes": 0,
+    "candidates": {
+      "A": {
+        "source": "A",
+        "status": "no_candidate",
+        "reason": "INSUFFICIENT_INFORMATION",
+        "assignments": null,
+        "verdict": null,
+        "violationCodes": [],
+        "notEvaluated": [],
+        "rawCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "quality": null,
+        "feasibilityClaim": null,
+        "latencyMs": 0.1463999999978114,
+        "apiCalls": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "B": {
+        "source": "B",
+        "status": "no_candidate",
+        "reason": "insufficient_information",
+        "assignments": null,
+        "verdict": null,
+        "violationCodes": [],
+        "notEvaluated": [],
+        "rawCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "quality": null,
+        "feasibilityClaim": "NOT_EVALUABLE",
+        "latencyMs": 3.523799999999028,
+        "apiCalls": 1,
+        "inputTokens": 342,
+        "outputTokens": 14
+      },
+      "C": {
+        "source": "C",
+        "status": "skipped",
+        "reason": "no_original_candidate",
+        "assignments": null,
+        "verdict": null,
+        "violationCodes": [],
+        "notEvaluated": [],
+        "rawCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "quality": null,
+        "feasibilityClaim": null,
+        "latencyMs": 0,
+        "apiCalls": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      }
+    },
+    "bestVerifiedOriginal": null,
+    "selectedVerified": null,
+    "provisional": null,
+    "latencyMs": 4.7180999999982305,
+    "apiCalls": 1,
+    "inputTokens": 342,
+    "outputTokens": 14
+  },
+  "hashes": {
+    "B": "b7e266596f422f9d934e7c111866d11358f9795eecc1b74ec783bd7e5b392f65",
+    "C": null
+  },
+  "reusedB": true,
+  "traces": [
+    {
+      "name": "get_recovery_context",
+      "args": {
+        "caseId": "C11"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "asOf": "2026-11-21",
+          "deadline": "2026-11-28",
+          "steps": [
+            {
+              "stepId": "S1",
+              "schedule": {
+                "type": "none"
+              },
+              "scheduleStatus": "ambiguous",
+              "lifecycle": null,
+              "durationMinutes": null
+            }
+          ],
+          "occurrences": [],
+          "constraints": {
+            "dailyWorkloadLimitMinutes": 60
+          },
+          "required": [],
+          "candidateDates": null
+        }
+      }
+    },
+    {
+      "name": "get_recovery_context",
+      "args": {
+        "caseId": "C11"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "asOf": "2026-11-21",
+          "deadline": "2026-11-28",
+          "steps": [
+            {
+              "stepId": "S1",
+              "schedule": {
+                "type": "none"
+              },
+              "scheduleStatus": "ambiguous",
+              "lifecycle": null,
+              "durationMinutes": null
+            }
+          ],
+          "occurrences": [],
+          "constraints": {
+            "dailyWorkloadLimitMinutes": 60
+          },
+          "required": [],
+          "candidateDates": null
+        }
+      }
+    },
+    {
+      "name": "generate_rule_recovery_plan",
+      "args": {
+        "caseId": "C11"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "outcome": "INSUFFICIENT_INFORMATION",
+          "reasons": [
+            "ambiguous_schedule"
+          ],
+          "searchNodes": 0,
+          "searchNodeLimit": 256,
+          "assignments": null,
+          "candidate": null,
+          "verification": null
+        }
+      }
+    }
+  ],
+  "completedAt": "2026-11-30T22:00:10.989Z"
+}

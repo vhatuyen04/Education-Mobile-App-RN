@@ -1,3 +1,5 @@
+import type { RecoveryDates } from '../api/auth';
+
 export type OccurrenceStatus = 'DONE' | 'MISSED' | 'TODO' | 'FUTURE';
 
 export type ScheduleStep = {
@@ -7,6 +9,7 @@ export type ScheduleStep = {
   repeatMonth?: number | null;
   repeatDays?: number[] | null;
   customDates?: string[] | null;
+  recoveryMoves?: RecoveryDates[];
 };
 
 export type OccurrenceWindow = {
@@ -17,7 +20,12 @@ export type OccurrenceWindow = {
   done: ReadonlySet<string>;
 };
 
-export type DatedOccurrence = { date: string; status: OccurrenceStatus };
+export type DatedOccurrence = { date: string; status: OccurrenceStatus; recovery?: 'source' | 'target' };
+
+export function recoveryRole(step: ScheduleStep, date: string): DatedOccurrence['recovery'] {
+  if (step.recoveryMoves?.some(move => move.missedDate.slice(0, 10) === date)) return 'source';
+  if (step.recoveryMoves?.some(move => move.recoveryDate.slice(0, 10) === date)) return 'target';
+}
 
 const PAGE_GUARD = 500;
 
@@ -30,6 +38,7 @@ export function shiftMonth(year: number, month: number, delta: number): { year: 
 
 export function classifyDate(step: ScheduleStep, window: OccurrenceWindow, civil: string): OccurrenceStatus | null {
   if (!isScheduled(step, civil) || civil < window.start || (window.end != null && civil > window.end)) return null;
+  if (recoveryRole(step, civil) === 'source') return 'MISSED';
   if (window.done.has(civil)) return 'DONE';
   if (civil < window.today || window.archived) return 'MISSED';
   if (civil > window.today) return 'FUTURE';
@@ -67,7 +76,8 @@ export function pageOccurrences(args: {
     if (!status) break;
     if (args.direction === 'history' && status !== 'DONE' && status !== 'MISSED') break;
     if (args.direction === 'upcoming' && status !== 'FUTURE') break;
-    items.push({ date, status });
+    const recovery = recoveryRole(args.step, date);
+    items.push({ date, status, ...(recovery && { recovery }) });
     cursor = date;
   }
   const more = args.direction === 'history'
@@ -94,6 +104,24 @@ function nextUpcoming(step: ScheduleStep, window: OccurrenceWindow, after: strin
 }
 
 function scheduledOnOrBefore(step: ScheduleStep, window: OccurrenceWindow, cap: string): string | null {
+  let nearest = baseScheduledOnOrBefore(step, window, cap);
+  for (const move of step.recoveryMoves ?? []) {
+    const date = move.recoveryDate.slice(0, 10);
+    if (date >= window.start && date <= cap && (!window.end || date <= window.end) && (!nearest || date > nearest)) nearest = date;
+  }
+  return nearest;
+}
+
+function scheduledOnOrAfter(step: ScheduleStep, window: OccurrenceWindow, floor: string): string | null {
+  let nearest = baseScheduledOnOrAfter(step, window, floor);
+  for (const move of step.recoveryMoves ?? []) {
+    const date = move.recoveryDate.slice(0, 10);
+    if (date >= window.start && date >= floor && (!window.end || date <= window.end) && (!nearest || date < nearest)) nearest = date;
+  }
+  return nearest;
+}
+
+function baseScheduledOnOrBefore(step: ScheduleStep, window: OccurrenceWindow, cap: string): string | null {
   if (cap < window.start) return null;
   const end = window.end && window.end < cap ? window.end : cap;
   if (end < window.start) return null;
@@ -120,7 +148,7 @@ function scheduledOnOrBefore(step: ScheduleStep, window: OccurrenceWindow, cap: 
   return null;
 }
 
-function scheduledOnOrAfter(step: ScheduleStep, window: OccurrenceWindow, floor: string): string | null {
+function baseScheduledOnOrAfter(step: ScheduleStep, window: OccurrenceWindow, floor: string): string | null {
   if (window.end && floor > window.end) return null;
   const start = floor < window.start ? window.start : floor;
   const repeat = normalize(step.repeat);
@@ -216,6 +244,7 @@ function yearlyOnOrAfter(start: string, end: string | null, repeatMonth: number,
 
 function isScheduled(step: ScheduleStep, civilDate: string): boolean {
   if (!parseCivil(civilDate).year || hasConflict(step)) return false;
+  if (recoveryRole(step, civilDate)) return true;
   const repeat = normalize(step.repeat);
   if (repeat === 'custom') return customDateList(step).includes(civilDate);
   if (!repeat || repeat === 'once') return dueCivil(step.dueAt) === civilDate;

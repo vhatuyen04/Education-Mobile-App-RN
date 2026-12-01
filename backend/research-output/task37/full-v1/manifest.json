@@ -1,0 +1,325 @@
+{
+  "frozenAt": "2026-11-30T21:59:39.208Z",
+  "selection": [
+    {
+      "caseId": "C01",
+      "phase": "phase3e",
+      "rationale": "Routine feasible daily recovery"
+    },
+    {
+      "caseId": "C02",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C03",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C04",
+      "phase": "phase3e",
+      "rationale": "Feasible recovery with only two dates before deadline"
+    },
+    {
+      "caseId": "C05",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C06",
+      "phase": "phase3e",
+      "rationale": "Weekly recurrence with multiple eligible weekdays in its schedule"
+    },
+    {
+      "caseId": "C07",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C08",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C09",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C10",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C11",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C12",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C13",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C14",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C15",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C16",
+      "phase": "phase3e",
+      "rationale": "Blocked weekday and blocked date restrict recovery choices"
+    },
+    {
+      "caseId": "C17",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C18",
+      "phase": "phase3e",
+      "rationale": "Workload balance versus deadline buffer"
+    },
+    {
+      "caseId": "C19",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C20",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C21",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C22",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C23",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C24",
+      "phase": "phase3e",
+      "rationale": "Provable duration overload"
+    },
+    {
+      "caseId": "C25",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C26",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C27",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C28",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C29",
+      "phase": "phase3e",
+      "rationale": "Partly unknown duration and provisional recovery"
+    },
+    {
+      "caseId": "C30",
+      "phase": "phase3e",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C31",
+      "phase": "phase3f",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C32",
+      "phase": "phase3f",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C33",
+      "phase": "phase3f",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C34",
+      "phase": "phase3f",
+      "rationale": "Feasible backtracking with 17 recovery items"
+    },
+    {
+      "caseId": "C35",
+      "phase": "phase3f",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C36",
+      "phase": "phase3f",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C37",
+      "phase": "phase3f",
+      "rationale": "Rule search exhaustion on independently infeasible workload"
+    },
+    {
+      "caseId": "C38",
+      "phase": "phase3f",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C39",
+      "phase": "phase3f",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C40",
+      "phase": "phase3f",
+      "rationale": "Frozen full evaluation case"
+    },
+    {
+      "caseId": "C41",
+      "phase": "phase3f",
+      "rationale": "Large feasible recovery with 41 items"
+    },
+    {
+      "caseId": "C42",
+      "phase": "phase3f",
+      "rationale": "Frozen full evaluation case"
+    }
+  ],
+  "settings": {
+    "model": "gpt-4o-mini-2024-07-18",
+    "endpoint": "chat/completions",
+    "temperature": 0,
+    "jsonObject": true,
+    "maxOutputTokens": 2000,
+    "retries": 0
+  },
+  "hybridPrompt": "tdk-hybrid-v1",
+  "independentPrompt": "v8-system+hybrid-v1-projected-context",
+  "historicalPrompt": "tdk-recovery-prompt-v8",
+  "pricing": {
+    "inputPerMillionUsd": 0.15,
+    "outputPerMillionUsd": 0.6,
+    "cachedInputPerMillionUsd": 0.075,
+    "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+  },
+  "maxAttempts": 72,
+  "ruleSearchNodeLimit": 256,
+  "branch": "research/tdk",
+  "sourceCommit": "6f1791d3b17ce17a76a0eca00e4408f67953ea27",
+  "thesisCommit": "80116b9",
+  "inputSha256": {
+    "research-output/phase3e/phase3e-scenarios.tasks.json": "728cb1804d217d39e18ea2539fdce414390a4cb72196ec277b68a39ba04c98a2",
+    "research-output/phase3f/phase3f-scenarios.tasks.json": "2f43345a82aa0fcdd0cebc59b08b62028d4dc5cd5f2cee48710ee50670aee4dc",
+    "research-output/phase3e/phase3e-llm-v8-gpt-4o-mini.results.jsonl": "8022f8e946115bb595af494124f3bb25515045356780bbb6ccf1ea3adaed4ca1",
+    "research-output/phase3f/phase3f-llm-v8-gpt-4o-mini.results.jsonl": "62fc1f926abd5454ed011cb73c558d93da138d51a2502e3aa999ecf5d2a5a9e9",
+    "src/research/hybridRecovery.ts": "02a600a8858e6fd002879343af6f4acc1971cb9f04e74b885bb84db9254b1953",
+    "src/research/llm/llmRecoveryLoop.ts": "74c6952e35231d9e6d9d668f9ac2d24b5499599c493196bf3710505b3700f0a6",
+    "src/research/llm/recoveryPrompt.ts": "2159997b7059310a5556060f9fe3c57fd2046f08cb6521854f5c0729f673c949",
+    "src/research/llm/llmClient.ts": "3894c098a65a566982d986b8906ac04626887966bbe4480287b6540a805b37b2",
+    "src/research/llm/schedulingContext.ts": "32ef238d577bf3048e17bc8bd4d000b8c4cc8253ae8a61149911d6fbd5862406",
+    "src/research/llm/parseRecoveryPlan.ts": "8449fe05c2078de5b3cd0966e11067fd2409a16330a7b898d9ba947deb4b7c39",
+    "src/research/llm/mergeRecoveryAssignments.ts": "83388379d8f13e73390fb6f04f827bdbe58e38d97e78127f889e336c8aad0a0a",
+    "src/research/mcp/service.ts": "579fce7b6b918de887ece129283c7b017efac754bae545b5a59f0d8c0634b014",
+    "src/research/mcp/server.ts": "f1e588f72dab51c42167ed9c53aa9f88b96150de2abe3e8dcb3f5d1c737497c8",
+    "src/research/rulePlanner.ts": "8a0b73894c1d907bf1e3056a5aca7d304200b5784bee146fddee57a42b8423eb",
+    "src/goals/verifyRecoveryPlan.ts": "4fb4eb698f9ec9bbd766a5a62ccbc6d09b1513ddc2dfa060e7bf6b123e1728bd",
+    "package-lock.json": "afff022ed1b1760e9e70eb99e2d340a31167bf9be027b390f75a2193c5b8add1",
+    "research-output\\task37\\pilot-v1\\manifest.json": "8b0d5029b3319acce9b84a21a148f750d2f54ef0aa61f93e461219e403475b48",
+    "research-output\\task37\\pilot-v1\\summary.json": "6752091bce65d8af01d61ac37471cf55657b5fa76519fcef98d548fc7c21ab99",
+    "research-output\\task37\\pilot-v1\\report.md": "8cf02af62c3f72fffeac7c7701d051fd70993fb4cc291b8efce655ffc86f24ce",
+    "research-output\\task37\\pilot-v1\\mcp-parity.json": "4dbb1b94dc4a1caf1ef4caafb12d7af2b238d6444a1529c20c0416b46bff8ce5",
+    "research-output\\task37\\pilot-v1\\cases\\C01.json": "a371cdb515f37d2fb7bf88193081987dd6b7061f6f1767cbbe6082ea9ac35ada",
+    "research-output\\task37\\pilot-v1\\cases\\C04.json": "4dd57dc7e143cc697d4bf4290b9f9508dfd8e2f96d743f953ba3cd7d46bbf4a2",
+    "research-output\\task37\\pilot-v1\\cases\\C06.json": "237a49772cb5bed9bb73560cefd95e38eb17df9015a7b2f68bda97eaeb4754b5",
+    "research-output\\task37\\pilot-v1\\cases\\C16.json": "44849d6112c637616ced7fc37c2af04cb0b53c0cdad58015c206c73ed6fdbf43",
+    "research-output\\task37\\pilot-v1\\cases\\C18.json": "3bc95da4c32977ae7540da46e8e22f2f5cea77ea8d9484de201da5a85e05ee5f",
+    "research-output\\task37\\pilot-v1\\cases\\C24.json": "24952e3e2eaae846168d23264ea5e41b0f9eb70020f0cff235112fa9ffbac54e",
+    "research-output\\task37\\pilot-v1\\cases\\C29.json": "0558832863971c59cf239c4658bf7e06c7ccb4b3b236c02750ca4a39ee33cf41",
+    "research-output\\task37\\pilot-v1\\cases\\C34.json": "c9a29f0b0125821e977dce77be114eddde14ad0685aca2d40a2e4c4ac8452842",
+    "research-output\\task37\\pilot-v1\\cases\\C37.json": "d5a7a7b1d9695d456a28fc3467b9019acace9decf6fe5970f215f4655c14bfb9",
+    "research-output\\task37\\pilot-v1\\cases\\C41.json": "841596ff920277e428018e780ae52c2f63c17f8e34daf7446044cc2c527021a2",
+    "research-output\\task37\\pilot-v1\\calls\\C01-B-finished.json": "ff6f4a08342e8c376d49cade2522ff7a3a4f0652714d646f2e8b165ad9e0b1dd",
+    "research-output\\task37\\pilot-v1\\calls\\C01-B-started.json": "04df3206548ef0cd84339576ff0568a2f51f79e1538f6bfdf13be87e6dfc3f59",
+    "research-output\\task37\\pilot-v1\\calls\\C01-C-finished.json": "4b77d19ac86d6bba425df38752033288e1dfb1abe2515790ff6338a68e837884",
+    "research-output\\task37\\pilot-v1\\calls\\C01-C-started.json": "9b334bb020e075c2b8dacaf6c527015a47f3883c9c0d8242e9e23ca77b275862",
+    "research-output\\task37\\pilot-v1\\calls\\C04-B-finished.json": "2a82b9b4de9b340b8d1cfb3250cd67ccd12c94ed02e39a54613303bf6ef0d2b5",
+    "research-output\\task37\\pilot-v1\\calls\\C04-B-started.json": "30d493d20fb135ea2632f142b7bb925c5577408d31a4d51381698dc7e29cace5",
+    "research-output\\task37\\pilot-v1\\calls\\C04-C-finished.json": "819bbaa5da44766f071647d185bd80d23d67dd2c24f09a3f8aa13508cae55347",
+    "research-output\\task37\\pilot-v1\\calls\\C04-C-started.json": "daff175cd374f3daacb48b722e6e4cd3fd0a4683e8b7881aa3957e840a0b0e1c",
+    "research-output\\task37\\pilot-v1\\calls\\C06-B-finished.json": "228a077f78bff67b0ada75978332cceee1fc7d5f52b9dbc58da157acc7f4731a",
+    "research-output\\task37\\pilot-v1\\calls\\C06-B-started.json": "84302e2785f25d790c408cd7503fbe1dd8cb82a9896fbdd03b646298c6254a9a",
+    "research-output\\task37\\pilot-v1\\calls\\C06-C-finished.json": "44408bcb39d06a50ff285200877e0926048b3e9294193e5bd68e1558f58784ad",
+    "research-output\\task37\\pilot-v1\\calls\\C06-C-started.json": "f31ea19288bab8e6308dd2f93704d2c54f2e4bd240627e2a9580c91b8b049bbe",
+    "research-output\\task37\\pilot-v1\\calls\\C16-B-finished.json": "31208fba52099b2d6789dfee20e3c6d03eeac8523fe0b87c37380652a2784e09",
+    "research-output\\task37\\pilot-v1\\calls\\C16-B-started.json": "ab2afbfbd5ddc051ddbd68fb1d0cd95373b4d24f504ea1ba5d478e6472180ef8",
+    "research-output\\task37\\pilot-v1\\calls\\C16-C-finished.json": "adba15975fb60f8a9235a7edcf9c7f4e7fd3864cb818a0801bc85faef5694cac",
+    "research-output\\task37\\pilot-v1\\calls\\C16-C-started.json": "7b0907de6b26fa219dc4b13279822a45df73d90195f2472cfd9070e3d32c14db",
+    "research-output\\task37\\pilot-v1\\calls\\C18-B-finished.json": "0e66d08b6f9a8d8350b1ab3350db51d61687cd1b3fbc0bce7d059ba71ecf0db5",
+    "research-output\\task37\\pilot-v1\\calls\\C18-B-started.json": "1ccab37b8f03e97941f270be3073d07c30b8790463a327dabe0b19e7482e12ce",
+    "research-output\\task37\\pilot-v1\\calls\\C18-C-finished.json": "f459d0efa8abc9804eedfa6994b167847a63b4d2bf846e0dd8ab1c4110e2827c",
+    "research-output\\task37\\pilot-v1\\calls\\C18-C-started.json": "818218923112288e0eec6b3459feca940cd305735abab70782ef21c1bbde0cd1",
+    "research-output\\task37\\pilot-v1\\calls\\C24-B-finished.json": "24c8c7fe55a0160c32aaacc68f7fa7e44c60979a92422e3386926463f7100a35",
+    "research-output\\task37\\pilot-v1\\calls\\C24-B-started.json": "634fd7da4bb258c92c91f33b39b4d1cf42e55ecf94eb86a8e842e3ee7d85e47c",
+    "research-output\\task37\\pilot-v1\\calls\\C29-B-finished.json": "4e8ea9d49890e30de354ef54ce2d4afc348d51261b87a4791297ab3605359f84",
+    "research-output\\task37\\pilot-v1\\calls\\C29-B-started.json": "1a78e6461c4ee8dff5fa7cb10b82e4972f7ab418d7d88289228247e7300f4e73",
+    "research-output\\task37\\pilot-v1\\calls\\C29-C-finished.json": "73c8e6036ce20ddedc4a6747f782f1f0d8b98c3b8560070a55e67a39cbbf006e",
+    "research-output\\task37\\pilot-v1\\calls\\C29-C-started.json": "3568115af29f0632faaaf52f6af39cbdde385e4065e2d70a635a16b06eccb2bc",
+    "research-output\\task37\\pilot-v1\\calls\\C34-B-finished.json": "0dd4a49be63a8e5472fdf1a2086a8bd3098006b05c9500eed3bdd1449d3eba01",
+    "research-output\\task37\\pilot-v1\\calls\\C34-B-started.json": "a7ffa53d1b6bba726dca856eb63506a7bd92ed15c802af4fe79a708e47436b93",
+    "research-output\\task37\\pilot-v1\\calls\\C34-C-finished.json": "3ad61dd7dee74c8065fa169e9e88b7e3aa195f666570ead3953d63862b3a6226",
+    "research-output\\task37\\pilot-v1\\calls\\C34-C-started.json": "2c1413d42096fb29c14d015413e418c3dc13aa53d756fe58a68c20dad5d7ac04",
+    "research-output\\task37\\pilot-v1\\calls\\C37-B-finished.json": "ab476b41c1771983fafbffa6bf7142b7522819823af5168209a20a4cc3280f44",
+    "research-output\\task37\\pilot-v1\\calls\\C37-B-started.json": "48e43410e5eede50545a8b2f794e869c1b940be88c6920bb7329a0764da1fd90",
+    "research-output\\task37\\pilot-v1\\calls\\C37-C-finished.json": "04f0b3329aafe0d4af4acc77ddff0e3182c4acc808385a4ed6bf730e44fcbddc",
+    "research-output\\task37\\pilot-v1\\calls\\C37-C-started.json": "9df6252dc358cc90cb527cdc1d26be7834d009cb3bafc10c00432e65312efad9",
+    "research-output\\task37\\pilot-v1\\calls\\C41-B-finished.json": "da2b06091f9e8a13e0c74fa7a307ab2fb373f149110cec4020c9d4f17a9befc2",
+    "research-output\\task37\\pilot-v1\\calls\\C41-B-started.json": "a2a8baf5e243bc977bee607781dcd1a96683018c6e5977a50a3695a56049f607",
+    "research-output\\task37\\pilot-v1\\calls\\C41-C-finished.json": "907295698654e99ff812def6d6458a0f921214daef59ce83848294daf4e7de23",
+    "research-output\\task37\\pilot-v1\\calls\\C41-C-started.json": "0c318bd37c56dce8f76261f328cf7084e6817e684b5d2579bb05a978cbd96e02",
+    "src/research/runTask37.ts": "f8e43b72a56bd7c029011dcac4c55686a2216efd513416f30441518073e6a50f",
+    "src/research/runTask37Full.ts": "a88d06b9ab8a3d993d2ab30276ba81a06d4fb1ad4b68d798858f7046875ca6c4"
+  },
+  "coldStarts": 5,
+  "warmPairedReplaysPerCase": 20,
+  "pilotOrigin": "research-output/task37/pilot-v1",
+  "pilotCases": [
+    "C01",
+    "C04",
+    "C06",
+    "C16",
+    "C18",
+    "C24",
+    "C29",
+    "C34",
+    "C37",
+    "C41"
+  ],
+  "additionalCases": 32
+}

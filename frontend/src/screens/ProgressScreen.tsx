@@ -298,6 +298,7 @@ export function ProgressScreen() {
   }
 
   const counts = useMemo(() => countVisibleGoals(goals, failedMap), [failedMap, goals]);
+  const recoveredGoals = goals.filter(goal => !goal.deletedAt && goal.recoveryOccurrences?.length);
 
   return (
     <Screen style={{ padding: 0 }}>
@@ -374,6 +375,16 @@ export function ProgressScreen() {
           <Text style={styles.meta}>Completed goals: {counts.completed}</Text>
           <Text style={styles.meta}>Active goals: {counts.active}</Text>
           <Text style={styles.meta}>Failed goals: {counts.failed}</Text>
+          {recoveredGoals.map(goal => (
+            <View key={goal.id} style={{ marginTop: 10 }}>
+              <Text style={styles.cardTitle}>{goal.title} · Recovery</Text>
+              {goal.recoveryOccurrences?.map(row => (
+                <Text key={row.stepId + '@' + row.recoveryDate} style={styles.meta}>
+                  {row.text} · {row.recoveryDate}{row.done ? ' · Done' : ''}
+                </Text>
+              ))}
+            </View>
+          ))}
         </Card>
 
         <View

@@ -1,0 +1,14 @@
+{
+  "httpStatus": 200,
+  "reportedModel": "gpt-4o-mini-2024-07-18",
+  "cachedInputTokens": 0,
+  "requestHash": "73aff3507d4165fe17371deb14caaa6b65a2fe72c096f4bbd4c46d39edac6939",
+  "elapsedMs": 7385.8272,
+  "completion": {
+    "text": "{\n  \"feasibility\": \"FEASIBLE\",\n  \"assignments\": [\n    {\"itemId\": \"R1\", \"recoveryDate\": \"2026-11-23\"},\n    {\"itemId\": \"R2\", \"recoveryDate\": \"2026-11-24\"},\n    {\"itemId\": \"R3\", \"recoveryDate\": \"2026-11-25\"},\n    {\"itemId\": \"R4\", \"recoveryDate\": \"2026-11-26\"},\n    {\"itemId\": \"R5\", \"recoveryDate\": \"2026-11-27\"},\n    {\"itemId\": \"R6\", \"recoveryDate\": \"2026-11-30\"},\n    {\"itemId\": \"R7\", \"recoveryDate\": \"2026-12-01\"},\n    {\"itemId\": \"R8\", \"recoveryDate\": \"2026-12-02\"},\n    {\"itemId\": \"R9\", \"recoveryDate\": \"2026-12-03\"},\n    {\"itemId\": \"R10\", \"recoveryDate\": \"2026-12-04\"},\n    {\"itemId\": \"R11\", \"recoveryDate\": \"2026-12-07\"},\n    {\"itemId\": \"R12\", \"recoveryDate\": \"2026-12-08\"},\n    {\"itemId\": \"R13\", \"recoveryDate\": \"2026-12-09\"},\n    {\"itemId\": \"R14\", \"recoveryDate\": \"2026-12-10\"},\n    {\"itemId\": \"R15\", \"recoveryDate\": \"2026-12-11\"},\n    {\"itemId\": \"R16\", \"recoveryDate\": \"2026-12-14\"},\n    {\"itemId\": \"R17\", \"recoveryDate\": \"2026-12-15\"},\n    {\"itemId\": \"R18\", \"recoveryDate\": \"2026-12-16\"},\n    {\"itemId\": \"R19\", \"recoveryDate\": \"2026-12-17\"},\n    {\"itemId\": \"R20\", \"recoveryDate\": \"2026-12-18\"}\n  ]\n}",
+    "inputTokens": 9864,
+    "outputTokens": 461,
+    "estimatedCostUsd": null
+  },
+  "error": null
+}

@@ -39,6 +39,8 @@ import {
   requiredRepCount,
 } from '../goals/proofSampling.js';
 import { GoalLifecycleError, withLockedGoal } from '../goals/goalCriticalSection.js';
+import { recoveryDateSelect } from '../goals/recoveryContext.js';
+import { createRecoveryRouter } from './recovery.js';
 import {
   commitReplacement,
   completionAllowed,
@@ -168,6 +170,27 @@ const goalStepSelect = {
   replacesStepId: true,
   customDates: true,
 } as const;
+
+const goalStepRecoverySelect = { ...goalStepSelect, recoveryMoves: recoveryDateSelect } as const;
+
+function withMoveMetadata<T extends { recoveryMoves: Array<{ missedDate: Date; recoveryDate: Date }> }>(row: T) {
+  const { recoveryMoves, ...step } = row;
+  return recoveryMoves.length ? { ...step, recoveryMoves } : step;
+}
+
+async function assertRecoveryDeadline(tx: Prisma.TransactionClient, goalId: string, dueAt: Date | null | undefined) {
+  if (!dueAt) return;
+  const deadline = utcMidnightFromCivil(storedInstantCivilDate(dueAt, authoritativeSchedulingTimeZone()));
+  if (deadline && await tx.goalRecoveryMove.findFirst({
+    where: { goalId, recoveryDate: { gt: deadline } }, select: { id: true },
+  })) throw new GoalLifecycleError(409, 'Deadline would exclude a recovery occurrence');
+}
+
+function assertCanArchiveRecoveryStep(step: { recoveryMoves: Array<{ recoveryDate: Date }> }, today: string) {
+  if (step.recoveryMoves.some(move => move.recoveryDate.toISOString().slice(0, 10) >= today)) {
+    throw new GoalLifecycleError(409, 'Step has a current or future recovery occurrence');
+  }
+}
 
 const prismaAny: any = prisma;
 
@@ -320,6 +343,7 @@ function customCompletionDb(tx: Prisma.TransactionClient): CustomCompletionDb {
     },
     listRecent: (ownerId, goal) => listRecentAntiFarmGoals(tx, ownerId, goal),
     async updateGoal(goalId, userId, data) {
+      await assertRecoveryDeadline(tx, goalId, data.dueAt);
       const updated = await tx.goal.updateMany({
         where: activeGoalFilter(goalId, userId),
         data: { ...data, completedAt: new Date() },
@@ -781,6 +805,21 @@ function getAccessTokenFromReq(req: Request): string | null {
   const m = raw.match(/^Bearer\s+(.+)$/i);
   return m ? m[1] : null;
 }
+
+authRouter.use('/goals/:goalId/recovery', createRecoveryRouter({
+  db: prisma,
+  lockOwnedGoal,
+  secret: () => getConfig().jwtAccessSecret,
+  authenticate(req) {
+    const token = getAccessTokenFromReq(req);
+    if (!token) return null;
+    try {
+      return verifyAccessToken(token).sub;
+    } catch {
+      return null;
+    }
+  },
+}));
 
 async function requireAdminFromReq(req: Request): Promise<{ userId: string } | null> {
   const token = getAccessTokenFromReq(req);
@@ -1890,8 +1929,15 @@ authRouter.get('/dashboard', async (req: Request, res: Response) => {
   const requestedToday = String((req.query as { clientToday?: unknown }).clientToday ?? '');
   const timeZone = tryTimeZone(String((req.query as { timeZone?: unknown }).timeZone ?? ''));
   const civilToday = utcMidnightFromCivil(requestedToday) ? requestedToday : localCivilDate(now);
-  const todayUtc = utcMidnightFromCivil(civilToday) as Date;
-  const dueLowerBound = new Date(todayUtc.getTime() - 36 * 60 * 60 * 1000);
+  const recoveryZone = authoritativeSchedulingTimeZone();
+  const recoveryAsOf = instantCivilDate(now, recoveryZone);
+  const dueLowerBound = new Date(utcMidnightFromCivil(civilToday)!.getTime() - 36 * 60 * 60 * 1000);
+  const recoveryDueLowerBound = new Date(utcMidnightFromCivil(recoveryAsOf)!.getTime() - 36 * 60 * 60 * 1000);
+  const dashboardDeadlines = [
+    { dueAt: null },
+    { dueAt: { gte: dueLowerBound } },
+    ...(recoveryAsOf < civilToday ? [{ dueAt: { gte: recoveryDueLowerBound }, recoveryMoves: { some: {} } }] : []),
+  ];
   const startOfDay = startOfLocalDay(now);
   const endOfDay = endOfLocalDay(now);
 
@@ -1901,14 +1947,12 @@ authRouter.get('/dashboard', async (req: Request, res: Response) => {
       completed: false,
       deletedAt: null,
       failedAt: null,
-      OR: [{ dueAt: null }, { dueAt: { gte: dueLowerBound } }],
+      OR: dashboardDeadlines,
     },
     orderBy: [{ dueAt: 'asc' }, { createdAt: 'asc' }],
-    select: { id: true, title: true, description: true, rankField: true, progressPct: true, dueAt: true, createdAt: true },
+    select: { id: true, title: true, description: true, rankField: true, progressPct: true, dueAt: true, createdAt: true, _count: { select: { recoveryMoves: true } } },
     take: 50,
   });
-  const goalStillActive = (goal: { dueAt?: Date | string | null }) =>
-    !goal.dueAt || storedInstantCivilDate(new Date(goal.dueAt), timeZone) >= civilToday;
   const activeNow = (activeGoals as Array<{
     id: string;
     title: string;
@@ -1917,7 +1961,12 @@ authRouter.get('/dashboard', async (req: Request, res: Response) => {
     progressPct: number;
     dueAt: Date | null;
     createdAt: Date;
-  }>).filter(goalStillActive);
+    _count: { recoveryMoves: number };
+  }>).filter(goal => {
+    const hasRecovery = goal._count.recoveryMoves > 0;
+    return !goal.dueAt || storedInstantCivilDate(goal.dueAt, hasRecovery ? recoveryZone : timeZone) >=
+      (hasRecovery ? recoveryAsOf : civilToday);
+  }).map(({ _count, ...goal }) => goal);
   const nextGoalWithDue = activeNow.find(goal => goal.dueAt);
   const nextGoal = nextGoalWithDue ?? activeNow.find(goal => !goal.dueAt) ?? null;
 
@@ -1928,7 +1977,7 @@ authRouter.get('/dashboard', async (req: Request, res: Response) => {
   if (nextGoal?.id) {
     const goalSteps = await allGoalSteps({
       where: { goalId: nextGoal.id },
-      select: { id: true, dueAt: true, repeat: true, repeatDay: true, repeatMonth: true, repeatDays: true, customDates: true, createdAt: true, archivedAt: true, effectiveFrom: true, effectiveUntil: true },
+      select: { id: true, dueAt: true, repeat: true, repeatDay: true, repeatMonth: true, repeatDays: true, customDates: true, createdAt: true, archivedAt: true, effectiveFrom: true, effectiveUntil: true, recoveryMoves: recoveryDateSelect },
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     });
 
@@ -1942,10 +1991,25 @@ authRouter.get('/dashboard', async (req: Request, res: Response) => {
         completions: completionRows,
         goalCreatedAt: new Date(nextGoal.createdAt ?? now),
         goalDueAt: nextGoal.dueAt,
-        legacyTimeZone: timeZone,
+        legacyTimeZone: goalSteps.some((step: { recoveryMoves?: unknown[] }) => step.recoveryMoves?.length)
+          ? recoveryZone : timeZone,
       };
       const progressPct = dashboardProgressPercent(progressArgs);
-      const todayPct = todayOccurrencePercent({ ...progressArgs, civilToday });
+      let todayPct = todayOccurrencePercent({ ...progressArgs, civilToday, legacyTimeZone: timeZone });
+      if (civilToday !== recoveryAsOf || timeZone !== recoveryZone) {
+        const recoverySteps = goalSteps.filter((step: { recoveryMoves?: unknown[] }) => step.recoveryMoves?.length);
+        if (recoverySteps.length) {
+          const values: number[] = goalSteps.flatMap((step: Parameters<typeof todayOccurrencePercent>[0]['steps'][number]) => {
+            const moved = !!step.recoveryMoves?.length;
+            const value = todayOccurrencePercent({
+              ...progressArgs, steps: [step], civilToday: moved ? recoveryAsOf : civilToday,
+              legacyTimeZone: moved ? recoveryZone : timeZone,
+            });
+            return value === null ? [] : [value];
+          });
+          todayPct = values.length ? Number((values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(2)) : null;
+        }
+      }
       computedNextGoal = { ...nextGoal, progressPct, todayPct } as any;
     } else {
       computedNextGoal = { ...nextGoal, progressPct: 0, todayPct: null } as any;
@@ -1959,7 +2023,7 @@ authRouter.get('/dashboard', async (req: Request, res: Response) => {
         completed: false,
         deletedAt: null,
         failedAt: null,
-        OR: [{ dueAt: null }, { dueAt: { gte: dueLowerBound } }],
+        OR: dashboardDeadlines,
       },
       archivedAt: null,
       OR: [{ dueAt: { not: null } }, { repeat: { not: null } }],
@@ -1977,20 +2041,25 @@ authRouter.get('/dashboard', async (req: Request, res: Response) => {
       customDates: true,
       createdAt: true,
       effectiveFrom: true,
+      recoveryMoves: recoveryDateSelect,
       goal: { select: { id: true, title: true, dueAt: true, createdAt: true } },
     },
     orderBy: [{ id: 'asc' }],
   });
 
-  const scheduledSteps = candidateSteps.filter((s: any) => stepIsDueOnCivilDay(s, s.goal, civilToday, timeZone));
-  const stepDoneSet = await completionIdsOnCivilDay(
-    scheduledSteps.map((s: any) => String(s.id)),
-    civilToday,
-    timeZone
-  );
+  const scheduledSteps = candidateSteps.flatMap((step: any) => {
+    const hasRecovery = !!step.recoveryMoves?.length;
+    const date = hasRecovery ? recoveryAsOf : civilToday;
+    const zone = hasRecovery ? recoveryZone : timeZone;
+    return stepIsDueOnCivilDay(step, step.goal, date, zone) ? [{ step, date, hasRecovery }] : [];
+  });
+  const [ordinaryDone, recoveryDone] = await Promise.all([
+    completionIdsOnCivilDay(scheduledSteps.filter((row: any) => !row.hasRecovery).map((row: any) => row.step.id), civilToday, timeZone),
+    completionIdsOnCivilDay(scheduledSteps.filter((row: any) => row.hasRecovery).map((row: any) => row.step.id), recoveryAsOf, recoveryZone),
+  ]);
   const todaySteps = scheduledSteps
-    .sort((a: any, b: any) => (String(a.goalId) + '_' + String(a.order)).localeCompare(String(b.goalId) + '_' + String(b.order)))
-    .map((s: any) => ({
+    .sort((a: any, b: any) => (String(a.step.goalId) + '_' + String(a.step.order)).localeCompare(String(b.step.goalId) + '_' + String(b.step.order)))
+    .map(({ step: s, date, hasRecovery }: any) => ({
       id: String(s.id),
       goalId: String(s.goalId),
       goalTitle: String(s.goal?.title ?? ''),
@@ -2000,7 +2069,12 @@ authRouter.get('/dashboard', async (req: Request, res: Response) => {
       repeatDay: s.repeatDay ?? null,
       repeatMonth: s.repeatMonth ?? null,
       repeatDays: Array.isArray(s.repeatDays) ? s.repeatDays : [],
-      doneToday: stepDoneSet.has(String(s.id)),
+      doneToday: (hasRecovery ? recoveryDone : ordinaryDone).has(String(s.id)),
+      ...(hasRecovery ? {
+        recoveryMoves: s.recoveryMoves,
+        scheduledDate: date,
+        recoveryToday: s.recoveryMoves.some((move: { recoveryDate: Date }) => utcCivilDate(move.recoveryDate) === date),
+      } : {}),
     }));
 
   const eventDefinitions = await loadEventDefinitions(userId);
@@ -2028,6 +2102,8 @@ authRouter.get('/dashboard', async (req: Request, res: Response) => {
     level: computeLevelFromXp(Number(user.xp ?? 0)),
     goalStreakDays: Number(user.goalStreakDays ?? 0),
     lastGoalCompletedAt: user.lastGoalCompletedAt ? new Date(user.lastGoalCompletedAt).toISOString() : null,
+    recoveryAsOf,
+    recoveryTimeZone: recoveryZone,
     tasksPlanned: todayEvents.length + todaySteps.length,
     nextGoal: computedNextGoal,
     nextEvent,
@@ -2055,10 +2131,10 @@ authRouter.get('/goals/:id/steps', async (req: Request, res: Response) => {
   const steps = await allGoalSteps({
     where: { goalId },
     orderBy: [{ order: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
-    select: goalStepSelect,
+    select: goalStepRecoverySelect,
   });
 
-  return res.json({ steps });
+  return res.json({ steps: steps.map(withMoveMetadata) });
 });
 
 function rankingProofPayload(row: { id: string; status: string; challengeCode?: string | null; challengeExpiresAt?: Date | string | null; aiFeedback?: string | null }) {
@@ -2756,10 +2832,11 @@ authRouter.delete('/goals/:goalId/steps/:stepId', async (req: Request, res: Resp
         () => lockOwnedGoal(tx, goalId, userId),
         async () => {
           const goal = await tx.goal.findFirst({ where: { id: goalId, userId }, select: { createdAt: true, dueAt: true } });
-          const existing = await tx.goalStep.findFirst({ where: { id: stepId, goalId }, select: goalStepSelect });
+          const existing = await tx.goalStep.findFirst({ where: { id: stepId, goalId }, select: goalStepRecoverySelect });
           if (!goal || !existing) throw new GoalLifecycleError(404, 'Not found');
           const now = new Date();
           const today = instantCivilDate(now, zone);
+          assertCanArchiveRecoveryStep(existing, today);
           const scheduledToday = !existing.archivedAt && scheduledOnCivilDate({
             step: existing,
             civil: today,
@@ -2775,7 +2852,7 @@ authRouter.delete('/goals/:goalId/steps/:stepId', async (req: Request, res: Resp
             scheduledToday,
             now,
           });
-          if (!decision.changed) return { ok: true as const, changed: false, step: existing };
+          if (!decision.changed) return { ok: true as const, changed: false, step: withMoveMetadata(existing) };
           const until = utcMidnightFromCivil(decision.effectiveUntil);
           const step = await tx.goalStep.update({
             where: { id: stepId },
@@ -2829,12 +2906,13 @@ authRouter.post('/goals/:goalId/steps/:stepId/replace', async (req: Request, res
         () => lockOwnedGoal(tx, goalId, userId),
         async () => {
           const goal = await tx.goal.findFirst({ where: { id: goalId, userId }, select: { createdAt: true, dueAt: true } });
-          const existing = await tx.goalStep.findFirst({ where: { id: stepId, goalId }, select: goalStepSelect });
+          const existing = await tx.goalStep.findFirst({ where: { id: stepId, goalId }, select: goalStepRecoverySelect });
           if (!goal || !existing) throw new GoalLifecycleError(404, 'Not found');
           const laterThanGoal = stepLaterThanGoalError(parsed.data.dueAt, goal.dueAt, zone);
           if (laterThanGoal) throw new GoalLifecycleError(400, laterThanGoal);
           const now = new Date();
           const todayCivil = instantCivilDate(now, zone);
+          assertCanArchiveRecoveryStep(existing, todayCivil);
           const outsideRange = stepOutsideActiveRangeError({
             step: { ...parsed.data, ...selection, customDates },
             todayCivil,
@@ -2927,7 +3005,7 @@ authRouter.get('/goals/:goalId/steps/:stepId/history', async (req: Request, res:
     select: { id: true, createdAt: true, dueAt: true, completed: true, failedAt: true },
   });
   const step = goal
-    ? await prismaAny.goalStep.findFirst({ where: { id: stepId, goalId }, select: goalStepSelect })
+    ? await prismaAny.goalStep.findFirst({ where: { id: stepId, goalId }, select: goalStepRecoverySelect })
     : null;
   if (!goal || !step) return res.status(404).json({ error: 'Not found' });
   const zone = tryTimeZone(String(req.query.timeZone ?? ''));
@@ -2943,9 +3021,12 @@ authRouter.get('/goals/:goalId/steps/:stepId/history', async (req: Request, res:
     legacyTimeZone: zone,
   });
   return res.json({
-    step,
+    step: withMoveMetadata(step),
     goalEditable: goal.completed !== true && goal.failedAt == null,
     ...history,
+    ...(step.recoveryMoves.length ? { movedMisses: step.recoveryMoves.map((move: { missedDate: Date; recoveryDate: Date }) => ({
+      missedDate: utcCivilDate(move.missedDate), recoveryDate: utcCivilDate(move.recoveryDate), originalStatus: 'MISSED',
+    })) } : {}),
   });
 });
 
@@ -2976,7 +3057,7 @@ authRouter.post('/goals/:goalId/steps/:stepId/completion', async (req: Request, 
         () => lockOwnedGoal(tx, goalId, userId),
         async () => {
           const goal = await tx.goal.findFirst({ where: { id: goalId, userId }, select: { createdAt: true, dueAt: true } });
-          const step = await tx.goalStep.findFirst({ where: { id: stepId, goalId }, select: goalStepSelect });
+          const step = await tx.goalStep.findFirst({ where: { id: stepId, goalId }, select: goalStepRecoverySelect });
           if (!goal || !step) throw new GoalLifecycleError(404, 'Not found');
           const decision = completionToggleDecision({
             now: new Date(),
@@ -3239,6 +3320,8 @@ authRouter.get('/goals', async (req: Request, res: Response) => {
   const steps: Array<{
     id: string;
     goalId: string;
+    text: string;
+    recoveryMoves: Array<{ missedDate: Date; recoveryDate: Date }>;
     dueAt: Date | null;
     repeat: string | null;
     repeatDay: number | null;
@@ -3250,7 +3333,7 @@ authRouter.get('/goals', async (req: Request, res: Response) => {
   }> = goalIds.length
     ? await prismaAny.goalStep.findMany({
         where: { goalId: { in: goalIds } },
-        select: { id: true, goalId: true, dueAt: true, repeat: true, repeatDay: true, repeatMonth: true, repeatDays: true, customDates: true, createdAt: true, archivedAt: true, effectiveFrom: true, effectiveUntil: true },
+        select: { id: true, goalId: true, text: true, dueAt: true, repeat: true, repeatDay: true, repeatMonth: true, repeatDays: true, customDates: true, createdAt: true, archivedAt: true, effectiveFrom: true, effectiveUntil: true, recoveryMoves: recoveryDateSelect },
       })
     : [];
   const stepIds = steps.map(step => step.id);
@@ -3276,16 +3359,27 @@ authRouter.get('/goals', async (req: Request, res: Response) => {
     completionsByGoal.set(goalId, rows);
   }
   const listTimeZone = tryTimeZone(String((req.query as { timeZone?: unknown }).timeZone ?? ''));
-  const goalsWithProgress = goals.map((goal: { id: string; createdAt: Date; dueAt: Date | null }) => ({
-    ...goal,
-    progressPct: dashboardProgressPercent({
-      steps: stepsByGoal.get(goal.id) ?? [],
-      completions: completionsByGoal.get(goal.id) ?? [],
-      goalCreatedAt: goal.createdAt,
-      goalDueAt: goal.dueAt,
-      legacyTimeZone: listTimeZone,
-    }),
-  }));
+  const goalsWithProgress = goals.map((goal: { id: string; createdAt: Date; dueAt: Date | null }) => {
+    const goalSteps = stepsByGoal.get(goal.id) ?? [];
+    const goalCompletions = completionsByGoal.get(goal.id) ?? [];
+    const progressZone = goalSteps.some(step => step.recoveryMoves.length) ? authoritativeSchedulingTimeZone() : listTimeZone;
+    const completionKeys = new Set(goalCompletions.map(row => row.stepId + '@' + storedInstantCivilDate(row.date, progressZone)));
+    const recoveryOccurrences = goalSteps.flatMap(step => step.recoveryMoves.map(move => {
+      const recoveryDate = move.recoveryDate.toISOString().slice(0, 10);
+      return {
+        stepId: step.id, text: step.text, missedDate: move.missedDate.toISOString().slice(0, 10),
+        recoveryDate, done: completionKeys.has(step.id + '@' + recoveryDate), archived: !!step.archivedAt,
+      };
+    })).sort((a, b) => a.recoveryDate.localeCompare(b.recoveryDate) || a.stepId.localeCompare(b.stepId));
+    return {
+      ...goal,
+      ...(recoveryOccurrences.length && { recoveryOccurrences }),
+      progressPct: dashboardProgressPercent({
+        steps: goalSteps, completions: goalCompletions,
+        goalCreatedAt: goal.createdAt, goalDueAt: goal.dueAt, legacyTimeZone: progressZone,
+      }),
+    };
+  });
 
   return res.json({ goals: goalsWithProgress });
 });
@@ -3336,7 +3430,7 @@ authRouter.get('/goals/:id', async (req: Request, res: Response) => {
 
   const detailSteps = await allGoalSteps({
     where: { goalId: id },
-    select: { id: true, dueAt: true, repeat: true, repeatDay: true, repeatMonth: true, repeatDays: true, customDates: true, createdAt: true, archivedAt: true, effectiveFrom: true, effectiveUntil: true },
+    select: { id: true, dueAt: true, repeat: true, repeatDay: true, repeatMonth: true, repeatDays: true, customDates: true, createdAt: true, archivedAt: true, effectiveFrom: true, effectiveUntil: true, recoveryMoves: recoveryDateSelect },
     orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
   });
   const detailCompletions = detailSteps.length
@@ -3355,7 +3449,8 @@ authRouter.get('/goals/:id', async (req: Request, res: Response) => {
         completions: detailCompletions,
         goalCreatedAt: goal.createdAt,
         goalDueAt: goal.dueAt,
-        legacyTimeZone: detailZone,
+        legacyTimeZone: detailSteps.some((step: { recoveryMoves?: unknown[] }) => step.recoveryMoves?.length)
+          ? authoritativeSchedulingTimeZone() : detailZone,
       }),
     },
   });
@@ -3527,7 +3622,10 @@ authRouter.put('/goals/:id', async (req: Request, res: Response) => {
       claimed = await prisma.$transaction((tx) =>
         withLockedGoal(
           () => lockOwnedGoal(tx, id, userId),
-          () => tx.goal.updateMany({ where: activeGoalFilter(id, userId), data }),
+          async () => {
+            await assertRecoveryDeadline(tx, id, data.dueAt);
+            return tx.goal.updateMany({ where: activeGoalFilter(id, userId), data });
+          },
           'edit'
         )
       );

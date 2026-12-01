@@ -1,0 +1,865 @@
+{
+  "planned": 42,
+  "attemptCap": 72,
+  "combined": {
+    "completed": 42,
+    "methods": {
+      "Rule A": {
+        "quality": {
+          "remainingCapacity": {
+            "samples": 21,
+            "mean": 12.142857142857142
+          },
+          "deadlineBuffer": {
+            "samples": 21,
+            "mean": 2.5714285714285716
+          }
+        },
+        "feasibilityMatches": 40,
+        "feasibilityCounts": {
+          "FEASIBLE": 21,
+          "INFEASIBLE": 11,
+          "NOT_EVALUABLE": 8,
+          "SEARCH_FAILED": 2
+        },
+        "verdicts": {
+          "PASS": 21,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "notRun": 21
+        },
+        "coverage": {
+          "raw": 224,
+          "verified": 224,
+          "required": 351
+        },
+        "independentlyFeasibleCoverage": {
+          "cases": 21,
+          "raw": 224,
+          "verified": 224,
+          "required": 224
+        }
+      },
+      "Independent B": {
+        "quality": {
+          "remainingCapacity": {
+            "samples": 13,
+            "mean": 21.153846153846153
+          },
+          "deadlineBuffer": {
+            "samples": 17,
+            "mean": 4.294117647058823
+          }
+        },
+        "feasibilityMatches": 27,
+        "feasibilityCounts": {
+          "FEASIBLE": 35,
+          "NOT_EVALUABLE": 5,
+          "INFEASIBLE": 2
+        },
+        "verdicts": {
+          "PASS": 13,
+          "FAIL": 19,
+          "UNKNOWN": 4,
+          "notRun": 6
+        },
+        "coverage": {
+          "raw": 206,
+          "verified": 21,
+          "required": 351
+        },
+        "independentlyFeasibleCoverage": {
+          "cases": 21,
+          "raw": 130,
+          "verified": 21,
+          "required": 224
+        }
+      },
+      "Best verified A/B": {
+        "quality": {
+          "remainingCapacity": {
+            "samples": 21,
+            "mean": 13.095238095238095
+          },
+          "deadlineBuffer": {
+            "samples": 21,
+            "mean": 2.5238095238095237
+          }
+        },
+        "feasibilityMatches": 40,
+        "feasibilityCounts": {
+          "FEASIBLE": 21,
+          "INFEASIBLE": 11,
+          "NOT_EVALUABLE": 8,
+          "SEARCH_FAILED": 2
+        },
+        "verdicts": {
+          "PASS": 21,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "notRun": 21
+        },
+        "coverage": {
+          "raw": 224,
+          "verified": 224,
+          "required": 351
+        },
+        "independentlyFeasibleCoverage": {
+          "cases": 21,
+          "raw": 224,
+          "verified": 224,
+          "required": 224
+        }
+      },
+      "Consolidation C": {
+        "quality": {
+          "remainingCapacity": {
+            "samples": 13,
+            "mean": 18.846153846153847
+          },
+          "deadlineBuffer": {
+            "samples": 17,
+            "mean": 4.294117647058823
+          }
+        },
+        "feasibilityMatches": 20,
+        "feasibilityCounts": {
+          "FEASIBLE": 26,
+          "UNCLASSIFIED": 15,
+          "INFEASIBLE": 1
+        },
+        "verdicts": {
+          "PASS": 13,
+          "FAIL": 10,
+          "UNKNOWN": 4,
+          "notRun": 15
+        },
+        "coverage": {
+          "raw": 185,
+          "verified": 27,
+          "required": 351
+        },
+        "independentlyFeasibleCoverage": {
+          "cases": 21,
+          "raw": 138,
+          "verified": 27,
+          "required": 224
+        }
+      },
+      "Final Hybrid": {
+        "quality": {
+          "remainingCapacity": {
+            "samples": 21,
+            "mean": 13.095238095238095
+          },
+          "deadlineBuffer": {
+            "samples": 25,
+            "mean": 3.08
+          }
+        },
+        "feasibilityMatches": 40,
+        "feasibilityCounts": {
+          "FEASIBLE": 21,
+          "INFEASIBLE": 11,
+          "NOT_EVALUABLE": 8,
+          "SEARCH_FAILED": 2
+        },
+        "verdicts": {
+          "PASS": 21,
+          "FAIL": 0,
+          "UNKNOWN": 4,
+          "notRun": 17
+        },
+        "coverage": {
+          "raw": 232,
+          "verified": 224,
+          "required": 351
+        },
+        "independentlyFeasibleCoverage": {
+          "cases": 21,
+          "raw": 224,
+          "verified": 224,
+          "required": 224
+        }
+      },
+      "Historical v8": {
+        "quality": {
+          "remainingCapacity": {
+            "samples": 0,
+            "mean": null
+          },
+          "deadlineBuffer": {
+            "samples": 0,
+            "mean": null
+          }
+        },
+        "feasibilityMatches": 28,
+        "feasibilityCounts": {
+          "FEASIBLE": 31,
+          "NOT_EVALUABLE": 9,
+          "INFEASIBLE": 2
+        },
+        "verdicts": {
+          "PASS": 13,
+          "FAIL": 17,
+          "UNKNOWN": 3,
+          "notRun": 9
+        },
+        "coverage": {
+          "raw": 181,
+          "verified": 21,
+          "required": 351
+        },
+        "independentlyFeasibleCoverage": {
+          "cases": 21,
+          "raw": 109,
+          "verified": 21,
+          "required": 224
+        }
+      }
+    },
+    "counts": {
+      "completed": 42,
+      "withVerifiedOriginal": 21,
+      "retained": 21,
+      "rescued": 0,
+      "improved": 0,
+      "provisional": 4,
+      "logicalHybridAttempts": 58,
+      "CAttempts": 27
+    },
+    "charges": {
+      "attempted": 68,
+      "pilotReused": 19,
+      "finished": 68,
+      "succeeded": 68,
+      "inputTokensKnown": 185152,
+      "outputTokensKnown": 8943,
+      "estimatedUsdKnown": 0.028300199999999998,
+      "attemptsWithoutCost": 0,
+      "providerLatency": {
+        "samples": 68,
+        "medianMs": 1368.5637000000006,
+        "p95Ms": 7810.402500000011
+      },
+      "reportedModels": [
+        "gpt-4o-mini-2024-07-18"
+      ]
+    },
+    "denominators": {
+      "rescue": 42,
+      "improvement": 42,
+      "retention": 21
+    }
+  },
+  "phases": {
+    "phase3e": {
+      "completed": 30,
+      "methods": {
+        "Rule A": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 13,
+              "mean": 19.615384615384617
+            },
+            "deadlineBuffer": {
+              "samples": 13,
+              "mean": 3.8461538461538463
+            }
+          },
+          "feasibilityMatches": 30,
+          "feasibilityCounts": {
+            "FEASIBLE": 13,
+            "INFEASIBLE": 9,
+            "NOT_EVALUABLE": 8
+          },
+          "verdicts": {
+            "PASS": 13,
+            "FAIL": 0,
+            "UNKNOWN": 0,
+            "notRun": 17
+          },
+          "coverage": {
+            "raw": 22,
+            "verified": 22,
+            "required": 43
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 13,
+            "raw": 22,
+            "verified": 22,
+            "required": 22
+          }
+        },
+        "Independent B": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 12,
+              "mean": 22.916666666666668
+            },
+            "deadlineBuffer": {
+              "samples": 16,
+              "mean": 4.5625
+            }
+          },
+          "feasibilityMatches": 19,
+          "feasibilityCounts": {
+            "FEASIBLE": 23,
+            "NOT_EVALUABLE": 5,
+            "INFEASIBLE": 2
+          },
+          "verdicts": {
+            "PASS": 12,
+            "FAIL": 8,
+            "UNKNOWN": 4,
+            "notRun": 6
+          },
+          "coverage": {
+            "raw": 40,
+            "verified": 17,
+            "required": 43
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 13,
+            "raw": 22,
+            "verified": 17,
+            "required": 22
+          }
+        },
+        "Best verified A/B": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 13,
+              "mean": 21.153846153846153
+            },
+            "deadlineBuffer": {
+              "samples": 13,
+              "mean": 3.769230769230769
+            }
+          },
+          "feasibilityMatches": 30,
+          "feasibilityCounts": {
+            "FEASIBLE": 13,
+            "INFEASIBLE": 9,
+            "NOT_EVALUABLE": 8
+          },
+          "verdicts": {
+            "PASS": 13,
+            "FAIL": 0,
+            "UNKNOWN": 0,
+            "notRun": 17
+          },
+          "coverage": {
+            "raw": 22,
+            "verified": 22,
+            "required": 43
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 13,
+            "raw": 22,
+            "verified": 22,
+            "required": 22
+          }
+        },
+        "Consolidation C": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 11,
+              "mean": 22.272727272727273
+            },
+            "deadlineBuffer": {
+              "samples": 15,
+              "mean": 4.866666666666666
+            }
+          },
+          "feasibilityMatches": 13,
+          "feasibilityCounts": {
+            "FEASIBLE": 17,
+            "UNCLASSIFIED": 13
+          },
+          "verdicts": {
+            "PASS": 11,
+            "FAIL": 2,
+            "UNKNOWN": 4,
+            "notRun": 13
+          },
+          "coverage": {
+            "raw": 29,
+            "verified": 15,
+            "required": 43
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 13,
+            "raw": 21,
+            "verified": 15,
+            "required": 22
+          }
+        },
+        "Final Hybrid": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 13,
+              "mean": 21.153846153846153
+            },
+            "deadlineBuffer": {
+              "samples": 17,
+              "mean": 4.294117647058823
+            }
+          },
+          "feasibilityMatches": 30,
+          "feasibilityCounts": {
+            "FEASIBLE": 13,
+            "INFEASIBLE": 9,
+            "NOT_EVALUABLE": 8
+          },
+          "verdicts": {
+            "PASS": 13,
+            "FAIL": 0,
+            "UNKNOWN": 4,
+            "notRun": 13
+          },
+          "coverage": {
+            "raw": 30,
+            "verified": 22,
+            "required": 43
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 13,
+            "raw": 22,
+            "verified": 22,
+            "required": 22
+          }
+        },
+        "Historical v8": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 0,
+              "mean": null
+            },
+            "deadlineBuffer": {
+              "samples": 0,
+              "mean": null
+            }
+          },
+          "feasibilityMatches": 21,
+          "feasibilityCounts": {
+            "FEASIBLE": 20,
+            "NOT_EVALUABLE": 8,
+            "INFEASIBLE": 2
+          },
+          "verdicts": {
+            "PASS": 12,
+            "FAIL": 7,
+            "UNKNOWN": 3,
+            "notRun": 8
+          },
+          "coverage": {
+            "raw": 37,
+            "verified": 17,
+            "required": 43
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 13,
+            "raw": 22,
+            "verified": 17,
+            "required": 22
+          }
+        }
+      },
+      "counts": {
+        "completed": 30,
+        "withVerifiedOriginal": 13,
+        "retained": 13,
+        "rescued": 0,
+        "improved": 0,
+        "provisional": 4,
+        "logicalHybridAttempts": 38,
+        "CAttempts": 17
+      },
+      "charges": {
+        "attempted": 46,
+        "pilotReused": 13,
+        "finished": 46,
+        "succeeded": 46,
+        "inputTokensKnown": 41935,
+        "outputTokensKnown": 1895,
+        "estimatedUsdKnown": 0.007033650000000001,
+        "attemptsWithoutCost": 0,
+        "providerLatency": {
+          "samples": 46,
+          "medianMs": 1199.2965999999997,
+          "p95Ms": 2133.217000000004
+        },
+        "reportedModels": [
+          "gpt-4o-mini-2024-07-18"
+        ]
+      },
+      "denominators": {
+        "rescue": 30,
+        "improvement": 30,
+        "retention": 13
+      }
+    },
+    "phase3f": {
+      "completed": 12,
+      "methods": {
+        "Rule A": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 8,
+              "mean": 0
+            },
+            "deadlineBuffer": {
+              "samples": 8,
+              "mean": 0.5
+            }
+          },
+          "feasibilityMatches": 10,
+          "feasibilityCounts": {
+            "FEASIBLE": 8,
+            "INFEASIBLE": 2,
+            "SEARCH_FAILED": 2
+          },
+          "verdicts": {
+            "PASS": 8,
+            "FAIL": 0,
+            "UNKNOWN": 0,
+            "notRun": 4
+          },
+          "coverage": {
+            "raw": 202,
+            "verified": 202,
+            "required": 308
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 8,
+            "raw": 202,
+            "verified": 202,
+            "required": 202
+          }
+        },
+        "Independent B": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 1,
+              "mean": 0
+            },
+            "deadlineBuffer": {
+              "samples": 1,
+              "mean": 0
+            }
+          },
+          "feasibilityMatches": 8,
+          "feasibilityCounts": {
+            "FEASIBLE": 12
+          },
+          "verdicts": {
+            "PASS": 1,
+            "FAIL": 11,
+            "UNKNOWN": 0,
+            "notRun": 0
+          },
+          "coverage": {
+            "raw": 166,
+            "verified": 4,
+            "required": 308
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 8,
+            "raw": 108,
+            "verified": 4,
+            "required": 202
+          }
+        },
+        "Best verified A/B": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 8,
+              "mean": 0
+            },
+            "deadlineBuffer": {
+              "samples": 8,
+              "mean": 0.5
+            }
+          },
+          "feasibilityMatches": 10,
+          "feasibilityCounts": {
+            "FEASIBLE": 8,
+            "INFEASIBLE": 2,
+            "SEARCH_FAILED": 2
+          },
+          "verdicts": {
+            "PASS": 8,
+            "FAIL": 0,
+            "UNKNOWN": 0,
+            "notRun": 4
+          },
+          "coverage": {
+            "raw": 202,
+            "verified": 202,
+            "required": 308
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 8,
+            "raw": 202,
+            "verified": 202,
+            "required": 202
+          }
+        },
+        "Consolidation C": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 2,
+              "mean": 0
+            },
+            "deadlineBuffer": {
+              "samples": 2,
+              "mean": 0
+            }
+          },
+          "feasibilityMatches": 7,
+          "feasibilityCounts": {
+            "FEASIBLE": 9,
+            "UNCLASSIFIED": 2,
+            "INFEASIBLE": 1
+          },
+          "verdicts": {
+            "PASS": 2,
+            "FAIL": 8,
+            "UNKNOWN": 0,
+            "notRun": 2
+          },
+          "coverage": {
+            "raw": 156,
+            "verified": 12,
+            "required": 308
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 8,
+            "raw": 117,
+            "verified": 12,
+            "required": 202
+          }
+        },
+        "Final Hybrid": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 8,
+              "mean": 0
+            },
+            "deadlineBuffer": {
+              "samples": 8,
+              "mean": 0.5
+            }
+          },
+          "feasibilityMatches": 10,
+          "feasibilityCounts": {
+            "FEASIBLE": 8,
+            "INFEASIBLE": 2,
+            "SEARCH_FAILED": 2
+          },
+          "verdicts": {
+            "PASS": 8,
+            "FAIL": 0,
+            "UNKNOWN": 0,
+            "notRun": 4
+          },
+          "coverage": {
+            "raw": 202,
+            "verified": 202,
+            "required": 308
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 8,
+            "raw": 202,
+            "verified": 202,
+            "required": 202
+          }
+        },
+        "Historical v8": {
+          "quality": {
+            "remainingCapacity": {
+              "samples": 0,
+              "mean": null
+            },
+            "deadlineBuffer": {
+              "samples": 0,
+              "mean": null
+            }
+          },
+          "feasibilityMatches": 7,
+          "feasibilityCounts": {
+            "FEASIBLE": 11,
+            "NOT_EVALUABLE": 1
+          },
+          "verdicts": {
+            "PASS": 1,
+            "FAIL": 10,
+            "UNKNOWN": 0,
+            "notRun": 1
+          },
+          "coverage": {
+            "raw": 144,
+            "verified": 4,
+            "required": 308
+          },
+          "independentlyFeasibleCoverage": {
+            "cases": 8,
+            "raw": 87,
+            "verified": 4,
+            "required": 202
+          }
+        }
+      },
+      "counts": {
+        "completed": 12,
+        "withVerifiedOriginal": 8,
+        "retained": 8,
+        "rescued": 0,
+        "improved": 0,
+        "provisional": 0,
+        "logicalHybridAttempts": 20,
+        "CAttempts": 10
+      },
+      "charges": {
+        "attempted": 22,
+        "pilotReused": 6,
+        "finished": 22,
+        "succeeded": 22,
+        "inputTokensKnown": 143217,
+        "outputTokensKnown": 7048,
+        "estimatedUsdKnown": 0.021266549999999995,
+        "attemptsWithoutCost": 0,
+        "providerLatency": {
+          "samples": 22,
+          "medianMs": 5163.8139999999985,
+          "p95Ms": 22816.7488
+        },
+        "reportedModels": [
+          "gpt-4o-mini-2024-07-18"
+        ]
+      },
+      "denominators": {
+        "rescue": 12,
+        "improvement": 12,
+        "retention": 8
+      }
+    }
+  },
+  "parity": {
+    "recordedAt": "2026-11-30T22:03:31.527Z",
+    "exactParityCases": 42,
+    "liveAttempts": 0,
+    "coldLaunchConnectAndDiscovery": {
+      "samples": 5,
+      "medianMs": 666.9250000000006,
+      "p95Ms": 727.2364000000001
+    },
+    "warmToolTraceDirect": {
+      "samples": 840,
+      "medianMs": 1.0369999999993524,
+      "p95Ms": 3.0866000000005442
+    },
+    "warmToolTraceMcp": {
+      "samples": 840,
+      "medianMs": 5.396899999999732,
+      "p95Ms": 12.247399999998379
+    },
+    "pairedWarmTraceOverhead": {
+      "samples": 840,
+      "medianMs": 4.418700000000172,
+      "p95Ms": 9.539600000001883
+    },
+    "phases": {
+      "phase3e": {
+        "exactParityCases": 30,
+        "direct": {
+          "samples": 600,
+          "medianMs": 0.8261000000011336,
+          "p95Ms": 1.8618999999989683
+        },
+        "mcp": {
+          "samples": 600,
+          "medianMs": 5.126100000000406,
+          "p95Ms": 10.393199999999524
+        },
+        "overhead": {
+          "samples": 600,
+          "medianMs": 4.332499999999527,
+          "p95Ms": 8.741799999999785
+        }
+      },
+      "phase3f": {
+        "exactParityCases": 12,
+        "direct": {
+          "samples": 240,
+          "medianMs": 1.9433000000008178,
+          "p95Ms": 4.41110000000117
+        },
+        "mcp": {
+          "samples": 240,
+          "medianMs": 6.92609999999695,
+          "p95Ms": 14.333800000000338
+        },
+        "overhead": {
+          "samples": 240,
+          "medianMs": 4.906100000000151,
+          "p95Ms": 10.503100000001723
+        }
+      }
+    },
+    "warmCallsByTool": {
+      "get_recovery_context": {
+        "direct": {
+          "samples": 1680,
+          "medianMs": 0.13649999999961437,
+          "p95Ms": 0.3024999999997817
+        },
+        "mcp": {
+          "samples": 1680,
+          "medianMs": 1.3251000000000204,
+          "p95Ms": 2.416299999998955
+        },
+        "pairedOverhead": {
+          "samples": 1680,
+          "medianMs": 1.1754999999993743,
+          "p95Ms": 2.1700999999993655
+        }
+      },
+      "generate_rule_recovery_plan": {
+        "direct": {
+          "samples": 840,
+          "medianMs": 0.3172000000004118,
+          "p95Ms": 1.439300000000003
+        },
+        "mcp": {
+          "samples": 840,
+          "medianMs": 1.419499999999971,
+          "p95Ms": 3.154099999999744
+        },
+        "pairedOverhead": {
+          "samples": 840,
+          "medianMs": 1.0115000000005239,
+          "p95Ms": 2.1109000000005835
+        }
+      },
+      "verify_recovery_plan": {
+        "direct": {
+          "samples": 1080,
+          "medianMs": 0.30709999999999127,
+          "p95Ms": 0.7035999999989144
+        },
+        "mcp": {
+          "samples": 1080,
+          "medianMs": 1.3700000000008004,
+          "p95Ms": 2.6423999999988155
+        },
+        "pairedOverhead": {
+          "samples": 1080,
+          "medianMs": 1.0455999999994674,
+          "p95Ms": 2.1818999999995867
+        }
+      }
+    }
+  }
+}

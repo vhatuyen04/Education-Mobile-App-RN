@@ -1,0 +1,158 @@
+{
+  "auditedAt": "2026-11-30T21:59:42.958Z",
+  "cases": [
+    {
+      "caseId": "C01",
+      "recordedStages": [
+        "B",
+        "C"
+      ],
+      "reusedHashes": {
+        "B": "dd2f1d9c5255bbfa2fa075c5b72f9681250dde0e2f0ba4820d2833fc8edd05e6",
+        "C": "f4eb87ac38537b4229fabf33f10bea5b8d00c27ed9b925c890e799afdfe314f5"
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C01.json",
+      "historicalBestClassification": "FEASIBLE",
+      "correctedBestClassification": "FEASIBLE",
+      "expectedFeasibility": "FEASIBLE"
+    },
+    {
+      "caseId": "C04",
+      "recordedStages": [
+        "B",
+        "C"
+      ],
+      "reusedHashes": {
+        "B": "7e07ddfe5feb75e622e59f584a60a77eed3fdfc2b25cf97af1a0e467b2996c01",
+        "C": "dc4cc2d5b695f47c805054d6dfbfcc9f1d19b419a367874bd27783478712c7a1"
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C04.json",
+      "historicalBestClassification": "FEASIBLE",
+      "correctedBestClassification": "FEASIBLE",
+      "expectedFeasibility": "FEASIBLE"
+    },
+    {
+      "caseId": "C06",
+      "recordedStages": [
+        "B",
+        "C"
+      ],
+      "reusedHashes": {
+        "B": "1caa6fe4169cdea16fb5d62ede86fbc9894ecf57e1dab6261fc19c2a7192da1c",
+        "C": "3d1c17f6e44d5ceca975afb4355307efd6400cceb0619b8cdbc04237a99dbc2b"
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C06.json",
+      "historicalBestClassification": "FEASIBLE",
+      "correctedBestClassification": "FEASIBLE",
+      "expectedFeasibility": "FEASIBLE"
+    },
+    {
+      "caseId": "C16",
+      "recordedStages": [
+        "B",
+        "C"
+      ],
+      "reusedHashes": {
+        "B": "d8bd1e0fb217074ed624ad5fee76abb7e9e42625c4ae7d5887a5bcacf54887d5",
+        "C": "9094a5e99076a0f8cf9f075792229d6aee18cf50c0b628a52fa18af6fdca2ca2"
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C16.json",
+      "historicalBestClassification": "FEASIBLE",
+      "correctedBestClassification": "FEASIBLE",
+      "expectedFeasibility": "FEASIBLE"
+    },
+    {
+      "caseId": "C18",
+      "recordedStages": [
+        "B",
+        "C"
+      ],
+      "reusedHashes": {
+        "B": "4af231066bde37caf59c1c656757203a130b2992ac0282761633a6c59c5c193f",
+        "C": "e136d342547b543431c15864bb832d774913b4cc782597f41fa02ce74fab0695"
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C18.json",
+      "historicalBestClassification": "FEASIBLE",
+      "correctedBestClassification": "FEASIBLE",
+      "expectedFeasibility": "FEASIBLE"
+    },
+    {
+      "caseId": "C24",
+      "recordedStages": [
+        "B"
+      ],
+      "reusedHashes": {
+        "B": "f80f9a3227cbc35269704971a00c18f8afcfee53680969992d446a78916c3940",
+        "C": null
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C24.json",
+      "historicalBestClassification": "NO_VERIFIED_PLAN",
+      "correctedBestClassification": "INFEASIBLE",
+      "expectedFeasibility": "INFEASIBLE"
+    },
+    {
+      "caseId": "C29",
+      "recordedStages": [
+        "B",
+        "C"
+      ],
+      "reusedHashes": {
+        "B": "1a754bb757049abcd93b7c75dfeb08327003d3d9eb5d15e1220b00b08d0f2e62",
+        "C": "6f0f70e2f645affc875e3c9750c901bd95134482bb6abd30005f44158e7debc4"
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C29.json",
+      "historicalBestClassification": "NO_VERIFIED_PLAN",
+      "correctedBestClassification": "NOT_EVALUABLE",
+      "expectedFeasibility": "NOT_EVALUABLE"
+    },
+    {
+      "caseId": "C34",
+      "recordedStages": [
+        "B",
+        "C"
+      ],
+      "reusedHashes": {
+        "B": "84e271967ee948fa0f60a8eee3d5fad8453150417f898ebc3170d9b393024bbc",
+        "C": "435ce7aec43b6c910247e8e91213815261fdc247edf23f4928916a105f589c82"
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C34.json",
+      "historicalBestClassification": "FEASIBLE",
+      "correctedBestClassification": "FEASIBLE",
+      "expectedFeasibility": "FEASIBLE"
+    },
+    {
+      "caseId": "C37",
+      "recordedStages": [
+        "B",
+        "C"
+      ],
+      "reusedHashes": {
+        "B": "cf4b3e137fc0c78a152a48ecc3d18b6f2895e2c3c4be409dc1babf314d36e9f8",
+        "C": "6c33163ac203bd8dae60b7dd54d87b0e58912cc44e19ac47314bbe6d1c619fc2"
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C37.json",
+      "historicalBestClassification": "NO_VERIFIED_PLAN",
+      "correctedBestClassification": "SEARCH_FAILED",
+      "expectedFeasibility": "INFEASIBLE"
+    },
+    {
+      "caseId": "C41",
+      "recordedStages": [
+        "B",
+        "C"
+      ],
+      "reusedHashes": {
+        "B": "8c0c96db18be45d37dfd9b47a85ff4ffe2613eb46b76b4a0ca6a2e1513a3e12b",
+        "C": "af04d1fce2f26794a7886480734073f659b6727b61a3f8261b6f4b931f72d860"
+      },
+      "sourceCase": "research-output\\task37\\pilot-v1\\cases\\C41.json",
+      "historicalBestClassification": "FEASIBLE",
+      "correctedBestClassification": "FEASIBLE",
+      "expectedFeasibility": "FEASIBLE"
+    }
+  ],
+  "reusedAttempts": 19,
+  "newInference": 0,
+  "historicalBestMatches": 7,
+  "correctedBestMatches": 9
+}

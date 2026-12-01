@@ -1,0 +1,252 @@
+{
+  "caseId": "C30",
+  "context": {
+    "asOf": "2026-11-21",
+    "deadline": "2026-11-28",
+    "steps": [
+      {
+        "stepId": "S1",
+        "schedule": {
+          "type": "none"
+        },
+        "scheduleStatus": "ambiguous",
+        "lifecycle": null,
+        "durationMinutes": null
+      }
+    ],
+    "occurrences": [],
+    "constraints": {
+      "dailyWorkloadLimitMinutes": 60,
+      "availability": {
+        "unavailableWeekdays": [],
+        "unavailableDates": [],
+        "workload": {
+          "status": "UNRESTRICTED"
+        }
+      }
+    },
+    "required": [],
+    "candidateDates": null
+  },
+  "independent": {
+    "assignments": null,
+    "returnedAssignments": [],
+    "verdict": null,
+    "violationCodes": [],
+    "notEvaluated": [],
+    "parseErrors": [],
+    "feasibilityClaim": "NOT_EVALUABLE",
+    "classification": "NOT_EVALUABLE",
+    "deterministicPrecheck": false,
+    "rawCoverage": {
+      "covered": 0,
+      "required": 0
+    },
+    "verifiedCoverage": {
+      "covered": 0,
+      "required": 0
+    },
+    "reason": "insufficient_information",
+    "quality": null,
+    "latencyMs": 915.4373999999953,
+    "modelLatencyMs": 915.136400000003,
+    "verificationLatencyMs": 0,
+    "apiCalls": 1,
+    "inputTokens": 366,
+    "outputTokens": 14
+  },
+  "hybrid": {
+    "caseId": "C30",
+    "promptVersion": "tdk-hybrid-v1",
+    "model": "gpt-4o-mini-2024-07-18",
+    "provider": "openai",
+    "outcome": "INSUFFICIENT_INFORMATION",
+    "selectionReason": "no_eligible_candidate",
+    "proof": null,
+    "ruleOutcome": "INSUFFICIENT_INFORMATION",
+    "ruleReasons": [
+      "ambiguous_schedule"
+    ],
+    "ruleSearchNodes": 0,
+    "candidates": {
+      "A": {
+        "source": "A",
+        "status": "no_candidate",
+        "reason": "INSUFFICIENT_INFORMATION",
+        "assignments": null,
+        "verdict": null,
+        "violationCodes": [],
+        "notEvaluated": [],
+        "rawCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "quality": null,
+        "feasibilityClaim": null,
+        "latencyMs": 0.19200000000273576,
+        "apiCalls": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      },
+      "B": {
+        "source": "B",
+        "status": "no_candidate",
+        "reason": "insufficient_information",
+        "assignments": null,
+        "verdict": null,
+        "violationCodes": [],
+        "notEvaluated": [],
+        "rawCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "quality": null,
+        "feasibilityClaim": "NOT_EVALUABLE",
+        "latencyMs": 3.6438000000052853,
+        "apiCalls": 1,
+        "inputTokens": 366,
+        "outputTokens": 14
+      },
+      "C": {
+        "source": "C",
+        "status": "skipped",
+        "reason": "no_original_candidate",
+        "assignments": null,
+        "verdict": null,
+        "violationCodes": [],
+        "notEvaluated": [],
+        "rawCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 0
+        },
+        "quality": null,
+        "feasibilityClaim": null,
+        "latencyMs": 0,
+        "apiCalls": 0,
+        "inputTokens": null,
+        "outputTokens": null
+      }
+    },
+    "bestVerifiedOriginal": null,
+    "selectedVerified": null,
+    "provisional": null,
+    "latencyMs": 4.321400000000722,
+    "apiCalls": 1,
+    "inputTokens": 366,
+    "outputTokens": 14
+  },
+  "hashes": {
+    "B": "9ce351277c8cf1b2db7a45d12835e25b04e9b5a1b0e0b212ac8cc0aadb2276b3",
+    "C": null
+  },
+  "reusedB": true,
+  "traces": [
+    {
+      "name": "get_recovery_context",
+      "args": {
+        "caseId": "C30"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "asOf": "2026-11-21",
+          "deadline": "2026-11-28",
+          "steps": [
+            {
+              "stepId": "S1",
+              "schedule": {
+                "type": "none"
+              },
+              "scheduleStatus": "ambiguous",
+              "lifecycle": null,
+              "durationMinutes": null
+            }
+          ],
+          "occurrences": [],
+          "constraints": {
+            "dailyWorkloadLimitMinutes": 60,
+            "availability": {
+              "unavailableWeekdays": [],
+              "unavailableDates": [],
+              "workload": {
+                "status": "UNRESTRICTED"
+              }
+            }
+          },
+          "required": [],
+          "candidateDates": null
+        }
+      }
+    },
+    {
+      "name": "get_recovery_context",
+      "args": {
+        "caseId": "C30"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "asOf": "2026-11-21",
+          "deadline": "2026-11-28",
+          "steps": [
+            {
+              "stepId": "S1",
+              "schedule": {
+                "type": "none"
+              },
+              "scheduleStatus": "ambiguous",
+              "lifecycle": null,
+              "durationMinutes": null
+            }
+          ],
+          "occurrences": [],
+          "constraints": {
+            "dailyWorkloadLimitMinutes": 60,
+            "availability": {
+              "unavailableWeekdays": [],
+              "unavailableDates": [],
+              "workload": {
+                "status": "UNRESTRICTED"
+              }
+            }
+          },
+          "required": [],
+          "candidateDates": null
+        }
+      }
+    },
+    {
+      "name": "generate_rule_recovery_plan",
+      "args": {
+        "caseId": "C30"
+      },
+      "result": {
+        "ok": true,
+        "data": {
+          "outcome": "INSUFFICIENT_INFORMATION",
+          "reasons": [
+            "ambiguous_schedule"
+          ],
+          "searchNodes": 0,
+          "searchNodeLimit": 256,
+          "assignments": null,
+          "candidate": null,
+          "verification": null
+        }
+      }
+    }
+  ],
+  "completedAt": "2026-11-30T22:00:41.736Z"
+}

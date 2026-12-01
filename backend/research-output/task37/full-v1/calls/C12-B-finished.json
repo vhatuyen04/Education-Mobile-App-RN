@@ -1,0 +1,14 @@
+{
+  "httpStatus": 200,
+  "reportedModel": "gpt-4o-mini-2024-07-18",
+  "cachedInputTokens": 0,
+  "requestHash": "d05163278f0fbcf88537141e3438a916e450d5a3a4c07017e15a3f437b1ec1cf",
+  "elapsedMs": 1014.7322000000022,
+  "completion": {
+    "text": "{\"feasibility\":\"NOT_EVALUABLE\",\"assignments\":[]}",
+    "inputTokens": 342,
+    "outputTokens": 14,
+    "estimatedCostUsd": null
+  },
+  "error": null
+}

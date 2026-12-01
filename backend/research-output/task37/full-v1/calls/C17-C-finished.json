@@ -1,0 +1,14 @@
+{
+  "httpStatus": 200,
+  "reportedModel": "gpt-4o-mini-2024-07-18",
+  "cachedInputTokens": 0,
+  "requestHash": "c68ee57c73e7c44a180256c5580170ceea3bfc5d4bb5ff909cf750701c23dc0a",
+  "elapsedMs": 1353.5892999999996,
+  "completion": {
+    "text": "{\"feasibility\":\"FEASIBLE\",\"assignments\":[{\"itemId\":\"R1\",\"recoveryDate\":\"2026-11-21\"},{\"itemId\":\"R2\",\"recoveryDate\":\"2026-11-22\"}]}",
+    "inputTokens": 1141,
+    "outputTokens": 48,
+    "estimatedCostUsd": null
+  },
+  "error": null
+}

@@ -57,7 +57,7 @@ test('HTTP completion, progress, and the full step list survive a server restart
     const base = started.base;
     const created = await api(base, token, 'POST', '/auth/goals', {
       title: 'Completion integrity',
-      dueAt: `${today}T00:00:00.000Z`,
+      dueAt: `${tomorrow}T00:00:00.000Z`,
     });
     assert.equal(created.status, 201);
     const goalId = created.payload.goal?.id ?? '';
@@ -71,6 +71,9 @@ test('HTTP completion, progress, and the full step list survive a server restart
       repeatDay: (weekday + 1) % 7,
     });
     assert.equal(weekly.status, 201);
+    // Creation needs a future weekly occurrence. The progress assertions below use a same-day deadline.
+    const shortened = await api(base, token, 'PUT', '/auth/goals/' + goalId, { dueAt: today + 'T00:00:00.000Z' });
+    assert.equal(shortened.status, 200);
 
     const done = await api(base, token, 'POST', `/auth/goals/${goalId}/steps/${stepId}/completion`, {
       date: `${today}T00:00:00.000Z`,

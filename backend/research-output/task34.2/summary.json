@@ -1,0 +1,729 @@
+{
+  "version": "task34.2",
+  "recordedAt": "2026-11-30T20:50:13.169Z",
+  "sourceCommit": "6f1791d3b17ce17a76a0eca00e4408f67953ea27",
+  "searchNodeLimit": 256,
+  "modelCalls": 0,
+  "runs": [
+    {
+      "name": "phase3e-rule-v3",
+      "originalRecordedAt": "2026-11-28T03:28:43.399Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-rule-v3.results.jsonl",
+        "responsesFile": null,
+        "summaryFile": "research-output\\phase3e\\phase3e-rule-v3.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 30,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 13,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "notRun": 17,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 22,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 30,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 13,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "notRun": 17,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 22,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": []
+    },
+    {
+      "name": "phase3e-llm-gpt-4.1",
+      "model": "gpt-4.1",
+      "promptVersion": "tdk-recovery-prompt-v7",
+      "originalRecordedAt": "2026-11-28T04:39:06.786Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-llm-gpt-4.1.results.jsonl",
+        "responsesFile": "research-output\\phase3e\\phase3e-llm-gpt-4.1.responses.jsonl",
+        "summaryFile": "research-output\\phase3e\\phase3e-llm-gpt-4.1.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 25,
+        "scenarios": 30,
+        "labelled": 29,
+        "verifier": {
+          "PASS": 7,
+          "FAIL": 11,
+          "UNKNOWN": 1,
+          "notRun": 11,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 7,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 25,
+        "scenarios": 30,
+        "labelled": 29,
+        "verifier": {
+          "PASS": 7,
+          "FAIL": 11,
+          "UNKNOWN": 1,
+          "notRun": 10,
+          "unavailable": 1
+        },
+        "verifiedCoverage": {
+          "covered": 7,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": [
+        {
+          "scenarioId": "unspecified-availability",
+          "changed": [
+            "replayAvailability"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "phase3e-llm-gpt-5.4",
+      "model": "gpt-5.4",
+      "promptVersion": "tdk-recovery-prompt-v7",
+      "originalRecordedAt": "2026-11-28T04:44:59.906Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-llm-gpt-5.4.results.jsonl",
+        "responsesFile": "research-output\\phase3e\\phase3e-llm-gpt-5.4.responses.jsonl",
+        "summaryFile": "research-output\\phase3e\\phase3e-llm-gpt-5.4.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 26,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 11,
+          "FAIL": 6,
+          "UNKNOWN": 3,
+          "notRun": 10,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 18,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 26,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 11,
+          "FAIL": 6,
+          "UNKNOWN": 3,
+          "notRun": 10,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 18,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": []
+    },
+    {
+      "name": "phase3e-llm-v1",
+      "model": "gpt-4o-mini",
+      "promptVersion": "tdk-recovery-prompt-v4",
+      "originalRecordedAt": "2026-11-28T03:52:06.263Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-llm-v1.results.jsonl",
+        "responsesFile": "research-output\\phase3e\\phase3e-llm-v1.responses.jsonl",
+        "summaryFile": "research-output\\phase3e\\phase3e-llm-v1.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 15,
+        "scenarios": 30,
+        "labelled": 29,
+        "verifier": {
+          "PASS": 0,
+          "FAIL": 26,
+          "UNKNOWN": 3,
+          "notRun": 1,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 15,
+        "scenarios": 30,
+        "labelled": 29,
+        "verifier": {
+          "PASS": 0,
+          "FAIL": 26,
+          "UNKNOWN": 3,
+          "notRun": 1,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": []
+    },
+    {
+      "name": "phase3e-llm-v2",
+      "model": "gpt-4o-mini",
+      "promptVersion": "tdk-recovery-prompt-v5",
+      "originalRecordedAt": "2026-11-28T04:07:09.027Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-llm-v2.results.jsonl",
+        "responsesFile": "research-output\\phase3e\\phase3e-llm-v2.responses.jsonl",
+        "summaryFile": "research-output\\phase3e\\phase3e-llm-v2.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 23,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 0,
+          "FAIL": 26,
+          "UNKNOWN": 3,
+          "notRun": 1,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 23,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 0,
+          "FAIL": 26,
+          "UNKNOWN": 3,
+          "notRun": 1,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 0,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": []
+    },
+    {
+      "name": "phase3e-llm-v3",
+      "model": "gpt-4o-mini",
+      "promptVersion": "tdk-recovery-prompt-v6",
+      "originalRecordedAt": "2026-11-28T04:19:20.317Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-llm-v3.results.jsonl",
+        "responsesFile": "research-output\\phase3e\\phase3e-llm-v3.responses.jsonl",
+        "summaryFile": "research-output\\phase3e\\phase3e-llm-v3.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 23,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 7,
+          "FAIL": 19,
+          "UNKNOWN": 3,
+          "notRun": 1,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 10,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 23,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 7,
+          "FAIL": 19,
+          "UNKNOWN": 3,
+          "notRun": 1,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 10,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": []
+    },
+    {
+      "name": "phase3e-llm-v4",
+      "model": "gpt-4o-mini",
+      "promptVersion": "tdk-recovery-prompt-v7",
+      "originalRecordedAt": "2026-11-28T04:28:37.277Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-llm-v4.results.jsonl",
+        "responsesFile": "research-output\\phase3e\\phase3e-llm-v4.responses.jsonl",
+        "summaryFile": "research-output\\phase3e\\phase3e-llm-v4.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 22,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 11,
+          "FAIL": 7,
+          "UNKNOWN": 2,
+          "notRun": 10,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 15,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 22,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 11,
+          "FAIL": 7,
+          "UNKNOWN": 2,
+          "notRun": 10,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 15,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": [
+        {
+          "scenarioId": "mixed-schedules-mixed-durations",
+          "changed": [
+            "notEvaluated"
+          ]
+        },
+        {
+          "scenarioId": "partial-step-duration",
+          "changed": [
+            "notEvaluated"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "phase3e-llm-v8-gpt-4.1",
+      "model": "gpt-4.1",
+      "promptVersion": "tdk-recovery-prompt-v8",
+      "originalRecordedAt": "2026-11-28T04:53:50.023Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-llm-v8-gpt-4.1.results.jsonl",
+        "responsesFile": "research-output\\phase3e\\phase3e-llm-v8-gpt-4.1.responses.jsonl",
+        "summaryFile": "research-output\\phase3e\\phase3e-llm-v8-gpt-4.1.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 24,
+        "scenarios": 30,
+        "labelled": 28,
+        "verifier": {
+          "PASS": 7,
+          "FAIL": 10,
+          "UNKNOWN": 0,
+          "notRun": 13,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 7,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 24,
+        "scenarios": 30,
+        "labelled": 28,
+        "verifier": {
+          "PASS": 7,
+          "FAIL": 10,
+          "UNKNOWN": 0,
+          "notRun": 11,
+          "unavailable": 2
+        },
+        "verifiedCoverage": {
+          "covered": 7,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": [
+        {
+          "scenarioId": "duration-exceeds-limit",
+          "changed": [
+            "replayAvailability"
+          ]
+        },
+        {
+          "scenarioId": "missing-workload-limit",
+          "changed": [
+            "replayAvailability"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "phase3e-llm-v8-gpt-4o-mini",
+      "model": "gpt-4o-mini",
+      "promptVersion": "tdk-recovery-prompt-v8",
+      "originalRecordedAt": "2026-11-28T04:53:17.339Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-llm-v8-gpt-4o-mini.results.jsonl",
+        "responsesFile": "research-output\\phase3e\\phase3e-llm-v8-gpt-4o-mini.responses.jsonl",
+        "summaryFile": "research-output\\phase3e\\phase3e-llm-v8-gpt-4o-mini.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 21,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 12,
+          "FAIL": 7,
+          "UNKNOWN": 3,
+          "notRun": 8,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 17,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 21,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 12,
+          "FAIL": 7,
+          "UNKNOWN": 3,
+          "notRun": 8,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 17,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": [
+        {
+          "scenarioId": "mixed-schedules-mixed-durations",
+          "changed": [
+            "notEvaluated"
+          ]
+        },
+        {
+          "scenarioId": "partial-step-duration",
+          "changed": [
+            "notEvaluated"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "phase3e-llm-v8-gpt-5.4",
+      "model": "gpt-5.4",
+      "promptVersion": "tdk-recovery-prompt-v8",
+      "originalRecordedAt": "2026-11-28T04:54:14.660Z",
+      "inputs": {
+        "dataset": "research-output\\phase3e\\phase3e-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3e\\phase3e-llm-v8-gpt-5.4.results.jsonl",
+        "responsesFile": "research-output\\phase3e\\phase3e-llm-v8-gpt-5.4.responses.jsonl",
+        "summaryFile": "research-output\\phase3e\\phase3e-llm-v8-gpt-5.4.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 17,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 3,
+          "FAIL": 0,
+          "UNKNOWN": 2,
+          "notRun": 25,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 3,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 17,
+        "scenarios": 30,
+        "labelled": 30,
+        "verifier": {
+          "PASS": 3,
+          "FAIL": 0,
+          "UNKNOWN": 2,
+          "notRun": 25,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 3,
+          "required": 43,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": []
+    },
+    {
+      "name": "phase3f-rule-v3",
+      "originalRecordedAt": "2026-11-28T05:07:03.033Z",
+      "inputs": {
+        "dataset": "research-output\\phase3f\\phase3f-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3f\\phase3f-rule-v3.results.jsonl",
+        "responsesFile": null,
+        "summaryFile": "research-output\\phase3f\\phase3f-rule-v3.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 10,
+        "scenarios": 12,
+        "labelled": 12,
+        "verifier": {
+          "PASS": 8,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "notRun": 4,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 202,
+          "required": 308,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 10,
+        "scenarios": 12,
+        "labelled": 12,
+        "verifier": {
+          "PASS": 8,
+          "FAIL": 0,
+          "UNKNOWN": 0,
+          "notRun": 4,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 202,
+          "required": 308,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": []
+    },
+    {
+      "name": "phase3f-llm-v7-gpt-5.4",
+      "model": "gpt-5.4",
+      "promptVersion": "tdk-recovery-prompt-v7",
+      "originalRecordedAt": "2026-11-28T05:14:08.060Z",
+      "inputs": {
+        "dataset": "research-output\\phase3f\\phase3f-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3f\\phase3f-llm-v7-gpt-5.4.results.jsonl",
+        "responsesFile": "research-output\\phase3f\\phase3f-llm-v7-gpt-5.4.responses.jsonl",
+        "summaryFile": "research-output\\phase3f\\phase3f-llm-v7-gpt-5.4.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 11,
+        "scenarios": 12,
+        "labelled": 12,
+        "verifier": {
+          "PASS": 8,
+          "FAIL": 4,
+          "UNKNOWN": 0,
+          "notRun": 0,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 202,
+          "required": 308,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 11,
+        "scenarios": 12,
+        "labelled": 12,
+        "verifier": {
+          "PASS": 8,
+          "FAIL": 4,
+          "UNKNOWN": 0,
+          "notRun": 0,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 202,
+          "required": 308,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": []
+    },
+    {
+      "name": "phase3f-llm-v8-gpt-4o-mini",
+      "model": "gpt-4o-mini",
+      "promptVersion": "tdk-recovery-prompt-v8",
+      "originalRecordedAt": "2026-11-28T05:12:48.489Z",
+      "inputs": {
+        "dataset": "research-output\\phase3f\\phase3f-scenarios.tasks.json",
+        "resultsFile": "research-output\\phase3f\\phase3f-llm-v8-gpt-4o-mini.results.jsonl",
+        "responsesFile": "research-output\\phase3f\\phase3f-llm-v8-gpt-4o-mini.responses.jsonl",
+        "summaryFile": "research-output\\phase3f\\phase3f-llm-v8-gpt-4o-mini.summary.json"
+      },
+      "before": {
+        "feasibilityMatches": 7,
+        "scenarios": 12,
+        "labelled": 12,
+        "verifier": {
+          "PASS": 1,
+          "FAIL": 10,
+          "UNKNOWN": 0,
+          "notRun": 1,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 4,
+          "required": 308,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "after": {
+        "feasibilityMatches": 7,
+        "scenarios": 12,
+        "labelled": 12,
+        "verifier": {
+          "PASS": 1,
+          "FAIL": 10,
+          "UNKNOWN": 0,
+          "notRun": 1,
+          "unavailable": 0
+        },
+        "verifiedCoverage": {
+          "covered": 4,
+          "required": 308,
+          "unverifiableItems": 0,
+          "exact": true
+        }
+      },
+      "changes": []
+    }
+  ],
+  "inputSha256": {
+    "research-output\\phase3e\\phase3e-scenarios.tasks.json": "728cb1804d217d39e18ea2539fdce414390a4cb72196ec277b68a39ba04c98a2",
+    "research-output\\phase3e\\phase3e-rule-v3.results.jsonl": "74e50ef0f3e1ffe6c2052db7f69cf0b0a8db18383bb368cb404158590b3524f4",
+    "research-output\\phase3e\\phase3e-rule-v3.summary.json": "4e7236c859fc20e9b611b8d07f43a3f5fb92c159668a56f687e6930272ce11e7",
+    "research-output\\phase3e\\phase3e-llm-gpt-4.1.results.jsonl": "6ca279ba484b7b58430c678565046e653f133d71c695a403489daf3b04eabe0f",
+    "research-output\\phase3e\\phase3e-llm-gpt-4.1.summary.json": "d17b41dd1efc997a8f54897e21ebb84950cd84fb50d6cf767febaa0cb934dc5e",
+    "research-output\\phase3e\\phase3e-llm-gpt-4.1.responses.jsonl": "7a01b48a3d240a10b29241b56a5bfe1128da09576cf81b0f0a7e1e67e0c7373d",
+    "research-output\\phase3e\\phase3e-llm-gpt-5.4.results.jsonl": "847358bf4123720eb2dc626897d42ac6e64c3e303fcf33da59ae97da4c92c4d8",
+    "research-output\\phase3e\\phase3e-llm-gpt-5.4.summary.json": "571c5e25fe836339fbe35947e2034691179a2adfeeaa335768a48beaab733200",
+    "research-output\\phase3e\\phase3e-llm-gpt-5.4.responses.jsonl": "e8d308b2cf46c36f92e2d43ea752b665b490e4f0feb2355d1646d1f77d29262c",
+    "research-output\\phase3e\\phase3e-llm-v1.results.jsonl": "dadb8f084c86d872950efb1405cb99bc2d1cf90a3ae4d6f7f8eb1a8f47bd6f6d",
+    "research-output\\phase3e\\phase3e-llm-v1.summary.json": "925c1bb4c11e5a681b4866ba332776ca4e730fd7291111c36220f70fad6ebce6",
+    "research-output\\phase3e\\phase3e-llm-v1.responses.jsonl": "23f0a8ef3a01745134168a1a46619bb52e4baadaefa8877662c08bf7cda50f7a",
+    "research-output\\phase3e\\phase3e-llm-v2.results.jsonl": "7180e43bbbeade711cc9bf1c8284044c5fbdb95d6ab7a08a4c05fa467240e528",
+    "research-output\\phase3e\\phase3e-llm-v2.summary.json": "d3a6758bfd480302f9f2fcc983131071800c92807a57e3dcf95b71ce31a3754e",
+    "research-output\\phase3e\\phase3e-llm-v2.responses.jsonl": "065a6dc648dee65a6feb7795e228b1f12dcf3b15050eda43805e06b00d7d4818",
+    "research-output\\phase3e\\phase3e-llm-v3.results.jsonl": "ccc25a114f34d286a32286266020731be0e237ef587b69077a254d7bdb605824",
+    "research-output\\phase3e\\phase3e-llm-v3.summary.json": "0b2952e9d828ad85850eac5f228e82f05069e8b50a4a811987356812b299a1cb",
+    "research-output\\phase3e\\phase3e-llm-v3.responses.jsonl": "76de21cc7834b12e48f42630144b087ee1653017b420939b209da4508cfd88a2",
+    "research-output\\phase3e\\phase3e-llm-v4.results.jsonl": "5aaf0628da9d6e0f346a934e402148d7b3270a45fa0d75773e0d1e07c9922598",
+    "research-output\\phase3e\\phase3e-llm-v4.summary.json": "9a30c346dcf93807bdfa18b4c359552107a94c5fe6d15fc11d8b9e521c52096b",
+    "research-output\\phase3e\\phase3e-llm-v4.responses.jsonl": "e5698206abe16306499d8f9224327e4841d2a233d99fa8d45b784083ed35781e",
+    "research-output\\phase3e\\phase3e-llm-v8-gpt-4.1.results.jsonl": "9521a01152177b51097b1bfa38b98782e30e095c2670c0231ec7c6b55e34bbbd",
+    "research-output\\phase3e\\phase3e-llm-v8-gpt-4.1.summary.json": "2f4becd90133c5b10a5fab3af076b961f4c4f13d5e7dc06e59ddcd095e2af2e2",
+    "research-output\\phase3e\\phase3e-llm-v8-gpt-4.1.responses.jsonl": "ef5ca20bcc623ab3c2696dab70495938cd40be04a0411bdea5a22117444407c3",
+    "research-output\\phase3e\\phase3e-llm-v8-gpt-4o-mini.results.jsonl": "8022f8e946115bb595af494124f3bb25515045356780bbb6ccf1ea3adaed4ca1",
+    "research-output\\phase3e\\phase3e-llm-v8-gpt-4o-mini.summary.json": "680234a3b1afe4ef5a56d2b1e94537bcd9519063d0158742679143dd93739129",
+    "research-output\\phase3e\\phase3e-llm-v8-gpt-4o-mini.responses.jsonl": "d4350003b012247b46b9dce78b85b48beb6e1bff1027a0e39a9ee37de39dac46",
+    "research-output\\phase3e\\phase3e-llm-v8-gpt-5.4.results.jsonl": "d6c3a61de4098f9e0ce1a57a3f87e81d4fb84e9cf0af6f1edf4894fa53c1f28c",
+    "research-output\\phase3e\\phase3e-llm-v8-gpt-5.4.summary.json": "f82d868abd0bf161f26c6c3f386cedf2cc4b219af81216ab6ff8cb8b61de965f",
+    "research-output\\phase3e\\phase3e-llm-v8-gpt-5.4.responses.jsonl": "d08244791791d187d23682fe0fd1e4c658dca4fb91f39664e3f063425fd55d6c",
+    "research-output\\phase3f\\phase3f-scenarios.tasks.json": "2f43345a82aa0fcdd0cebc59b08b62028d4dc5cd5f2cee48710ee50670aee4dc",
+    "research-output\\phase3f\\phase3f-rule-v3.results.jsonl": "ba4836304efbe3e67c7f1b711cf2f176e0447ea7d5693dccd0ec323800b139dd",
+    "research-output\\phase3f\\phase3f-rule-v3.summary.json": "539bad8dc3d7e3a64a98f2de0e98fdb81a829000570ad1ffe409f76e59e99e00",
+    "research-output\\phase3f\\phase3f-llm-v7-gpt-5.4.results.jsonl": "b3308513005a29b151e3821e8c7f39186a783a1c4c123981fb32e167e0cb65e6",
+    "research-output\\phase3f\\phase3f-llm-v7-gpt-5.4.summary.json": "ed7c0f86a7e9cf245510ebf690a05e2e98344912e5cd2a7ced246c53a37e55d5",
+    "research-output\\phase3f\\phase3f-llm-v7-gpt-5.4.responses.jsonl": "467d4e3e302dd4fe7a2d305f6e13f91208d1605025923220fc34a6e9cdc0729d",
+    "research-output\\phase3f\\phase3f-llm-v8-gpt-4o-mini.results.jsonl": "62fc1f926abd5454ed011cb73c558d93da138d51a2502e3aa999ecf5d2a5a9e9",
+    "research-output\\phase3f\\phase3f-llm-v8-gpt-4o-mini.summary.json": "51cbebbe7c00307d3c8ec66e30303e39c85da087d81b5a09ebacb447e6b761bd",
+    "research-output\\phase3f\\phase3f-llm-v8-gpt-4o-mini.responses.jsonl": "18da14292b1fad438d206f521a3c0aaf89bc3883a576cacf891e53fd5d93ca66"
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
@@ -7,6 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { Screen } from '../components/Screen';
 import { Card } from '../components/Card';
+import { RecoveryPlansModal } from '../components/RecoveryPlansModal';
 import { colors } from '../theme/colors';
 import { Pill } from '../components/Pill';
 import { Badge } from '../components/Badge';
@@ -25,7 +26,7 @@ import { SchedulePickerModal } from '../components/SchedulePickerModal';
 import { legacyScheduleNote, parseScheduleShortText, scheduleDraftError, scheduleToShortText, stepDateAfterGoalError, stepOutsideActiveRangeError, storedScheduleError } from '../utils/stepSchedule';
 import { compactScheduleLabel, scheduleRange } from '../utils/schedulePicker';
 import { civilLabel, deadlineError, deadlineRetryMessage, utcMidnightIsoFromCivilText } from '../utils/recurrence';
-import { DELETE_STEP_MESSAGE, readDurationMinutes, schedulePhrase } from '../utils/stepLifecycle';
+import { DELETE_STEP_MESSAGE, formatStepDate, readDurationMinutes, schedulePhrase } from '../utils/stepLifecycle';
 import { autoScheduleRemindersForSignedInUser } from '../notifications/scheduler';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
@@ -61,6 +62,7 @@ type UiStep = {
   preserveStoredSchedule: boolean;
   durationText: string;
   archivedAt: string | null;
+  recoveryMoves?: authApi.RecoveryDates[];
 };
 
 export function GoalDetailScreen() {
@@ -91,6 +93,9 @@ export function GoalDetailScreen() {
   const [isSmartGoal, setIsSmartGoal] = useState(false);
   const [failedReason, setFailedReason] = useState<FailedReason | null>(null);
 
+  const [recoveryOpen, setRecoveryOpen] = useState(false);
+  const [recoveryEntry, setRecoveryEntry] = useState<{ goalId: string; token: string; context: authApi.RecoveryContext } | null>(null);
+  const recoveryLoad = useRef(0);
   const [deadlineModalOpen, setDeadlineModalOpen] = useState(false);
   const [deadlineDraft, setDeadlineDraft] = useState('');
 
@@ -104,16 +109,26 @@ export function GoalDetailScreen() {
     return `goal_complete_confirmed_v1_${id || 'new'}`;
   }, [goalId]);
 
+  const recoveryContext = recoveryEntry && recoveryEntry.goalId === goalId && recoveryEntry.token === state.accessToken &&
+    !completed && !failedReason ? recoveryEntry.context : null;
+  const recoveryCalendar = recoveryContext && (recoveryContext.eligible.length || recoveryContext.moves.length)
+    ? recoveryContext.snapshot : null;
+
   const deadlineLabel = useMemo(() => {
+    if (recoveryCalendar && recoveryCalendar.goal.deadline) return formatStepDate(recoveryCalendar.goal.deadline, recoveryCalendar.asOf);
     if (!dueAt) return 'None';
     const d = new Date(dueAt);
     if (!Number.isFinite(d.getTime())) return 'None';
     return d.toLocaleDateString();
-  }, [dueAt]);
+  }, [dueAt, recoveryCalendar]);
 
   const statusLabel = useMemo(() => {
     if (completed) return { label: 'Completed', reason: null as string | null };
     const isExpired = (() => {
+      if (recoveryCalendar) {
+        const { asOf, goal } = recoveryCalendar;
+        return !!goal.deadline && goal.deadline < asOf;
+      }
       if (!dueAt) return false;
       const t = new Date(dueAt).getTime();
       return Number.isFinite(t) && t > 0 && t < Date.now();
@@ -127,11 +142,13 @@ export function GoalDetailScreen() {
       };
     }
     return { label: 'Active', reason: null as string | null };
-  }, [completed, dueAt, failedReason]);
+  }, [completed, dueAt, failedReason, recoveryCalendar]);
 
   const stepCount = useMemo(() => steps.filter(s => s.text.trim()).length, [steps]);
 
   const refresh = useCallback(async () => {
+    const request = ++recoveryLoad.current;
+    setRecoveryEntry(null);
     if (!goalId) return;
     const token = state.accessToken;
     if (!token) return;
@@ -192,8 +209,13 @@ export function GoalDetailScreen() {
         preserveStoredSchedule: !!legacyScheduleNote(s),
         durationText: s.durationMinutes ? String(s.durationMinutes) : '',
         archivedAt: s.archivedAt ?? null,
+        recoveryMoves: s.recoveryMoves,
       }));
       setSteps(uiSteps);
+      if (!resp.goal.completed && !fr && !serverFailedReason && uiSteps.some(step => !step.archivedAt)) {
+        const context = await authApi.getRecoveryContext(token, goalId).catch(() => null);
+        if (context && request === recoveryLoad.current) setRecoveryEntry({ goalId, token, context });
+      }
     } catch (e: any) {
       toast(String(e?.message ?? 'Failed to load'));
     }
@@ -202,6 +224,7 @@ export function GoalDetailScreen() {
   useFocusEffect(
     useCallback(() => {
       void refresh();
+      return () => { recoveryLoad.current++; };
     }, [refresh])
   );
 
@@ -415,6 +438,10 @@ export function GoalDetailScreen() {
     try {
       await authApi.deleteGoalStep(token, { goalId, stepId: step.serverId });
       setSteps(prev => prev.map(item => (item.id === step.id ? { ...item, archivedAt: new Date().toISOString() } : item)));
+      setRecoveryEntry(null);
+      const request = ++recoveryLoad.current;
+      const context = await authApi.getRecoveryContext(token, goalId).catch(() => null);
+      if (context && request === recoveryLoad.current) setRecoveryEntry({ goalId, token, context });
       toast('Step archived');
     } catch (error: any) {
       toast(String(error?.message ?? 'Could not delete the step'));
@@ -594,6 +621,11 @@ export function GoalDetailScreen() {
                         {s.description ? <Text style={styles.meta}>{s.description}</Text> : null}
                         <Text style={styles.meta}>{schedulePhrase({ ...parseScheduleShortText(s.scheduleText), scheduleText: s.scheduleText })}</Text>
                         {shownDuration(s.durationText) ? <Text style={styles.meta}>{shownDuration(s.durationText)}</Text> : null}
+                        {s.recoveryMoves?.map(move => (
+                          <Text key={move.missedDate} style={styles.meta}>
+                            Recovery {formatStepDate(move.recoveryDate)} · missed {formatStepDate(move.missedDate)}
+                          </Text>
+                        ))}
                         {s.archivedAt ? <Text style={styles.meta}>History is read only</Text> : null}
                       </Pressable>
                     ) : (
@@ -626,11 +658,31 @@ export function GoalDetailScreen() {
             <View style={{ gap: 10 }}>
               <Button title={'+ Add step'} full onPress={addStep} />
               <Button title={'Save'} full onPress={save} />
+              {recoveryContext?.canPlan ? (
+                <Button title="Recover missed steps" full disabled={saving} onPress={() => setRecoveryOpen(true)} />
+              ) : null}
               {goalId ? <Button title={'Complete goal'} variant="primary" full onPress={finish} /> : null}
             </View>
           ) : null}
         </Card>
       </ScrollView>
+
+      {recoveryOpen && recoveryContext?.canPlan && goalId && state.accessToken ? (
+        <RecoveryPlansModal key={goalId} token={state.accessToken} goalId={goalId} initialContext={recoveryContext} onClose={context => {
+          setRecoveryOpen(false);
+          setRecoveryEntry({ goalId, token: state.accessToken!, context });
+        }}
+          onApplied={context => {
+            const { moves } = context;
+            setRecoveryEntry({ goalId, token: state.accessToken!, context });
+            setSteps(current => current.map(step => step.serverId
+              ? { ...step, recoveryMoves: moves.filter(move => move.stepId === step.serverId) }
+              : step));
+            setRecoveryOpen(false);
+            toast('Recovery schedule applied');
+            void autoScheduleRemindersForSignedInUser({ minIntervalMs: 0 });
+          }} />
+      ) : null}
 
       <Modal visible={stepConfirmOpen} transparent animationType="fade" onRequestClose={() => setStepConfirmOpen(false)}>
         <View style={styles.backdrop}>

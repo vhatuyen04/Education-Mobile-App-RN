@@ -14,6 +14,8 @@ import * as authApi from '../api/auth';
 import type { RootStackParamList } from '../navigation/types';
 import { eventOccurrences, eventScheduleSummary } from '../utils/eventOccurrences';
 
+type CalendarRecovery = authApi.RecoveryOccurrence & { goalId: string };
+
 type CalendarOccurrence = {
   key: string;
   definitionId: string;
@@ -64,7 +66,8 @@ export function CalendarScreen() {
     return new Date(d.getFullYear(), d.getMonth(), 1);
   });
   const [definitions, setDefinitions] = useState<authApi.EventItem[]>([]);
-  const [dayChoices, setDayChoices] = useState<CalendarOccurrence[] | null>(null);
+  const [recovery, setRecovery] = useState<CalendarRecovery[]>([]);
+  const [dayChoices, setDayChoices] = useState<{ events: CalendarOccurrence[]; recovery: CalendarRecovery[] } | null>(null);
   const [gridWidth, setGridWidth] = useState<number | null>(null);
   const lastAutoOpenedEventId = useRef<string | null>(null);
 
@@ -114,8 +117,18 @@ export function CalendarScreen() {
   const refresh = useCallback(async () => {
     const token = state.accessToken;
     if (!token) return;
+    const [events, goals] = await Promise.allSettled([
+      authApi.listEvents(token, { view: 'definitions' }),
+      authApi.listGoals(token, { includeFailed: true }),
+    ]);
+    if (goals.status === 'fulfilled') {
+      setRecovery(goals.value.goals.flatMap(goal => (goal.recoveryOccurrences ?? []).map(row => ({ ...row, goalId: goal.id }))));
+    } else {
+      toast('Failed to load recovery dates');
+    }
     try {
-      const resp = await authApi.listEvents(token, { view: 'definitions' });
+      if (events.status === 'rejected') throw events.reason;
+      const resp = events.value;
       const unique = new Map<string, authApi.EventItem>();
       for (const event of resp.events) unique.set(event.id, event);
       setDefinitions(Array.from(unique.values()));
@@ -168,12 +181,13 @@ export function CalendarScreen() {
       if (event.date === date) unique.set(event.definitionId, event);
     }
     const events = Array.from(unique.values());
-    if (events.length === 0) return;
-    if (events.length === 1) {
+    const moves = recovery.filter(row => row.recoveryDate === date);
+    if (events.length + moves.length === 0) return;
+    if (events.length === 1 && !moves.length) {
       openEvent(events[0].definitionId);
       return;
     }
-    setDayChoices(events);
+    setDayChoices({ events, recovery: moves });
   }
 
   return (
@@ -212,7 +226,7 @@ export function CalendarScreen() {
                 );
               }
               const date = `${year}-${pad2(monthIndex0 + 1)}-${pad2(cell.day)}`;
-              const count = calendarEvents.filter(event => event.date === date).length;
+              const count = calendarEvents.filter(event => event.date === date).length + recovery.filter(row => row.recoveryDate === date).length;
               const has = count > 0;
               const dotOpacity = 0.25 + Math.min(4, count) * 0.18;
               return (
@@ -248,20 +262,29 @@ export function CalendarScreen() {
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setDayChoices(null)} />
           <View style={styles.sheet}>
             <View style={styles.sheetHead}>
-              <Text style={styles.sheetTitle}>Events</Text>
+              <Text style={styles.sheetTitle}>{dayChoices?.recovery.length ? 'Day schedule' : 'Events'}</Text>
               <Pressable onPress={() => setDayChoices(null)} hitSlop={10}>
                 <Text style={styles.close}>✕</Text>
               </Pressable>
             </View>
-            <Text style={styles.mutedSmall}>Choose an event to edit or delete</Text>
+            {!dayChoices?.recovery.length ? <Text style={styles.mutedSmall}>Choose an event to edit or delete</Text> : null}
             <View style={styles.divider} />
             <ScrollView style={styles.choiceList}>
-              {(dayChoices ?? []).map(event => (
+              {dayChoices?.events.map(event => (
                 <Pressable key={event.definitionId} onPress={() => openEvent(event.definitionId)} style={styles.choiceRow}>
                   <Text style={styles.modalName}>{event.title}</Text>
                   <Text style={styles.modalMeta}>
                     {formatTimeRange(event.startAt, event.endAt)} · {event.summary}
                   </Text>
+                </Pressable>
+              ))}
+              {dayChoices?.recovery.map(row => (
+                <Pressable key={row.stepId + '@' + row.recoveryDate} style={styles.choiceRow} onPress={() => {
+                  setDayChoices(null);
+                  nav.navigate('StepDetail', { goalId: row.goalId, stepId: row.stepId, occurrenceDate: row.recoveryDate });
+                }}>
+                  <Text style={styles.modalName}>{row.text}</Text>
+                  <Text style={styles.modalMeta}>Recovery · moved from {row.missedDate}{row.done ? ' · Done' : ''}</Text>
                 </Pressable>
               ))}
             </ScrollView>

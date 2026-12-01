@@ -94,6 +94,12 @@ async function postJson<T>(path: string, body: unknown): Promise<T> {
   return data as T;
 }
 
+export class RequestError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
+
 async function authorized<T>(
   method: 'GET' | 'POST' | 'PUT' | 'DELETE',
   path: string,
@@ -126,7 +132,7 @@ async function authorized<T>(
       }
     }
     if (!res.ok) {
-      throw new Error(data?.error ?? `Request failed (${res.status})`);
+      throw new RequestError(data?.error ?? `Request failed (${res.status})`, res.status);
     }
     return data as T;
   });
@@ -230,6 +236,7 @@ export type GoalItem = {
   requirementSource?: 'USER' | 'AI' | null;
   rankField?: LeaderboardField | null;
   progressPct: number;
+  recoveryOccurrences?: RecoveryOccurrence[];
   dueAt: string | null;
   createdAt?: string | null;
   completed: boolean;
@@ -300,9 +307,13 @@ export type TodayStepItem = {
   repeatMonth: number | null;
   repeatDays?: number[] | null;
   doneToday: boolean;
+  recoveryToday?: boolean;
+  scheduledDate?: string;
 };
 
 export type DashboardResponse = {
+  recoveryAsOf?: string;
+  recoveryTimeZone?: string | null;
   score: number;
   xp: number;
   level: number;
@@ -682,6 +693,7 @@ export type GoalStepItem = {
   effectiveFrom?: string | null;
   effectiveUntil?: string | null;
   replacesStepId?: string | null;
+  recoveryMoves?: RecoveryDates[];
 };
 
 export type StepHistory = {
@@ -696,7 +708,72 @@ export type StepHistory = {
   effectiveEnd: string | null;
   occurrences: Array<{ date: string; status: 'DONE' | 'MISSED' | 'TODO' | 'FUTURE' }>;
   completionDates?: string[];
+  movedMisses?: Array<RecoveryDates & { originalStatus: 'MISSED' }>;
 };
+
+export type RecoveryDates = { missedDate: string; recoveryDate: string };
+export type RecoveryMove = RecoveryDates & { stepId: string };
+export type RecoveryOccurrence = RecoveryMove & { text: string; done: boolean; archived: boolean };
+export type RecoveryWorkload =
+  | { status: 'UNSPECIFIED' | 'UNRESTRICTED' }
+  | { status: 'LIMITED'; minutes: number };
+export type RecoveryLimits = {
+  availability: {
+    unavailableWeekdays: number[];
+    unavailableDates: string[];
+    workload: RecoveryWorkload;
+  } | null;
+  dailyWorkloadLimitMinutes?: number;
+  unrestrictedWorkload?: true;
+};
+export type RecoveryContext = {
+  canPlan: boolean;
+  snapshot: {
+    asOf: string;
+    goal: { deadline: string | null };
+    steps: Array<{ id: string; text: string; taskDurationMinutes: number | null }>;
+  };
+  eligible: Array<{ stepId: string; missedDate: string }>;
+  moves: RecoveryMove[];
+  scope: { missedWindowDays: number; olderMissesNotAssessed: boolean };
+};
+export type RecoveryCandidate = {
+  id: string;
+  source: 'A' | 'B' | 'C';
+  moves: RecoveryMove[];
+  quality: { minRemainingMinutes: number | null; deadlineBufferDays: number | null } | null;
+  verification: {
+    dateVerdict: 'PASS' | 'UNKNOWN' | 'FAIL';
+    violationCodes: string[];
+    notEvaluated: string[];
+    rawCoverage: { covered: number; required: number };
+    verifiedCoverage: { covered: number; required: number };
+  };
+};
+export type VerifiedRecoveryCandidate = RecoveryCandidate & { expiresAt: number; applyToken: string };
+export type RecoveryPlans = RecoveryContext & {
+  outcome: string;
+  candidates: VerifiedRecoveryCandidate[];
+  provisional: RecoveryCandidate[];
+  recommendedCandidateId: string | null;
+  diagnostics?: Array<{ notEvaluated: string[] }>;
+};
+
+function recoveryPath(goalId: string, action: 'context' | 'plans' | 'apply') {
+  return '/auth/goals/' + encodeURIComponent(goalId) + '/recovery/' + action;
+}
+
+export function getRecoveryContext(token: string, goalId: string) {
+  return getJsonAuth<RecoveryContext>(recoveryPath(goalId, 'context'), token);
+}
+
+export function generateRecoveryPlans(token: string, goalId: string, limits: RecoveryLimits) {
+  return postJsonAuth<RecoveryPlans>(recoveryPath(goalId, 'plans'), limits, token);
+}
+
+export function applyRecoveryPlan(token: string, goalId: string, applyToken: string) {
+  return postJsonAuth<{ moves: RecoveryMove[]; context: RecoveryContext }>(recoveryPath(goalId, 'apply'), { applyToken }, token);
+}
 
 function deviceTimeZone(): string {
   try {
