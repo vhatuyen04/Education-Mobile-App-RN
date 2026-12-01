@@ -65,7 +65,7 @@ type UiStep = {
   recoveryMoves?: authApi.RecoveryDates[];
 };
 
-const SHOW_RECOVERY_PLANNER = false; // Enable for TDK builds.
+const SHOW_RECOVERY_PLANNER = true; // Enable for TDK builds.
 
 export function GoalDetailScreen() {
   const nav = useNavigation<Nav>();
