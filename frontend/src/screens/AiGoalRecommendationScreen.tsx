@@ -174,10 +174,11 @@ export function AiGoalRecommendationScreen() {
       difficultyScore: score,
       pointsAwarded: points,
       xpAwarded: xp,
+      rankingMode: settings.rankingMode,
       suggestedDeadline: suggested,
       chosenDeadline: deadlineDraft.trim() || suggested,
     });
-  }, [deadlineDraft, rec]);
+  }, [deadlineDraft, rec, settings.rankingMode]);
   const shownRankingEligible = rec?.suggestion.rankingEligible === true;
 
   const load = useCallback(async () => {
@@ -300,6 +301,7 @@ export function AiGoalRecommendationScreen() {
         difficultyReason: (rec.suggestion as any).difficultyReason,
         pointsAwarded: (rec.suggestion as any).pointsAwarded,
         xpAwarded: (rec.suggestion as any).xpAwarded,
+        rankingMode: settings.rankingMode,
         suggestionToken: rec.suggestion.suggestionToken,
       });
 
@@ -367,9 +369,9 @@ export function AiGoalRecommendationScreen() {
           <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
             <Pill>Field: {rec.suggestion.field}</Pill>
             <Pill>Deadline: {deadlineDraft.trim() || rec.suggestion.deadline}</Pill>
-            {shownRewards ? <Pill>Points: {shownRewards.pointsAwarded}</Pill> : null}
+            {shownRewards && settings.rankingMode ? <Pill>Scores: {shownRewards.pointsAwarded}</Pill> : null}
             {shownRewards ? <Pill>XP: {shownRewards.xpAwarded}</Pill> : null}
-            <Pill>{shownRankingEligible ? 'Eligible' : 'Non eligible'}</Pill>
+            {settings.rankingMode ? <Pill>{shownRankingEligible ? 'Eligible' : 'Non eligible'}</Pill> : null}
           </View>
 
           <View style={{ height: 12 }} />

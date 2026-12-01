@@ -48,6 +48,7 @@ export const CreateGoalSchema = z.object({
   difficultyReason: z.string().min(1).max(1000).optional(),
   pointsAwarded: z.number().int().min(0).max(1000).optional(),
   xpAwarded: z.number().int().min(0).max(100000).optional(),
+  rankingMode: z.boolean().optional(),
   suggestionToken: z.string().min(1).optional(),
 });
 
@@ -111,6 +112,7 @@ export const LeaderboardFieldQuerySchema = z.object({
 export const AiGoalSuggestSchema = z.object({
   prompt: z.string().min(1),
   mode: z.enum(['planner', 'recommendation']).optional(),
+  rankingMode: z.boolean().optional(),
   deadline: z.string().min(1).optional(),
   deadlineConfirmed: z.boolean().optional(),
   intensity: z.enum(['Light', 'Normal', 'Hard']).optional(),

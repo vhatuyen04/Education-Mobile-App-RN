@@ -65,6 +65,8 @@ type UiStep = {
   recoveryMoves?: authApi.RecoveryDates[];
 };
 
+const SHOW_RECOVERY_PLANNER = false; // Enable for TDK builds.
+
 export function GoalDetailScreen() {
   const nav = useNavigation<Nav>();
   const route = useRoute<R>();
@@ -520,11 +522,11 @@ export function GoalDetailScreen() {
             {!completed && !isSmartGoal ? <Text style={styles.meta}>Tap to edit (YYYY-MM-DD)</Text> : null}
           </View>
 
-          {requirementSource === 'AI' && (typeof pointsAwarded === 'number' || typeof xpAwarded === 'number') ? (
+          {requirementSource === 'AI' && ((settings.rankingMode && typeof pointsAwarded === 'number') || typeof xpAwarded === 'number') ? (
             <View style={styles.field}>
               <Text style={styles.label}>Rewards</Text>
               <View style={styles.hSub}>
-                {typeof pointsAwarded === 'number' ? <Pill>Points: {pointsAwarded}</Pill> : null}
+                {settings.rankingMode && typeof pointsAwarded === 'number' ? <Pill>Scores: {pointsAwarded}</Pill> : null}
                 {typeof xpAwarded === 'number' ? <Pill>XP: {xpAwarded}</Pill> : null}
               </View>
             </View>
@@ -540,16 +542,16 @@ export function GoalDetailScreen() {
             </View>
           </View>
 
-          {completed && requirementSource === 'AI' && rankingEligible && !failedReason ? (
+          {settings.rankingMode && completed && requirementSource === 'AI' && rankingEligible && !failedReason ? (
             <View style={styles.field}>
               <Text style={styles.label}>Ranking</Text>
               <Text style={styles.meta}>Difficulty: {difficultyScore ?? '—'}</Text>
-              <Text style={styles.meta}>Potential ranking points: {pointsAwarded ?? '—'}</Text>
+              <Text style={styles.meta}>Potential ranking scores: {pointsAwarded ?? '—'}</Text>
               <Text style={styles.meta}>{rankingReason || 'This goal can be submitted for ranking.'}</Text>
               {rankingProofStatus === 'APPROVED' ? <Text style={styles.meta}>Ranking points were awarded for this goal.</Text> : null}
               {rankingProofStatus === 'PENDING_REVIEW' ? <Text style={styles.meta}>Ranking proof is waiting for admin review. Completion and XP stay as they are.</Text> : null}
               {rankingProofStatus === 'REJECTED' || rankingProofStatus === 'NEEDS_CLARIFICATION' ? <Text style={styles.meta}>The last proof was rejected. Completion and XP were not changed.</Text> : null}
-              {settings.rankingMode && rankingProofStatus !== 'APPROVED' && rankingProofStatus !== 'PENDING_REVIEW' && !rankingWindowClosed ? (
+              {rankingProofStatus !== 'APPROVED' && rankingProofStatus !== 'PENDING_REVIEW' && !rankingWindowClosed ? (
                 <View style={{ marginTop: 8 }}>
                   <Button
                     title="Submit for Ranking"
@@ -658,7 +660,7 @@ export function GoalDetailScreen() {
             <View style={{ gap: 10 }}>
               <Button title={'+ Add step'} full onPress={addStep} />
               <Button title={'Save'} full onPress={save} />
-              {recoveryContext?.canPlan ? (
+              {SHOW_RECOVERY_PLANNER && recoveryContext?.canPlan ? (
                 <Button title="Recover missed steps" full disabled={saving} onPress={() => setRecoveryOpen(true)} />
               ) : null}
               {goalId ? <Button title={'Complete goal'} variant="primary" full onPress={finish} /> : null}
@@ -667,7 +669,7 @@ export function GoalDetailScreen() {
         </Card>
       </ScrollView>
 
-      {recoveryOpen && recoveryContext?.canPlan && goalId && state.accessToken ? (
+      {SHOW_RECOVERY_PLANNER && recoveryOpen && recoveryContext?.canPlan && goalId && state.accessToken ? (
         <RecoveryPlansModal key={goalId} token={state.accessToken} goalId={goalId} initialContext={recoveryContext} onClose={context => {
           setRecoveryOpen(false);
           setRecoveryEntry({ goalId, token: state.accessToken!, context });

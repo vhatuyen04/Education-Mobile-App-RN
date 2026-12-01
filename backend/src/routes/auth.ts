@@ -16,7 +16,7 @@ import ffmpegPath from 'ffmpeg-static';
 
 import { Prisma } from '@prisma/client';
 import { classifyCreatedGoal, dateFromYmd, rewardsAfterDeadlineChange, rewardsForDifficultyScore, stableDifficultyScore } from '../goals/classifyGoal.js';
-import { rankingInvalidationPatch, rankingSubmissionDenial, resolveRankingEligibility } from '../goals/rankingEligibility.js';
+import { rankingInvalidationPatch, rankingRewardsForMode, rankingSubmissionDenial, resolveRankingEligibility } from '../goals/rankingEligibility.js';
 import { challengeSubmissionDenial, createRankingChallenge, hashRankingChallenge, rankingProofDeadline } from '../goals/rankingChallenge.js';
 import {
   moderationFailure,
@@ -1776,8 +1776,9 @@ authRouter.post('/ai/goal', async (req: Request, res: Response) => {
           difficultyScore: score,
           reason: farmDetected ? 'Same or easier than a completed goal.' : String(suggestion.rankingEligibilityReason ?? ''),
         });
+        const ranking = rankingRewardsForMode(parsed.data.rankingMode, finalPoints, eligibility);
         const expectation = String(suggestion.expectation ?? '').trim();
-        const rankingRequirement = eligibility.rankingEligible ? String(suggestion.requirement ?? '').trim() : '';
+        const rankingRequirement = ranking.rankingEligible ? String(suggestion.requirement ?? '').trim() : '';
         const signedTitle = String(suggestion.title ?? '').trim();
         const suggestionToken = signedTitle
           ? signAiSuggestion(
@@ -1788,12 +1789,10 @@ authRouter.post('/ai/goal', async (req: Request, res: Response) => {
                 difficultyScore: score,
                 difficultyConfidence: Number(suggestion.difficultyConfidence),
                 difficultyReason: String(suggestion.difficultyReason ?? ''),
-                pointsAwarded: finalPoints,
+                ...ranking,
                 xpAwarded: finalXp,
                 requirement: rankingRequirement,
                 rankField: suggestionRankField,
-                rankingEligible: eligibility.rankingEligible,
-                rankingEligibilityReason: eligibility.rankingEligibilityReason,
               },
               getConfig().jwtAccessSecret
             )
@@ -1805,10 +1804,8 @@ authRouter.post('/ai/goal', async (req: Request, res: Response) => {
             difficultyScore: score,
             expectation,
             requirement: rankingRequirement,
-            pointsAwarded: finalPoints,
+            ...ranking,
             xpAwarded: finalXp,
-            rankingEligible: eligibility.rankingEligible,
-            rankingEligibilityReason: eligibility.rankingEligibilityReason,
             suggestionToken,
           },
         };
@@ -3203,7 +3200,7 @@ authRouter.post('/goals', async (req: Request, res: Response) => {
     trusted = {
       ...accepted.suggestion,
       ...(scaled ?? {}),
-      ...savedEligibility,
+      ...rankingRewardsForMode(parsed.data.rankingMode, scaled?.pointsAwarded ?? accepted.suggestion.pointsAwarded, savedEligibility),
       difficultyReason: !scaled || scaled.difficultyScore === accepted.suggestion.difficultyScore
         ? accepted.suggestion.difficultyReason
         : `${accepted.suggestion.difficultyReason} Adjusted for the saved deadline.`.trim(),

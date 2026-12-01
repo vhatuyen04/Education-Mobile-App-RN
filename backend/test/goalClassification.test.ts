@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 
 import { classifyCreatedGoal, rewardsAfterDeadlineChange, rewardsForDifficultyScore, stableDifficultyScore } from '../src/goals/classifyGoal.ts';
 import { userCompletionDecision } from '../src/goals/lifecycle.ts';
+import { rankingRewardsForMode, rankingSubmissionDenial } from '../src/goals/rankingEligibility.ts';
 import { acceptAiSuggestion, AI_SUGGESTION_PURPOSE, signAiSuggestion, type TrustedAiSuggestion } from '../src/goals/suggestionToken.ts';
 
 const secret = 'test-suggestion-secret';
@@ -64,6 +65,33 @@ test('a forged difficulty score without a suggestion token stays a custom goal',
   assert.equal(completionStatus(created), 'complete');
 });
 
+test('Ranking Mode off saves zero scores and keeps the trusted XP', () => {
+  const suggestion = trusted({ difficultyScore: 85, pointsAwarded: 92, xpAwarded: 92, rankingEligible: true });
+  const token = signAiSuggestion('user-1', suggestion, secret);
+  const accepted = acceptAiSuggestion(token, secret, 'user-1', suggestion);
+  assert.ok(accepted.ok);
+  const withMode = (mode: boolean | undefined) => classifyCreatedGoal({
+    ...accepted.suggestion,
+    ...rankingRewardsForMode(mode, accepted.suggestion.pointsAwarded, accepted.suggestion),
+  });
+
+  const off = withMode(false);
+  assert.equal(off.requirementSource, 'AI');
+  assert.equal(off.pointsAwarded, 0);
+  assert.equal(off.xpAwarded, 92);
+  assert.equal(off.rankingEligible, false);
+  assert.equal(completionStatus(off), 'complete');
+  assert.equal(rankingSubmissionDenial({ ...off, completed: true, failedAt: null, rankingSettled: false })?.status, 403);
+  assert.equal(withMode(true).pointsAwarded, 92);
+  assert.equal(withMode(true).rankingEligible, true);
+  assert.deepEqual(withMode(undefined), withMode(true));
+
+  const unrankedSuggestion = { ...suggestion, ...rankingRewardsForMode(false, suggestion.pointsAwarded, suggestion) };
+  const unrankedToken = signAiSuggestion('user-1', unrankedSuggestion, secret);
+  assert.equal(acceptAiSuggestion(unrankedToken, secret, 'user-1', unrankedSuggestion).ok, true);
+  assert.equal(acceptAiSuggestion(unrankedToken, secret, 'user-1', suggestion).ok, false);
+});
+
 test('a farther saved deadline lowers difficulty and XP, while a closer one does not raise them', () => {
   const now = new Date('2026-11-01T12:00:00.000Z');
   const same = rewardsAfterDeadlineChange({
@@ -111,6 +139,16 @@ test('a farther saved deadline lowers difficulty and XP, while a closer one does
   });
   assert.equal(farm.pointsAwarded, 0);
   assert.equal(farm.xpAwarded, 0);
+
+  const unranked = rewardsAfterDeadlineChange({
+    difficultyScore: 80,
+    pointsAwarded: 0,
+    xpAwarded: rewardsForDifficultyScore(80).xpAwarded,
+    fromDeadline: new Date('2026-11-15T00:00:00.000Z'),
+    toDeadline: new Date('2026-12-27T00:00:00.000Z'),
+    now,
+  });
+  assert.deepEqual(unranked, { ...farther, pointsAwarded: 0 });
 });
 
 test('suggestion tokens reject bad signatures, expiry, other users, modified rewards, and other purposes', () => {

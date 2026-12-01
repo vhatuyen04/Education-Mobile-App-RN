@@ -213,7 +213,7 @@ export type AiGoalSuggestResponse =
 
 export async function aiSuggestGoal(
   accessToken: string,
-  body: { prompt: string; deadline?: string; deadlineConfirmed?: boolean; intensity?: 'Light' | 'Normal' | 'Hard'; mode?: 'planner' | 'recommendation' }
+  body: { prompt: string; deadline?: string; deadlineConfirmed?: boolean; intensity?: 'Light' | 'Normal' | 'Hard'; mode?: 'planner' | 'recommendation'; rankingMode?: boolean }
 ): Promise<AiGoalSuggestResponse> {
   return postJsonAuth<AiGoalSuggestResponse>('/auth/ai/goal', body, accessToken);
 }
@@ -649,6 +649,7 @@ export async function createGoal(
     difficultyReason?: string;
     pointsAwarded?: number;
     xpAwarded?: number;
+    rankingMode?: boolean;
     suggestionToken?: string;
   }
 ): Promise<{ goal: GoalItem }> {

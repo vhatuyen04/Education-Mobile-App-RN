@@ -47,10 +47,12 @@ export function rewardsAfterDeadlineChange(input: {
       xpAwarded: input.xpAwarded,
     };
   }
-  if (input.pointsAwarded === 0 && input.xpAwarded === 0) {
-    return { difficultyScore, pointsAwarded: 0, xpAwarded: 0 };
-  }
-  return { difficultyScore, ...rewardsForDifficultyScore(difficultyScore) };
+  const rewards = rewardsForDifficultyScore(difficultyScore);
+  return {
+    difficultyScore,
+    pointsAwarded: input.pointsAwarded === 0 ? 0 : rewards.pointsAwarded,
+    xpAwarded: input.xpAwarded === 0 ? 0 : rewards.xpAwarded,
+  };
 }
 
 export function dateFromYmd(value: string | null | undefined): Date | null {

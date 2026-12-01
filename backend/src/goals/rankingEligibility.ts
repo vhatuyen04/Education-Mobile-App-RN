@@ -1,5 +1,15 @@
 export const RANKING_ELIGIBILITY_MIN_SCORE = 70;
 
+export function rankingRewardsForMode(
+  rankingMode: boolean | undefined,
+  pointsAwarded: number,
+  eligibility: { rankingEligible: boolean; rankingEligibilityReason: string },
+) {
+  return rankingMode === false
+    ? { pointsAwarded: 0, rankingEligible: false, rankingEligibilityReason: 'Ranking Mode was off.' }
+    : { pointsAwarded, rankingEligible: eligibility.rankingEligible, rankingEligibilityReason: eligibility.rankingEligibilityReason };
+}
+
 export function resolveRankingEligibility(input: {
   modelEligible: boolean;
   difficultyScore: number;

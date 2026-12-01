@@ -32,6 +32,7 @@ export function previewRewardsForDeadline(input: {
   difficultyScore: number;
   pointsAwarded: number;
   xpAwarded: number;
+  rankingMode: boolean;
   suggestedDeadline: string;
   chosenDeadline: string;
   now?: Date;
@@ -39,10 +40,11 @@ export function previewRewardsForDeadline(input: {
   const now = input.now ?? new Date();
   const from = dateFromYmd(input.suggestedDeadline);
   const to = dateFromYmd(input.chosenDeadline);
+  const pointsAwarded = input.rankingMode ? input.pointsAwarded : 0;
   if (!from) {
     return {
       difficultyScore: input.difficultyScore,
-      pointsAwarded: input.pointsAwarded,
+      pointsAwarded,
       xpAwarded: input.xpAwarded,
     };
   }
@@ -53,13 +55,14 @@ export function previewRewardsForDeadline(input: {
   if (score >= input.difficultyScore) {
     return {
       difficultyScore: input.difficultyScore,
-      pointsAwarded: input.pointsAwarded,
+      pointsAwarded,
       xpAwarded: input.xpAwarded,
     };
   }
-  if (input.pointsAwarded === 0 && input.xpAwarded === 0) {
-    return { difficultyScore: score, pointsAwarded: 0, xpAwarded: 0 };
-  }
   const rewards = rewardsForScore(score);
-  return { difficultyScore: score, pointsAwarded: rewards.points, xpAwarded: rewards.xp };
+  return {
+    difficultyScore: score,
+    pointsAwarded: pointsAwarded === 0 ? 0 : rewards.points,
+    xpAwarded: input.xpAwarded === 0 ? 0 : rewards.xp,
+  };
 }

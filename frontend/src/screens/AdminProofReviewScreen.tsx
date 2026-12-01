@@ -166,7 +166,7 @@ export function AdminProofReviewScreen() {
             <Text style={styles.meta}>{a.goalDescription || 'No description.'}</Text>
             <Text style={styles.body}>Requirement: {a.requirement || a.requirementText || 'No requirement provided.'}</Text>
             <Text style={styles.meta}>Difficulty: {a.difficultyScore ?? '—'}</Text>
-            <Text style={styles.meta}>Potential ranking points: {a.potentialRankingPoints ?? '—'}</Text>
+            <Text style={styles.meta}>Potential ranking scores: {a.potentialRankingPoints ?? '—'}</Text>
             <Text style={styles.meta}>Moderation: {a.moderationStatus || 'Not clear'}</Text>
             <Text style={styles.meta}>{a.moderationNote || 'No moderation note.'}</Text>
             {a.moderationLimitation && !(a.moderationNote ?? '').includes(a.moderationLimitation) ? (

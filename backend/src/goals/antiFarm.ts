@@ -51,7 +51,7 @@ function baseline(goal: AntiFarmGoal): RewardAmounts | null {
     typeof goal.xpAwarded === 'number';
   if (!looksLikeSmartGoal || !goal.rankField) return { points: 0, xp: 0 };
   return {
-    points: Math.max(1, Math.floor(Number(goal.pointsAwarded ?? 1))),
+    points: Math.max(0, Math.floor(Number(goal.pointsAwarded ?? 1))),
     xp: Math.max(0, Math.floor(Number(goal.xpAwarded ?? 0))),
   };
 }

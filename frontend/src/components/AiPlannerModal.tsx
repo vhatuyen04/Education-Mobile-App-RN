@@ -201,10 +201,11 @@ export function AiPlannerModal({ visible, onClose, onSaved }: Props) {
       difficultyScore: goalDifficultyScore,
       pointsAwarded: goalPointsAwarded,
       xpAwarded: goalXpAwarded,
+      rankingMode: settings.rankingMode,
       suggestedDeadline: goalDeadline,
       chosenDeadline: goalDeadline,
     });
-  }, [goalDeadline, goalDifficultyScore, goalPointsAwarded, goalXpAwarded]);
+  }, [goalDeadline, goalDifficultyScore, goalPointsAwarded, goalXpAwarded, settings.rankingMode]);
   const shownRankingEligible = goalRankingEligible;
 
   const templates = useMemo(
@@ -285,7 +286,12 @@ export function AiPlannerModal({ visible, onClose, onSaved }: Props) {
     setLoading(true);
 
     try {
-      const body = { prompt: planText.trim(), intensity, deadline: selected.kind === 'resolved' ? selected.civil + 'T00:00:00.000Z' : undefined };
+      const body = {
+        prompt: planText.trim(),
+        intensity,
+        deadline: selected.kind === 'resolved' ? selected.civil + 'T00:00:00.000Z' : undefined,
+        rankingMode: settings.rankingMode,
+      };
       let resp = await authApi.aiSuggestGoal(token, body);
       if (!resp.ok && resp.planDeadline && selected.kind === 'resolved') {
         const planDate = resp.planDeadline;
@@ -389,6 +395,7 @@ export function AiPlannerModal({ visible, onClose, onSaved }: Props) {
         difficultyReason: goalDifficultyReason ?? undefined,
         pointsAwarded: goalPointsAwarded ?? undefined,
         xpAwarded: goalXpAwarded ?? undefined,
+        rankingMode: settings.rankingMode,
         suggestionToken: goalSuggestionToken ?? undefined,
       });
 
@@ -565,9 +572,9 @@ export function AiPlannerModal({ visible, onClose, onSaved }: Props) {
                   <View style={{ flexDirection: 'row', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
                     <Pill>Field: {goalField}</Pill>
                     <Pill>Deadline: {goalDeadline || '—'}</Pill>
-                    {shownRewards ? <Pill>Points: {shownRewards.pointsAwarded}</Pill> : null}
+                    {shownRewards && settings.rankingMode ? <Pill>Scores: {shownRewards.pointsAwarded}</Pill> : null}
                     {shownRewards ? <Pill>XP: {shownRewards.xpAwarded}</Pill> : null}
-                    <Pill>{shownRankingEligible ? 'Eligible' : 'Non eligible'}</Pill>
+                    {settings.rankingMode ? <Pill>{shownRankingEligible ? 'Eligible' : 'Non eligible'}</Pill> : null}
                   </View>
                 </Card>
 

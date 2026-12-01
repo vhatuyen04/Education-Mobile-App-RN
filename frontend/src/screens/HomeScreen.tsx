@@ -196,7 +196,7 @@ export function HomeScreen() {
         (avoidLines.length ? `\n\n${avoidLines.join('\n')}` : '');
 
       // Let backend AI decide the deadline; we omit deadline here.
-      const ai = await authApi.aiSuggestGoal(token, { prompt, intensity: 'Normal', mode: 'recommendation' });
+      const ai = await authApi.aiSuggestGoal(token, { prompt, intensity: 'Normal', mode: 'recommendation', rankingMode: settings.rankingMode });
       if (!ai.ok) {
         toast(ai.message || 'AI needs more info');
         return;
@@ -225,7 +225,7 @@ export function HomeScreen() {
     } catch (e: any) {
       toast(String(e?.message ?? 'AI recommendation failed'));
     }
-  }, [dash?.score, dash?.tasksPlanned, dash?.todaySteps, loadInbox, state.accessToken]);
+  }, [dash?.score, dash?.tasksPlanned, dash?.todaySteps, loadInbox, settings.rankingMode, state.accessToken]);
 
   useFocusEffect(
     useCallback(() => {

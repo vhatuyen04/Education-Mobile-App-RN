@@ -34,3 +34,8 @@ test('the same or lower repeat count can still be farming', () => {
   assert.equal(heuristicFarm(next, previous), true);
   assert.deepEqual(rewardsForSnapshot(next, previous, true, 'heuristic'), { points: 0, xp: 0 });
 });
+
+test('a stored zero ranking score stays zero and does not suppress XP', () => {
+  const next = { ...goal('Achieve 100 push-ups in a row', 70), pointsAwarded: 0 };
+  assert.deepEqual(rewardsForSnapshot(next, [], null, 'heuristic'), { points: 0, xp: 80 });
+});

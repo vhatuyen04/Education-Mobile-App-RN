@@ -203,7 +203,7 @@ export function RankingScreen() {
             <View style={styles.item}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.name}>Top {item.rank} · {item.name}</Text>
-                <Text style={styles.meta}>Points: {item.points}</Text>
+                <Text style={styles.meta}>Scores: {item.points}</Text>
               </View>
               <Button title="Details" small onPress={() => void openDetails(item)} />
             </View>
