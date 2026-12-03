@@ -3005,7 +3005,9 @@ authRouter.get('/goals/:goalId/steps/:stepId/history', async (req: Request, res:
     ? await prismaAny.goalStep.findFirst({ where: { id: stepId, goalId }, select: goalStepRecoverySelect })
     : null;
   if (!goal || !step) return res.status(404).json({ error: 'Not found' });
-  const zone = tryTimeZone(String(req.query.timeZone ?? ''));
+  const zone = step.recoveryMoves.length
+    ? authoritativeSchedulingTimeZone()
+    : tryTimeZone(String(req.query.timeZone ?? ''));
   const completions = await prismaAny.goalStepCompletion.findMany({
     where: { stepId },
     select: { date: true },

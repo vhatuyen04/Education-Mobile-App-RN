@@ -727,16 +727,32 @@ export type RecoveryLimits = {
   dailyWorkloadLimitMinutes?: number;
   unrestrictedWorkload?: true;
 };
+export type RecoveryPlanRequest = RecoveryLimits & { selectedStepIds?: string[] };
+type RecoverySchedule =
+  | { type: 'none' }
+  | { type: 'once'; due: string }
+  | { type: 'custom'; dates: string[] }
+  | { type: 'repeat'; repeat: 'daily' | 'weekly' | 'monthly' | 'yearly'; repeatDay?: number; repeatDays?: number[]; repeatMonth?: number };
 export type RecoveryContext = {
   canPlan: boolean;
   snapshot: {
     asOf: string;
     goal: { deadline: string | null };
-    steps: Array<{ id: string; text: string; taskDurationMinutes: number | null }>;
+    window?: { horizonEnd: string };
+    occurrences?: Array<{ stepId: string; date: string; status: 'DONE' | 'MISSED' | 'TODO' | 'FUTURE' }>;
+    steps: Array<{
+      id: string;
+      text: string;
+      taskDurationMinutes: number | null;
+      schedule: RecoverySchedule;
+      occurrenceStatus?: 'scheduled' | 'unscheduled' | 'ambiguous';
+      ambiguity?: string | null;
+      lifecycle?: 'active' | 'archived';
+    }>;
   };
   eligible: Array<{ stepId: string; missedDate: string }>;
   moves: RecoveryMove[];
-  scope: { missedWindowDays: number; olderMissesNotAssessed: boolean };
+  scope: { missedWindowDays: number; olderMissesNotAssessed: boolean; maxOccurrences?: number; planningHorizonDays?: number };
 };
 export type RecoveryCandidate = {
   id: string;
@@ -753,11 +769,22 @@ export type RecoveryCandidate = {
 };
 export type VerifiedRecoveryCandidate = RecoveryCandidate & { expiresAt: number; applyToken: string };
 export type RecoveryPlans = RecoveryContext & {
+  selected?: RecoveryContext['eligible'];
   outcome: string;
+  fullRecoveryInfeasible?: boolean;
+  partialSearch?: {
+    probes: number;
+    searchNodes: number;
+    budgetReached: boolean;
+    excluded: Array<{ stepId: string; missedDate: string; reasons: string[] }>;
+  };
   candidates: VerifiedRecoveryCandidate[];
   provisional: RecoveryCandidate[];
   recommendedCandidateId: string | null;
-  diagnostics?: Array<{ notEvaluated: string[] }>;
+  limits?: { availability?: RecoveryLimits['availability']; dailyWorkloadLimitMinutes?: number | null };
+  ruleReasons?: string[];
+  dateShortfalls?: Array<{ stepId: string; requiredDates: number; availableDates: number }>;
+  diagnostics?: Array<{ status: string; verdict?: 'PASS' | 'FAIL' | 'UNKNOWN' | null; notEvaluated: string[]; violationCodes?: string[] }>;
 };
 
 function recoveryPath(goalId: string, action: 'context' | 'plans' | 'apply') {
@@ -768,8 +795,8 @@ export function getRecoveryContext(token: string, goalId: string) {
   return getJsonAuth<RecoveryContext>(recoveryPath(goalId, 'context'), token);
 }
 
-export function generateRecoveryPlans(token: string, goalId: string, limits: RecoveryLimits) {
-  return postJsonAuth<RecoveryPlans>(recoveryPath(goalId, 'plans'), limits, token);
+export function generateRecoveryPlans(token: string, goalId: string, request: RecoveryPlanRequest) {
+  return postJsonAuth<RecoveryPlans>(recoveryPath(goalId, 'plans'), request, token);
 }
 
 export function applyRecoveryPlan(token: string, goalId: string, applyToken: string) {

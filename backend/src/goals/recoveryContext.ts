@@ -7,7 +7,7 @@ import { authoritativeSchedulingTimeZone, instantCivilDate, utcCivilDate } from 
 
 export const RECOVERY_LOOKBACK_DAYS = 14;
 export const RECOVERY_HORIZON_DAYS = 366;
-export const RECOVERY_ITEM_LIMIT = 48;
+export const RECOVERY_ITEM_LIMIT = 100;
 
 export const recoveryDateSelect = { select: { missedDate: true, recoveryDate: true } } as const;
 
@@ -48,7 +48,7 @@ export async function loadRecoveryContext(tx: Prisma.TransactionClient, userId: 
     .sort((a, b) => a.date.localeCompare(b.date) || a.stepId.localeCompare(b.stepId))
     .map(({ stepId, date: missedDate }) => ({ stepId, missedDate }));
   const deadline = snapshot.goal.deadline;
-  const canPlan = !goal.completed && !goal.failedAt && eligible.length > 0 && eligible.length <= RECOVERY_ITEM_LIMIT &&
+  const canPlan = !goal.completed && !goal.failedAt && eligible.length > 0 &&
     (deadline === null || (deadline >= asOf && !snapshot.window.truncatedFuture));
   const fingerprint = createHash('sha256').update(JSON.stringify({ goal, zone, asOf })).digest('hex');
   return {
@@ -57,7 +57,7 @@ export async function loadRecoveryContext(tx: Prisma.TransactionClient, userId: 
       missedWindowDays: RECOVERY_LOOKBACK_DAYS, workload: 'goal_only' as const,
       coverage: 'eligible_misses_in_window' as const,
       olderMissesNotAssessed: snapshot.window.truncatedPast,
-      planningHorizonDays: RECOVERY_HORIZON_DAYS,
+      planningHorizonDays: RECOVERY_HORIZON_DAYS, maxOccurrences: RECOVERY_ITEM_LIMIT,
       repeatedRecoverySupported: false,
     },
   };
@@ -66,6 +66,18 @@ export async function loadRecoveryContext(tx: Prisma.TransactionClient, userId: 
 export type RecoveryContext = Awaited<ReturnType<typeof loadRecoveryContext>>;
 export type RecoveryMove = { stepId: string; missedDate: string; recoveryDate: string };
 export const occurrenceKey = (stepId: string, date: string) => JSON.stringify([stepId, date]);
+
+export function resolveRecoveryScope(context: RecoveryContext, selectedStepIds?: string[]) {
+  const selectedIds = selectedStepIds && new Set(selectedStepIds);
+  const selected = selectedIds ? context.eligible.filter(item => selectedIds.has(item.stepId)) : context.eligible;
+  if (selectedIds && new Set(selected.map(item => item.stepId)).size !== selectedIds.size) {
+    throw new GoalLifecycleError(400, 'Every selected step must have an eligible miss in this goal.');
+  }
+  if (selected.length > RECOVERY_ITEM_LIMIT) {
+    throw new GoalLifecycleError(409, `This selection has ${selected.length} misses. Select steps totaling at most ${RECOVERY_ITEM_LIMIT} misses.`);
+  }
+  return selected;
+}
 
 export function overlayRecoverySnapshot(snapshot: ProgressSnapshot, moves: RecoveryMove[]): ProgressSnapshot {
   if (!moves.length) return snapshot;

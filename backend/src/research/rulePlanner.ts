@@ -10,7 +10,7 @@
  */
 
 import type { ProgressSnapshot } from '../goals/progressSnapshot.js';
-import type { RecoveryPlan } from '../goals/verifyRecoveryPlan.js';
+import type { RecoveryPlan, RecoveryWorkloadScope } from '../goals/verifyRecoveryPlan.js';
 import { validateUserAvailability, type UserAvailability } from './availability.js';
 import type { RequiredRecoveryItem } from './experiment/requiredRecovery.js';
 
@@ -19,6 +19,7 @@ export const RULE_MAX_CANDIDATE_DAYS = 366;
 
 export type RulePlanningConstraints = {
   dailyWorkloadLimitMinutes?: number | null;
+  workloadScope?: RecoveryWorkloadScope;
   /** Explicitly supplied legacy duration for required activities lacking a step duration. */
   activityDurationMinutes?: number | null;
   availabilityStartMinute?: number | null;
@@ -50,6 +51,7 @@ export function planRuleRecovery(input: {
   requiredRecovery: RequiredRecoveryItem[];
   constraints?: RulePlanningConstraints;
   maxSearchNodes?: number;
+  reservedDatesByStep?: ReadonlyMap<string, ReadonlySet<string>>;
 }): RulePlanningResult {
   const constraints = input.constraints ?? {};
   const searchNodeLimit = normalizeLimit(input.maxSearchNodes);
@@ -84,15 +86,15 @@ export function planRuleRecovery(input: {
     };
   }
   const dailyLimit = planningLimit(constraints);
+  const limitRecoveryDatesOnly = constraints.workloadScope === 'recovery_dates';
   const unrestricted = dailyLimit == null && constraints.availability?.workload.status === 'UNRESTRICTED';
   const limit = unrestricted ? Infinity : dailyLimit;
   const suppliedDuration = readPositiveInt(constraints.activityDurationMinutes);
   const requiredStepIds = new Set(required.map(item => item.stepId));
   const startMinute = readMinute(constraints.availabilityStartMinute);
-  const durationOf = (stepId: string): number | null => {
-    const step = input.snapshot.steps.find(item => item.id === stepId);
-    return readPositiveInt(step?.taskDurationMinutes) ?? (requiredStepIds.has(stepId) ? suppliedDuration : null);
-  };
+  const durations = new Map(input.snapshot.steps.map(step => [step.id, readPositiveInt(step.taskDurationMinutes)]));
+  const durationOf = (stepId: string): number | null =>
+    durations.get(stepId) ?? (requiredStepIds.has(stepId) ? suppliedDuration : null);
   const scheduleProblems = scheduleBlockers(input.snapshot, required);
   const preserved = preservedByStep(input.snapshot, requiredStepIds);
   const unknownLoadDates = new Set<string>();
@@ -101,6 +103,15 @@ export function planRuleRecovery(input: {
   }
   // Optimistic bound for proof and search only. Plans retain actual durations.
   const minimumMinutes = (stepId: string): number => durationOf(stepId) ?? 1;
+  const loadByDate = new Map<string, number>();
+  for (const [stepId, dates] of preserved) {
+    const duration = minimumMinutes(stepId);
+    for (const date of new Set(dates)) loadByDate.set(date, (loadByDate.get(date) ?? 0) + duration);
+  }
+  const blocked = new Map([...requiredStepIds].map(stepId => [
+    stepId, new Set([...(preserved.get(stepId) ?? []), ...(input.reservedDatesByStep?.get(stepId) ?? [])]),
+  ]));
+  const preservedLoad = (date: string) => loadByDate.get(date) ?? 0;
   const missing = missingConstraints({ deadline, limit, ambiguous: scheduleProblems.ambiguous });
   if (missing.length > 0 && required.some(item => durationOf(item.stepId) == null) && (!unrestricted || startMinute != null)) {
     missing.push('missing_activity_duration');
@@ -115,7 +126,7 @@ export function planRuleRecovery(input: {
       countBoundFeasible: false,
     };
   }
-  if (dailyLimit != null && [...new Set([...preserved.values()].flat())].some(date => preservedMinutes(date, preserved, minimumMinutes) > dailyLimit)) {
+  if (!limitRecoveryDatesOnly && dailyLimit != null && [...loadByDate.values()].some(minutes => minutes > dailyLimit)) {
     return {
       ...base,
       outcome: 'INFEASIBLE',
@@ -184,11 +195,15 @@ export function planRuleRecovery(input: {
       countBoundFeasible: null,
     };
   }
-  const dates = openDates(enumerateDates(input.snapshot.asOf, deadline), constraints.availability);
+  const open = openDates(enumerateDates(input.snapshot.asOf, deadline), constraints.availability);
+  // Every recovery activity needs at least one minute. Overloaded and full
+  // dates stay in the snapshot but cannot host an assignment.
+  const dates = limitRecoveryDatesOnly ? open.filter(date => preservedLoad(date) < limit) : open;
   const packClock = startMinute != null;
   orderRecovery(required, {
     dates,
-    preserved,
+    blocked,
+    preservedLoad,
     durationOf: minimumMinutes,
     limit,
     startMinute: startMinute ?? 0,
@@ -220,10 +235,13 @@ export function planRuleRecovery(input: {
   const hasUncertainty = unknownRequired || verifiedDates.length < dates.length;
   const searchInput = {
     preserved,
+    blocked,
+    preservedLoad,
     durationOf: minimumMinutes,
     limit,
     startMinute: startMinute ?? 0,
     packClock,
+    preservedWorkloadLimit: limitRecoveryDatesOnly ? Infinity : limit,
   };
   const full = { ...searchInput, items: required, dates };
   let usedNodes = 0;
@@ -239,7 +257,7 @@ export function planRuleRecovery(input: {
     return {
       ...base,
       outcome: 'INFEASIBLE',
-      reasons: infeasibleReasons(required, dates, preserved, minimumMinutes, limit, startMinute ?? 0, packClock),
+      reasons: infeasibleReasons(required, { ...searchInput, dates }, open),
       searchNodes: usedNodes,
       countBoundFeasible: false,
     };
@@ -366,7 +384,8 @@ function orderRecovery(
   items: RequiredRecoveryItem[],
   input: {
     dates: string[];
-    preserved: Map<string, string[]>;
+    blocked: Map<string, Set<string>>;
+    preservedLoad: (date: string) => number;
     durationOf: (stepId: string) => number;
     limit: number;
     startMinute: number;
@@ -390,32 +409,38 @@ function feasibleDateCount(
   item: RequiredRecoveryItem,
   input: {
     dates: string[];
-    preserved: Map<string, string[]>;
+    blocked: Map<string, Set<string>>;
+    preservedLoad: (date: string) => number;
     durationOf: (stepId: string) => number;
     limit: number;
     startMinute: number;
     packClock: boolean;
   }
 ): number {
-  const taken = new Set(input.preserved.get(item.stepId) ?? []);
+  const taken = input.blocked.get(item.stepId);
   const minutes = input.durationOf(item.stepId);
   return input.dates.filter(date => {
-    if (taken.has(date)) return false;
-    const used = preservedMinutes(date, input.preserved, input.durationOf);
+    if (taken?.has(date)) return false;
+    const used = input.preservedLoad(date);
     if (used + minutes > input.limit) return false;
     return !input.packClock || input.startMinute + used + minutes <= 1440;
   }).length;
 }
 
-function longestFeasiblePrefix(input: {
+type SearchInput = {
   items: RequiredRecoveryItem[];
   dates: string[];
   preserved: Map<string, string[]>;
+  blocked: Map<string, Set<string>>;
+  preservedLoad: (date: string) => number;
   durationOf: (stepId: string) => number;
   limit: number;
+  preservedWorkloadLimit: number;
   startMinute: number;
   packClock: boolean;
-}): RequiredRecoveryItem[] {
+};
+
+function longestFeasiblePrefix(input: SearchInput): RequiredRecoveryItem[] {
   for (let count = input.items.length; count >= 1; count -= 1) {
     const prefix = input.items.slice(0, count);
     if (prefixFits(prefix, input)) return prefix;
@@ -423,33 +448,22 @@ function longestFeasiblePrefix(input: {
   return [];
 }
 
-function prefixFits(
-  items: RequiredRecoveryItem[],
-  input: {
-    dates: string[];
-    preserved: Map<string, string[]>;
-    durationOf: (stepId: string) => number;
-    limit: number;
-    startMinute: number;
-    packClock: boolean;
-  }
-): boolean {
+function prefixFits(items: RequiredRecoveryItem[], input: Omit<SearchInput, 'items'>): boolean {
   const steps = new Set(items.map(item => item.stepId));
-  const blocked = blockedDates(steps, input.preserved, input.dates);
   const counts = new Map<string, number>();
   for (const item of items) counts.set(item.stepId, (counts.get(item.stepId) ?? 0) + 1);
   for (const [stepId, count] of counts) {
-    if (count > input.dates.length - (blocked.get(stepId)?.size ?? 0)) return false;
+    if (count > openDateCount(stepId, input)) return false;
   }
   let capacity = 0;
   for (const date of input.dates) {
-    const used = preservedMinutes(date, input.preserved, input.durationOf);
+    const used = input.preservedLoad(date);
     if (used > input.limit) return false;
     const workRoom = input.limit - used;
     const clockRoom = input.packClock ? 1440 - input.startMinute - used : workRoom;
     capacity += Math.max(0, Math.min(workRoom, clockRoom));
   }
-  if (pastOverload(steps, input.preserved, input.dates, input.durationOf, input.limit, input.startMinute, input.packClock)) {
+  if (pastOverload(steps, input.preserved, input.dates, input.durationOf, input.preservedWorkloadLimit, input.startMinute, input.packClock)) {
     return false;
   }
   const needed = items.reduce((sum, item) => sum + input.durationOf(item.stepId), 0);
@@ -480,50 +494,30 @@ function pastOverload(
   return false;
 }
 
-function infeasibleReasons(
-  items: RequiredRecoveryItem[],
-  dates: string[],
-  preserved: Map<string, string[]>,
-  durationOf: (stepId: string) => number,
-  limit: number,
-  startMinute: number,
-  packClock: boolean
-): string[] {
+function openDateCount(stepId: string, input: Pick<SearchInput, 'dates' | 'blocked'>) {
+  const blocked = input.blocked.get(stepId);
+  return input.dates.filter(date => !blocked?.has(date)).length;
+}
+
+function infeasibleReasons(items: RequiredRecoveryItem[], input: Omit<SearchInput, 'items'>, open: string[]): string[] {
   const reasons: string[] = [];
   const steps = new Set(items.map(item => item.stepId));
-  const blocked = blockedDates(steps, preserved, dates);
   const counts = new Map<string, number>();
   for (const item of items) counts.set(item.stepId, (counts.get(item.stepId) ?? 0) + 1);
   for (const [stepId, count] of counts) {
-    if (count > dates.length - (blocked.get(stepId)?.size ?? 0)) reasons.push('step_exceeds_available_days');
+    if (count > openDateCount(stepId, input)) {
+      reasons.push(count > openDateCount(stepId, { ...input, dates: open }) ? 'step_exceeds_available_days' : 'workload_capacity');
+    }
   }
-  if (pastOverload(steps, preserved, dates, durationOf, limit, startMinute, packClock)) reasons.push('preserved_workload');
-  if (!prefixFits(items.slice(0, 1), { dates, preserved, durationOf, limit, startMinute, packClock }) && reasons.length === 0) {
+  if (pastOverload(steps, input.preserved, input.dates, input.durationOf, input.preservedWorkloadLimit, input.startMinute, input.packClock)) reasons.push('preserved_workload');
+  if (!prefixFits(items.slice(0, 1), input) && reasons.length === 0) {
     reasons.push('workload_capacity');
   }
   if (reasons.length === 0) reasons.push('workload_capacity');
   return [...new Set(reasons)];
 }
 
-function searchAssignments(input: {
-  items: RequiredRecoveryItem[];
-  dates: string[];
-  preserved: Map<string, string[]>;
-  durationOf: (stepId: string) => number;
-  limit: number;
-  startMinute: number;
-  packClock: boolean;
-  maxSearchNodes: number;
-}): { status: 'found' | 'limit' | 'none'; nodes: number; placements: Placement[] } {
-  const steps = new Set(input.items.map(item => item.stepId));
-  const preservedSteps = new Map<string, Set<string>>();
-  for (const date of input.dates) {
-    const present = new Set<string>();
-    for (const stepId of steps) {
-      if ((input.preserved.get(stepId) ?? []).includes(date)) present.add(stepId);
-    }
-    preservedSteps.set(date, present);
-  }
+function searchAssignments(input: SearchInput & { maxSearchNodes: number }): { status: 'found' | 'limit' | 'none'; nodes: number; placements: Placement[] } {
   const addedSteps = new Map<string, string[]>();
   const placements: Placement[] = [];
   let nodes = 0;
@@ -538,7 +532,7 @@ function searchAssignments(input: {
     if (remainingMinutes(index) > freeCapacity()) return 'none';
     const item = input.items[index];
     for (const date of input.dates) {
-      if ((preservedSteps.get(date)?.has(item.stepId) ?? false) || (addedSteps.get(date) ?? []).includes(item.stepId)) continue;
+      if (input.blocked.get(item.stepId)?.has(date) || (addedSteps.get(date) ?? []).includes(item.stepId)) continue;
       const minutes = usedMinutes(date);
       const activityMinutes = input.durationOf(item.stepId);
       if (minutes + activityMinutes > input.limit) continue;
@@ -556,7 +550,7 @@ function searchAssignments(input: {
   }
 
   function usedMinutes(date: string): number {
-    return preservedMinutes(date, input.preserved, input.durationOf) + (addedSteps.get(date) ?? []).reduce((sum, stepId) => sum + input.durationOf(stepId), 0);
+    return input.preservedLoad(date) + (addedSteps.get(date) ?? []).reduce((sum, stepId) => sum + input.durationOf(stepId), 0);
   }
 
   function freeCapacity(): number {
@@ -633,32 +627,6 @@ function assignStarts(activities: RecoveryPlan['activities'], startMinute: numbe
       cursor += activity.durationMinutes;
     }
   }
-}
-
-function preservedMinutes(date: string, preserved: Map<string, string[]>, durationOf: (stepId: string) => number): number {
-  let total = 0;
-  for (const [stepId, dates] of preserved) {
-    if (dates.includes(date)) total += durationOf(stepId);
-  }
-  return total;
-}
-
-function blockedDates(steps: Set<string>, preserved: Map<string, string[]>, dates: string[]): Map<string, Set<string>> {
-  const candidate = new Set(dates);
-  const blocked = new Map<string, Set<string>>();
-  for (const stepId of steps) {
-    const datesForStep = new Set((preserved.get(stepId) ?? []).filter(date => candidate.has(date)));
-    blocked.set(stepId, datesForStep);
-  }
-  return blocked;
-}
-
-function preservedOnDate(date: string, steps: Set<string>, preserved: Map<string, string[]>): number {
-  let count = 0;
-  for (const stepId of steps) {
-    if ((preserved.get(stepId) ?? []).includes(date)) count += 1;
-  }
-  return count;
 }
 
 function normalizeLimit(value: number | undefined): number {

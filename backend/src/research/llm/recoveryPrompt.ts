@@ -21,7 +21,7 @@ export type RecoveryTaskView = {
   requiredRecovery: RequiredRecoveryItem[];
 };
 
-const SYSTEM_PROMPT = [
+export const RECOVERY_SYSTEM_PROMPT = [
   'You assign recovery dates for one goal. Return only one JSON object.',
   'Schema: {"feasibility":"FEASIBLE"|"INFEASIBLE"|"NOT_EVALUABLE","assignments":[{"itemId":"R1","recoveryDate":"YYYY-MM-DD"}]}',
   'Full recovery assigns each schedulingContext.required itemId exactly once. Use only those itemIds. Do not copy DONE dates or other scheduled activities.',
@@ -39,7 +39,7 @@ export function snapshotHash(snapshot: ProgressSnapshot): string {
 
 export function buildInitialMessages(task: RecoveryTaskView): LlmMessage[] {
   return [
-    { role: 'system', content: SYSTEM_PROMPT },
+    { role: 'system', content: RECOVERY_SYSTEM_PROMPT },
     { role: 'user', content: JSON.stringify(taskContext(task)) },
   ];
 }

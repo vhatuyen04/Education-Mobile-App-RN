@@ -484,12 +484,37 @@ for (const { recovered, existing, limit, expected } of [
       ],
       completions: [],
     });
-    const result = verifyRecoveryPlan(snapshot, {
+    const plan = {
       goalId: snapshot.goal.id,
       activities: [{ activityId: 'recovery', stepId: 'recovery', date: workloadDate, durationMinutes: recovered }],
-    }, { dailyWorkloadLimitMinutes: limit, availability: openWorkload, requiredRecovery });
-
-    assert.equal(result.checks.find(check => check.code === 'WORKLOAD')?.status, expected);
-    assert.equal(result.dateVerdict, expected === 'NOT_EVALUATED' ? 'UNKNOWN' : expected);
+    };
+    for (const workloadScope of [undefined, 'recovery_dates'] as const) {
+      const result = verifyRecoveryPlan(snapshot, plan, {
+        dailyWorkloadLimitMinutes: limit, availability: openWorkload, requiredRecovery, workloadScope,
+      });
+      assert.equal(result.checks.find(check => check.code === 'WORKLOAD')?.status, expected);
+      assert.equal(result.dateVerdict, expected === 'NOT_EVALUATED' ? 'UNKNOWN' : expected);
+    }
   });
 }
+
+test('the product workload scope ignores existing overload on a completed date that receives no recovery', () => {
+  const common = { description: null, repeat: null, repeatDay: null, repeatMonth: null };
+  const snapshot = buildProgressSnapshot({
+    goal: { id: 'workload', title: 'Workload', createdAt: '2026-11-17', deadline: workloadDate, completed: false, failedAt: null },
+    asOf: '2026-11-21',
+    steps: [
+      { ...common, id: 'recovery', order: 0, text: 'Recovery', dueAt: '2026-11-20', durationMinutes: 20 },
+      { ...common, id: 'background', order: 1, text: 'Background', dueAt: '2026-11-21', durationMinutes: 35 },
+    ],
+    completions: [{ stepId: 'background', date: '2026-11-21' }],
+  });
+  const plan = {
+    goalId: snapshot.goal.id, activities: [
+      { activityId: 'recovery', stepId: 'recovery', date: workloadDate },
+    ],
+  };
+  const constraints = { dailyWorkloadLimitMinutes: 20, requiredRecovery: [{ stepId: 'recovery', missedDate: '2026-11-20' }] };
+  assert.ok(codes(verifyRecoveryPlan(snapshot, plan, constraints)).includes('WORKLOAD_EXCEEDED'));
+  assert.equal(verifyRecoveryPlan(snapshot, plan, { ...constraints, workloadScope: 'recovery_dates' }).dateVerdict, 'PASS');
+});

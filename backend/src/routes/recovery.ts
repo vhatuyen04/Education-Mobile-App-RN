@@ -3,8 +3,9 @@ import type { Prisma, PrismaClient } from '@prisma/client';
 import { Router, type Request, type Response } from 'express';
 import { z } from 'zod/v4';
 import { GoalLifecycleError, withLockedGoal } from '../goals/goalCriticalSection.js';
-import { loadRecoveryContext, publicRecoveryContext, RECOVERY_ITEM_LIMIT } from '../goals/recoveryContext.js';
-import { recoveryPlanner } from '../goals/recoveryPlanning.js';
+import { loadRecoveryContext, occurrenceKey, publicRecoveryContext, RECOVERY_ITEM_LIMIT, resolveRecoveryScope } from '../goals/recoveryContext.js';
+import { recoveryPlanner, verifyRecoveryMoves } from '../goals/recoveryPlanning.js';
+import { canonicalMoves, searchPartialRecovery } from '../goals/partialRecovery.js';
 import { isRealCivilDate, utcMidnightFromCivil } from '../goals/recurrenceSchedule.js';
 import { createOpenAiRecoveryClient, type LlmClient } from '../research/llm/llmClient.js';
 
@@ -21,17 +22,37 @@ const availability = z.strictObject({
 }).refine(value =>
   new Set(value.unavailableWeekdays).size === value.unavailableWeekdays.length &&
   new Set(value.unavailableDates).size === value.unavailableDates.length);
-const limitsSchema = z.strictObject({
+const limitFields = {
   availability: availability.nullish(), dailyWorkloadLimitMinutes: minutes.nullish(),
   unrestrictedWorkload: z.literal(true).optional(),
-}).refine(value => !value.unrestrictedWorkload || (value.availability === null && value.dailyWorkloadLimitMinutes == null));
-const assignment = z.strictObject({ itemId: z.string().regex(/^R[1-9][0-9]?$/), recoveryDate: civilDate });
-const claimsSchema = z.strictObject({
+};
+const consistentLimits = (value: { unrestrictedWorkload?: true; availability?: unknown; dailyWorkloadLimitMinutes?: number | null }) =>
+  !value.unrestrictedWorkload || (value.availability === null && value.dailyWorkloadLimitMinutes == null);
+const limitsSchema = z.strictObject(limitFields).refine(consistentLimits);
+const selectedSteps = z.array(z.string().trim().min(1).max(128)).min(1)
+  .refine(ids => new Set(ids).size === ids.length);
+const plansSchema = z.strictObject({ ...limitFields, selectedStepIds: selectedSteps.optional() }).refine(consistentLimits);
+const assignment = z.strictObject({ itemId: z.string().regex(/^R(?:[1-9][0-9]?|100)$/), recoveryDate: civilDate });
+const commonClaims = {
   userId: z.string(), goalId: z.string(), fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
-  expiresAt: z.number().int(), assignments: z.array(assignment).min(1).max(RECOVERY_ITEM_LIMIT), limits: limitsSchema,
+  expiresAt: z.number().int(), limits: limitsSchema,
+  selectedStepIds: selectedSteps.max(RECOVERY_ITEM_LIMIT).optional(),
+};
+const move = z.strictObject({ stepId: z.string().min(1).max(128), missedDate: civilDate, recoveryDate: civilDate });
+const scopedClaims = z.strictObject({
+  ...commonClaims, version: z.union([z.literal(2), z.literal(3)]), requestedScopeHash: z.string().regex(/^[a-f0-9]{64}$/),
+  moves: z.array(move).min(1).max(RECOVERY_ITEM_LIMIT),
 });
-const applySchema = z.strictObject({ applyToken: z.string().max(16_384).regex(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/) });
+const claimsSchema = z.union([scopedClaims, z.strictObject({
+  ...commonClaims, assignments: z.array(assignment).min(1).max(RECOVERY_ITEM_LIMIT),
+})]);
+// A 100-item token can also carry 100 selected step IDs and 366 unavailable dates.
+const applySchema = z.strictObject({ applyToken: z.string().max(48_000).regex(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/) });
 type Claims = z.infer<typeof claimsSchema>;
+
+function scopeHash(scope: Array<{ stepId: string; missedDate: string }>) {
+  return createHash('sha256').update(JSON.stringify(scope.map(item => occurrenceKey(item.stepId, item.missedDate)).sort())).digest('hex');
+}
 
 function parse<T>(schema: z.ZodType<T>, value: unknown): T {
   const result = schema.safeParse(value);
@@ -117,50 +138,74 @@ export function createRecoveryRouter(options: Options) {
   }));
 
   router.post('/plans', handle(async (req, res, goalId, userId) => {
-    const limits = parse(limitsSchema, req.body ?? {});
+    const { selectedStepIds, ...limits } = parse(plansSchema, req.body ?? {});
     const context = await withActiveGoal(goalId, userId, tx => loadRecoveryContext(tx, userId, goalId, now()));
-    if (context.eligible.length > RECOVERY_ITEM_LIMIT) throw new GoalLifecycleError(409, 'Recovery scope exceeds 48 occurrences');
+    const selected = resolveRecoveryScope(context, selectedStepIds);
     if (context.snapshot.goal.deadline && context.snapshot.window.truncatedFuture) {
       throw new GoalLifecycleError(409, 'Goal deadline exceeds the recovery planning horizon');
     }
-    const base = { ...publicRecoveryContext(context), limits };
-    if (!context.eligible.length) {
+    const base = { ...publicRecoveryContext(context), limits, selected };
+    if (!selected.length) {
       res.json({ ...base, outcome: 'NO_ELIGIBLE_MISSES', candidates: [], provisional: [], recommendedCandidateId: null });
       return;
     }
-    const planner = recoveryPlanner(context, limits);
+    const planner = recoveryPlanner(context, limits, selected);
     const result = await planner.generate((options.model ?? recoveryModel)());
+    const diagnostics = Object.values(result.candidates).map(({ source, status, reason, verdict, violationCodes, notEvaluated }) =>
+      ({ source, status, reason, verdict, violationCodes, notEvaluated }));
+    const fullDiagnostics = {
+      ruleReasons: result.ruleReasons,
+      ...(planner.dateShortfalls.length > 0 && { dateShortfalls: planner.dateShortfalls }),
+      diagnostics,
+    };
+    const requestedScopeHash = scopeHash(selected);
+    function withApplyToken<T extends { moves: z.infer<typeof move>[] }>(candidate: T) {
+      const expiresAt = now().getTime() + 15 * 60_000;
+      return { ...candidate, expiresAt, applyToken: issue({
+        version: 3, userId, goalId, fingerprint: context.fingerprint, expiresAt, limits, selectedStepIds,
+        requestedScopeHash, moves: candidate.moves,
+      }, options.secret()) };
+    }
+
+    if (result.outcome === 'INFEASIBLE') {
+      const partial = searchPartialRecovery(context, limits, selected, planner.dateShortfalls);
+      // For a one-item request, the full proof already rules out every nonempty subset.
+      const provenZero = selected.length === 1 || partial.provenZero;
+      const candidates = partial.candidates.map(candidate => withApplyToken({
+        ...candidate, source: 'A' as const, id: createHash('sha256').update(JSON.stringify(candidate.moves)).digest('hex'),
+      }));
+      res.json({
+        ...base, ...fullDiagnostics,
+        outcome: candidates.length ? 'VERIFIED_PARTIAL_WINDOW_RECOVERY' : provenZero ? 'INFEASIBLE' : 'SEARCH_FAILED',
+        fullRecoveryInfeasible: true, candidates, provisional: [], recommendedCandidateId: candidates[0]?.id ?? null,
+        partialSearch: { probes: partial.probes, searchNodes: partial.searchNodes, budgetReached: partial.budgetReached, excluded: partial.excluded },
+      });
+      return;
+    }
     const seen = new Set<string>();
     const candidates = [];
     const provisional = [];
     let recommendedCandidateId: string | null = null;
     for (const source of ['A', 'B', 'C'] as const) {
       const candidate = result.candidates[source];
-      if (!candidate.assignments || candidate.assignments.length !== context.eligible.length) continue;
+      if (!candidate.assignments || candidate.assignments.length !== selected.length) continue;
       const { moves, verification } = planner.check(candidate.assignments);
-      const full = verification.rawCoverage.covered === context.eligible.length;
-      const pass = verification.dateVerdict === 'PASS' && verification.verifiedCoverage.covered === context.eligible.length;
+      const full = verification.rawCoverage.covered === selected.length;
+      const pass = verification.dateVerdict === 'PASS' && verification.verifiedCoverage.covered === selected.length;
       const unknown = verification.dateVerdict === 'UNKNOWN' && full && !verification.violationCodes.length;
       if (!pass && !unknown) continue;
-      const canonical = [...moves].sort((a, b) => a.stepId.localeCompare(b.stepId) || a.missedDate.localeCompare(b.missedDate));
+      const canonical = canonicalMoves(moves);
       const id = createHash('sha256').update(JSON.stringify(canonical)).digest('hex');
       if (source === result.selectedVerified && pass) recommendedCandidateId = id;
       if (seen.has(id)) continue;
       seen.add(id);
       const view = { id, source, moves: canonical, quality: candidate.quality, verification };
       if (unknown) provisional.push(view);
-      else {
-        const expiresAt = now().getTime() + 15 * 60_000;
-        candidates.push({ ...view, expiresAt, applyToken: issue({
-          userId, goalId, fingerprint: context.fingerprint, expiresAt, limits, assignments: candidate.assignments,
-        }, options.secret()) });
-      }
+      else candidates.push(withApplyToken(view));
     }
     res.json({
       ...base, outcome: result.outcome === 'VERIFIED_FULL_RECOVERY' ? 'VERIFIED_WINDOW_RECOVERY' : result.outcome,
-      candidates, provisional, recommendedCandidateId,
-      diagnostics: Object.values(result.candidates).map(({ source, status, verdict, violationCodes, notEvaluated }) =>
-        ({ source, status, verdict, violationCodes, notEvaluated })),
+      ...fullDiagnostics, candidates, provisional, recommendedCandidateId,
     });
   }));
 
@@ -173,11 +218,19 @@ export function createRecoveryRouter(options: Options) {
       if (claims.expiresAt <= currentTime.getTime()) throw new GoalLifecycleError(409, 'Recovery plan expired');
       const context = await loadRecoveryContext(tx, userId, goalId, currentTime);
       if (claims.fingerprint !== context.fingerprint) throw new GoalLifecycleError(409, 'Recovery context changed');
-      const { moves, verification } = recoveryPlanner(context, claims.limits).check(claims.assignments);
-      if (verification.dateVerdict !== 'PASS' || verification.verifiedCoverage.covered !== context.eligible.length ||
-          moves.length !== context.eligible.length || !moves.length) {
+      const selected = resolveRecoveryScope(context, claims.selectedStepIds);
+      if ('version' in claims && claims.requestedScopeHash !== scopeHash(selected)) {
+        throw new GoalLifecycleError(409, 'Recovery scope changed');
+      }
+      const checked = 'version' in claims
+        ? verifyRecoveryMoves(context, claims.limits, selected, claims.moves, claims.version === 3 ? 'recovery_dates' : 'all_dates')
+        : recoveryPlanner(context, claims.limits, selected, 'all_dates').check(claims.assignments);
+      const expected = 'version' in claims ? claims.moves.length : selected.length;
+      if (!checked || checked.verification.dateVerdict !== 'PASS' || checked.verification.verifiedCoverage.covered !== expected ||
+          checked.moves.length !== expected || !expected) {
         throw new GoalLifecycleError(409, 'Recovery plan is no longer applicable');
       }
+      const moves = canonicalMoves(checked.moves);
       await tx.goalRecoveryMove.createMany({
         data: moves.map(({ stepId, missedDate, recoveryDate }) => ({
           goalId, stepId, missedDate: utcMidnightFromCivil(missedDate)!, recoveryDate: utcMidnightFromCivil(recoveryDate)!,

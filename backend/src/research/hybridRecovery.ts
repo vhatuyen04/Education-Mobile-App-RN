@@ -1,8 +1,9 @@
 import { performance } from 'node:perf_hooks';
+import type { RecoveryWorkloadScope } from '../goals/verifyRecoveryPlan.js';
 import { LLM_MAX_OUTPUT_TOKENS, LLM_TEMPERATURE, type LlmClient, type LlmMessage } from './llm/llmClient.js';
 import { runLlmRecovery } from './llm/llmRecoveryLoop.js';
 import { parseRecoveryPlan, type ItemAssignment, type PlanFeasibility } from './llm/parseRecoveryPlan.js';
-import { buildInitialMessages } from './llm/recoveryPrompt.js';
+import { RECOVERY_SYSTEM_PROMPT } from './llm/recoveryPrompt.js';
 import { createResearchService, type ResearchToolResult } from './mcp/service.js';
 
 export const HYBRID_PROMPT_VERSION = 'tdk-hybrid-v1';
@@ -32,7 +33,9 @@ type HybridCandidate = {
   outputTokens: number | null;
 };
 
-function makeScorer(context: Context) {
+export function makeScorer(context: Pick<Context, 'required' | 'candidateDates' | 'deadline'> & {
+  steps: Array<Pick<Context['steps'][number], 'stepId' | 'durationMinutes'>>;
+}, workloadScope?: RecoveryWorkloadScope) {
   const minutesByStep = new Map(context.steps.map(step => [step.stepId, step.durationMinutes]));
   const minutesByItem = new Map(context.required.map(item => [item.itemId, minutesByStep.get(item.stepId) ?? null]));
   const horizon = context.candidateDates;
@@ -40,8 +43,9 @@ function makeScorer(context: Context) {
     [...minutesByItem.values()].every(duration => duration != null);
   return (assignments: ItemAssignment[]): Quality => {
     let minRemainingMinutes: number | null = null;
-    if (measurableLoad && horizon) {
-      const capacity = new Map(horizon.map(day => [day.date, day.remainingMinutes]));
+    const touched = workloadScope === 'recovery_dates' ? new Set(assignments.map(item => item.recoveryDate)) : null;
+    if (horizon && (touched ? touched.size > 0 : measurableLoad)) {
+      const capacity = new Map(horizon.filter(day => !touched || touched.has(day.date)).map(day => [day.date, day.remainingMinutes]));
       for (const { itemId, recoveryDate } of assignments) {
         const remaining = capacity.get(recoveryDate);
         const duration = minutesByItem.get(itemId);
@@ -84,7 +88,13 @@ function isVerified(candidate: HybridCandidate) {
 }
 
 export function createHybridPlanner(service = createResearchService()) {
-  return async function runHybridRecovery(input: { caseId: string; client: LlmClient; dispatch?: Dispatch }) {
+  return async function runHybridRecovery(input: {
+    caseId: string;
+    client: LlmClient;
+    dispatch?: Dispatch;
+    formatContext?: (context: Context) => string;
+    workloadScope?: RecoveryWorkloadScope;
+  }) {
     const started = performance.now();
     const { caseId, client, dispatch = service.dispatch } = input;
     const task = service.getDirectTask(caseId);
@@ -93,10 +103,11 @@ export function createHybridPlanner(service = createResearchService()) {
     if (!contextResult || !('candidateDates' in contextResult)) throw new Error('Recovery context unavailable.');
     const context = contextResult;
     const { required, candidateDates, ...progress } = context;
-    const score = makeScorer(context);
+    const score = makeScorer(context, input.workloadScope);
     const messages: LlmMessage[] = [
-      buildInitialMessages(task)[0],
-      { role: 'user', content: JSON.stringify({ caseId, ...progress, schedulingContext: { required, candidateDates } }) },
+      { role: 'system', content: RECOVERY_SYSTEM_PROMPT },
+      { role: 'user', content: input.formatContext?.(context) ??
+        JSON.stringify({ caseId, ...progress, schedulingContext: { required, candidateDates } }) },
     ];
     const candidates = { A: blank('A'), B: blank('B'), C: blank('C') };
 

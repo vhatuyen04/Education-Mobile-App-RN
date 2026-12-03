@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors } from '../theme/colors';
 import { Button } from './Button';
-import { shiftMonth } from '../utils/stepOccurrences';
+import { MonthCalendar, monthOf } from './MonthCalendar';
 import {
   REPLACE_CHANGES,
   applyPending,
@@ -41,7 +41,6 @@ const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const WEEK_LABEL = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTH_MAX = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-const HEADS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
 type Props = {
   visible: boolean;
@@ -70,7 +69,6 @@ export function SchedulePickerModal({ visible, initialText, range, onCancel, onC
 
   const summary = useMemo(() => selectionState(draft, range), [draft, range]);
   const confirmed = useMemo(() => scheduleTextFromDraft(draft, range), [draft, range]);
-  const cells = useMemo(() => monthCells(cursor.year, cursor.month), [cursor]);
   const end = endForDisplay(draft, range);
   const repeating = draft.preset === 'daily' || draft.preset === 'weekly' || draft.preset === 'monthly' || draft.preset === 'yearly';
   const showEnd = repeating && isCustomized(draft, range);
@@ -176,26 +174,11 @@ export function SchedulePickerModal({ visible, initialText, range, onCancel, onC
             </>
           ) : null}
 
-          <View style={styles.monthHeader}>
-            <Pressable onPress={() => setCursor(shiftMonth(cursor.year, cursor.month, -1))} hitSlop={8} style={styles.nav}><Text style={styles.navText}>‹</Text></Pressable>
-            <Text style={styles.month}>{MONTHS[cursor.month - 1]} {cursor.year}</Text>
-            <Pressable onPress={() => setCursor(shiftMonth(cursor.year, cursor.month, 1))} hitSlop={8} style={styles.nav}><Text style={styles.navText}>›</Text></Pressable>
-          </View>
-          <View style={styles.weekRow}>{HEADS.map((label, index) => <Text key={`${label}-${index}`} style={styles.head}>{label}</Text>)}</View>
-          <View style={styles.grid}>
-            {cells.map((date, index) => {
-              if (!date) return <View key={`empty-${index}`} style={styles.cell} />;
-              const selected = isDateSelected(draft, date, range);
-              const enabled = date >= range.start && (!range.deadline || date <= range.deadline);
-              return (
-                <Pressable key={date} disabled={!enabled} onPress={() => onDay(date)} style={styles.cell}>
-                  <View style={[styles.day, selected ? styles.dayOn : null, !enabled ? styles.dayOff : null, pickingEnd && end === date ? styles.dayEnd : null]}>
-                    <Text style={[styles.dayText, selected ? styles.dayTextOn : null]}>{Number(date.slice(8))}</Text>
-                  </View>
-                </Pressable>
-              );
-            })}
-          </View>
+          <MonthCalendar cursor={cursor} onMonthChange={setCursor} onDay={onDay} getDayState={date => ({
+            selected: isDateSelected(draft, date, range),
+            disabled: date < range.start || (range.deadline != null && date > range.deadline),
+            end: pickingEnd && end === date,
+          })} />
 
           <Text style={styles.count}>{summary.label}</Text>
           <Text style={styles.summary}>{summaryLine(draft, confirmed, range)}</Text>
@@ -232,22 +215,6 @@ function summaryLine(draft: PickerDraft, result: { text: string } | { error: str
   return result.text ? compactScheduleLabel(result.text) : 'No schedule';
 }
 
-function monthOf(date: string): { year: number; month: number } {
-  const [year, month] = date.split('-').map(Number);
-  if (!year || !month) return { year: 2026, month: 1 };
-  return { year, month };
-}
-
-function monthCells(year: number, month: number): Array<string | null> {
-  const first = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7;
-  const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
-  const cells: Array<string | null> = Array.from({ length: first }, () => null);
-  for (let day = 1; day <= count; day += 1) {
-    cells.push(`${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
-  }
-  return cells;
-}
-
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   title: { color: colors.text, fontSize: 20, fontWeight: '800', paddingHorizontal: 16, paddingTop: 8 },
@@ -258,20 +225,6 @@ const styles = StyleSheet.create({
   chipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
   chipText: { color: colors.text, fontWeight: '700' },
   chipTextOn: { color: '#04101F' },
-  monthHeader: { marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  month: { color: colors.text, fontSize: 16, fontWeight: '800' },
-  nav: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  navText: { color: colors.text, fontSize: 28, fontWeight: '700' },
-  weekRow: { flexDirection: 'row' },
-  head: { width: '14.285%', textAlign: 'center', color: colors.muted, fontWeight: '700', fontSize: 12 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  cell: { width: '14.285%', height: 44, alignItems: 'center', justifyContent: 'center' },
-  day: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  dayOn: { backgroundColor: colors.primary },
-  dayOff: { opacity: 0.35 },
-  dayEnd: { borderWidth: 1, borderColor: colors.warning },
-  dayText: { color: colors.text, fontWeight: '700' },
-  dayTextOn: { color: '#04101F' },
   count: { color: colors.text, marginTop: 12, fontWeight: '800' },
   summary: { color: colors.muted, marginTop: 4 },
   endRow: { marginTop: 8, minHeight: 44, justifyContent: 'center' },

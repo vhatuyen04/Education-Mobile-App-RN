@@ -29,14 +29,34 @@ export function buildSchedulingContext(input: {
   const requiredSteps = new Set(input.requiredRecovery.map(item => item.stepId));
   const limit = planningLimit(input.constraints);
   const steps = new Map(input.snapshot.steps.map(step => [step.id, step]));
+  const recoveryDatesOnly = input.constraints.workloadScope === 'recovery_dates';
+  const loadByDate = new Map<string, { minimumMinutes: number; unknown: boolean }>();
+  if (limit != null) {
+    for (const occurrence of input.snapshot.occurrences) {
+      const occupies = occurrence.status === 'DONE' ||
+        (!requiredSteps.has(occurrence.stepId) && (occurrence.status === 'TODO' || occurrence.status === 'FUTURE'));
+      if (!occupies) continue;
+      const minutes = positive(steps.get(occurrence.stepId)?.taskDurationMinutes);
+      const load = loadByDate.get(occurrence.date) ?? { minimumMinutes: 0, unknown: false };
+      load.minimumMinutes += minutes ?? 1;
+      load.unknown ||= minutes == null;
+      loadByDate.set(occurrence.date, load);
+    }
+  }
+  const room = (date: string) => limit == null ? Infinity : limit - (loadByDate.get(date)?.minimumMinutes ?? 0);
+  const candidateDates = recoveryDatesOnly ? dates.filter(date => room(date) > 0) : dates;
   return {
     required: input.requiredRecovery.map((item, index) => ({
       itemId: `R${index + 1}`,
       stepId: item.stepId,
       missedDate: item.missedDate,
-      eligibleDates: eligibleFor(item, dates, input.snapshot, steps.get(item.stepId)),
+      eligibleDates: eligibleFor(item, recoveryDatesOnly
+        ? candidateDates.filter(date => room(date) >= (positive(steps.get(item.stepId)?.taskDurationMinutes) ?? 1))
+        : candidateDates, input.snapshot, steps.get(item.stepId)),
     })),
-    candidateDates: dates.map(date => ({ date, remainingMinutes: remainingMinutes(date, limit, input.snapshot, requiredSteps) })),
+    candidateDates: candidateDates.map(date => ({
+      date, remainingMinutes: limit == null || loadByDate.get(date)?.unknown ? null : room(date),
+    })),
   };
 }
 
@@ -63,27 +83,6 @@ function eligibleFor(
     snapshot.occurrences.filter(occurrence => occurrence.stepId === item.stepId && occurrence.status === 'DONE').map(occurrence => occurrence.date)
   );
   return dates.filter(date => date !== item.missedDate && !done.has(date));
-}
-
-function remainingMinutes(
-  date: string,
-  limit: number | null,
-  snapshot: ProgressSnapshot,
-  requiredSteps: Set<string>
-): number | null {
-  if (limit == null) return null;
-  const steps = new Map(snapshot.steps.map(step => [step.id, step]));
-  let used = 0;
-  for (const occurrence of snapshot.occurrences) {
-    if (occurrence.date !== date) continue;
-    const other = !requiredSteps.has(occurrence.stepId);
-    const occupies = occurrence.status === 'DONE' || (other && (occurrence.status === 'TODO' || occurrence.status === 'FUTURE'));
-    if (!occupies) continue;
-    const minutes = positive(steps.get(occurrence.stepId)?.taskDurationMinutes);
-    if (minutes == null) return null;
-    used += minutes;
-  }
-  return limit - used;
 }
 
 function planningLimit(constraints: RecoveryConstraints): number | null {

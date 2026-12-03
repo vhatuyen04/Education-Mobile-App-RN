@@ -24,9 +24,13 @@ export type RecoveryPlan = {
   activities: RecoveryActivity[];
 };
 
+export type RecoveryWorkloadScope = 'all_dates' | 'recovery_dates';
+
 export type RecoveryConstraints = {
   /** Explicit cap supplied by the experiment. Null or omitted cannot be evaluated. */
   dailyWorkloadLimitMinutes?: number | null;
+  /** Historical callers default to all dates. Product recovery checks assignment dates. */
+  workloadScope?: RecoveryWorkloadScope;
   /** Omitted: this call does not judge availability. Null: the user did not specify it. */
   availability?: UserAvailability | null;
   /** Omitted: completeness is not judged. An empty list is a real empty recovery request. */
@@ -395,6 +399,7 @@ export function verifyRecoveryPlan(
       addLoad(occurrence.date, stepMinutes(stepById.get(occurrence.stepId)?.taskDurationMinutes));
     }
     for (const [date, load] of [...loads].sort(([left], [right]) => left.localeCompare(right))) {
+      if (constraints.workloadScope === 'recovery_dates' && !recoveryDates.has(date)) continue;
       // A scheduled or assigned activity requires at least one minute.
       const lowerBound = load.knownMinutes + load.unknownActivities;
       if (lowerBound > limit) {
