@@ -3,8 +3,10 @@ import { Server, specTypeSchemas } from '@modelcontextprotocol/server';
 import { NodeStreamableHTTPServerTransport, localhostHostValidation, localhostOriginValidation } from '@modelcontextprotocol/node';
 import type { ErrorRequestHandler, Request, RequestHandler, Response } from 'express';
 
+import { recoveryCardHtml, recoveryCardResource, RECOVERY_CARD_MIME, RECOVERY_CARD_URI } from './card.js';
 import { createProductTools } from './tools.js';
 import { resolveMcpToken } from './tokens.js';
+import { getConfig } from '../utils/config.js';
 
 const validateLocalHost = localhostHostValidation();
 const validateLocalOrigin = localhostOriginValidation();
@@ -61,6 +63,42 @@ function reject(res: Response, status: number, message: string) {
   }));
 }
 
+function headerText(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value.join(',') : value;
+}
+
+function loopbackHostname(value: string) {
+  return value === 'localhost' || value === '127.0.0.1' || value === '::1';
+}
+
+export function mcpRequestAllowed(req: Request) {
+  const published = mcpPublicOrigin();
+  if (!published) {
+    if (!isLoopbackAddress(req.socket?.remoteAddress)) return false;
+    const host = req.headers.host?.split(':')[0]?.replace(/^\[|\]$/g, '') ?? '';
+    if (!loopbackHostname(host)) return false;
+    const origin = headerText(req.headers.origin);
+    // Referrer-Policy: no-referrer makes a browser send "Origin: null" on a same-origin form POST.
+    if (!origin) return true;
+    if (origin === 'null') return headerText(req.headers['sec-fetch-site']) === 'same-origin';
+    try {
+      return loopbackHostname(new URL(origin).hostname);
+    } catch {
+      return false;
+    }
+  }
+  return requestIsSecure(req) && req.headers.host?.split(':')[0] === published.hostname;
+}
+
+export function confirmationOrigin(req: Request) {
+  const published = mcpPublicOrigin();
+  if (published) return published.origin;
+  const host = req.headers.host ?? '';
+  const name = host.split(':')[0]?.replace(/^\[|\]$/g, '');
+  if (name === '127.0.0.1' || name === 'localhost' || name === '::1') return 'http://' + host;
+  return 'http://127.0.0.1:' + getConfig().port;
+}
+
 function requestIsSecure(req: Request) {
   if (req.secure) return true;
   return process.env.MCP_TRUST_PROXY === 'true' && req.headers['x-forwarded-proto'] === 'https';
@@ -70,6 +108,12 @@ export function createMcpHandler(db: PrismaClient, now: () => Date = () => new D
   const tools = createProductTools(db, now);
   const listing = specTypeSchemas.ListToolsResult['~standard'].validate({ tools: tools.toolDefinitions });
   if (listing.issues) throw new Error('Invalid tool definitions: ' + JSON.stringify(listing.issues));
+  const resources = specTypeSchemas.ListResourcesResult['~standard'].validate({ resources: [recoveryCardResource] });
+  if (resources.issues) throw new Error('Invalid MCP resources: ' + JSON.stringify(resources.issues));
+  const card = specTypeSchemas.ReadResourceResult['~standard'].validate({
+    contents: [{ uri: RECOVERY_CARD_URI, mimeType: RECOVERY_CARD_MIME, text: recoveryCardHtml }],
+  });
+  if (card.issues) throw new Error('Invalid MCP card: ' + JSON.stringify(card.issues));
   return async (req, res) => {
     const remote = req.socket?.remoteAddress;
     const published = mcpPublicOrigin();
@@ -102,11 +146,17 @@ export function createMcpHandler(db: PrismaClient, now: () => Date = () => new D
       return;
     }
 
-    const server = new Server({ name: 'smartgoal', version: '1.0.0' }, { capabilities: { tools: {} } });
+    const server = new Server({ name: 'smartgoal', version: '1.0.0' }, { capabilities: { tools: {}, resources: {} } });
     const transport = new NodeStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+    const origin = confirmationOrigin(req);
+    server.setRequestHandler('resources/list', () => resources.value);
+    server.setRequestHandler('resources/read', request => {
+      if (request.params.uri !== RECOVERY_CARD_URI) throw new Error('Resource not found.');
+      return card.value;
+    });
     server.setRequestHandler('tools/list', () => listing.value);
     server.setRequestHandler('tools/call', async request => {
-      const result = await tools.dispatch(access, String(request.params.name), request.params.arguments);
+      const result = await tools.dispatch(access, String(request.params.name), request.params.arguments, origin);
       return { isError: !result.ok, content: [{ type: 'text', text: JSON.stringify(result) }] };
     });
     let closed = false;

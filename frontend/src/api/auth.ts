@@ -931,8 +931,30 @@ export function listMcpTokens(accessToken: string) {
   return getJsonAuth<McpTokenList>('/auth/me/mcp-tokens', accessToken);
 }
 
-export function createMcpToken(accessToken: string) {
-  return postJsonAuth<McpTokenRecord & { token: string; serverUrl: string; cursorConfig: string }>('/auth/me/mcp-tokens', {}, accessToken);
+export function createMcpToken(accessToken: string, body: { includeWrite?: boolean } = {}) {
+  return postJsonAuth<McpTokenRecord & { token: string; serverUrl: string; cursorConfig: string }>('/auth/me/mcp-tokens', body, accessToken);
+}
+
+export type RecoveryProposal = {
+  id: string;
+  goalId: string;
+  goalTitle: string;
+  expiresAt: string;
+  readable: boolean;
+  fullRecovery: boolean;
+  moves: Array<{ stepId: string; stepText: string; missedDate: string; recoveryDate: string }>;
+};
+
+export function listRecoveryProposals(accessToken: string) {
+  return getJsonAuth<{ proposals: RecoveryProposal[] }>('/auth/me/recovery-confirmations', accessToken);
+}
+
+export function applyRecoveryProposal(accessToken: string, id: string) {
+  return postJsonAuth<{ moves: RecoveryProposal['moves'] }>(
+    '/auth/me/recovery-confirmations/' + encodeURIComponent(id) + '/apply',
+    { confirm: true },
+    accessToken,
+  );
 }
 
 export function revokeMcpToken(accessToken: string, id: string) {

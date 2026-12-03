@@ -7,8 +7,11 @@ import { recoveryPlanner, verifyRecoveryMoves, type RecoveryLimits } from '../go
 import { searchPartialRecovery } from '../goals/partialRecovery.js';
 import { recoveryMoveSchema, recoveryPlanRequestSchema } from '../routes/recovery.js';
 import { RULE_SEARCH_NODE_LIMIT } from '../research/rulePlanner.js';
+import { issuePreparedApplication, ProposalLimitError, storeRecoveryConfirmation } from './confirmations.js';
+import { RECOVERY_CARD_URI } from './card.js';
 import type { McpScope } from './tokens.js';
 import { withPlannerSlot } from './plannerSlot.js';
+import { getConfig } from '../utils/config.js';
 
 const CONTEXT_BYTE_LIMIT = 256 * 1024;
 const listInput = z.strictObject({
@@ -27,6 +30,7 @@ const errors = {
   TOO_MANY_MISSES: 'The selection has more misses than the recovery limit.',
   CONTEXT_TOO_LARGE: 'Recovery context is too large.',
   PLANNER_BUSY: 'A recovery plan for this user is already running.',
+  PROPOSAL_LIMIT: 'Too many recovery proposals are waiting for confirmation.',
   INTERNAL_ERROR: 'Tool failed.',
 } as const;
 
@@ -34,7 +38,7 @@ function failure(code: keyof typeof errors) {
   return { ok: false as const, error: { code, message: errors[code] } };
 }
 
-type Access = { userId: string; scopes: readonly McpScope[] };
+type Access = { tokenId: string; userId: string; scopes: readonly McpScope[] };
 type ToolResult = { ok: true; data: unknown } | ReturnType<typeof failure>;
 
 function hasScope(access: Access, scope: McpScope) {
@@ -181,6 +185,13 @@ const toolDefinitions = [
     inputSchema: objectSchema(recoveryPlanRequestSchema, { properties: { ...goalProperty, ...movesProperty }, required: ['goalId', 'moves'] }),
     annotations: { readOnlyHint: true },
   },
+  {
+    name: 'prepare_recovery_application',
+    description: 'Prepare a verified recovery proposal for the owner to confirm in SmartGoal. This does not change the goal, and it does not issue an apply token.',
+    inputSchema: objectSchema(recoveryPlanRequestSchema, { properties: { ...goalProperty, ...movesProperty }, required: ['goalId', 'moves'] }),
+    annotations: { readOnlyHint: false },
+    _meta: { ui: { resourceUri: RECOVERY_CARD_URI } },
+  },
 ];
 
 function parsePlan(input: unknown) {
@@ -193,7 +204,7 @@ function parsePlan(input: unknown) {
 }
 
 export function createProductTools(db: PrismaClient, now: () => Date) {
-  async function dispatch(access: Access, name: string, input: unknown): Promise<ToolResult> {
+  async function dispatch(access: Access, name: string, input: unknown, confirmOrigin = 'http://127.0.0.1:' + getConfig().port): Promise<ToolResult> {
     try {
       if (name === 'list_goals') {
         if (!hasScope(access, 'goals:read')) return failure('INSUFFICIENT_SCOPE');
@@ -301,8 +312,52 @@ export function createProductTools(db: PrismaClient, now: () => Date) {
         return { ok: true, data: { ...report, outcome: report.dateVerdict, fullRecovery: report.fullRecovery } };
       }
 
+      if (name === 'prepare_recovery_application') {
+        if (!hasScope(access, 'recovery:write')) return failure('INSUFFICIENT_SCOPE');
+        if (!input || typeof input !== 'object' || Array.isArray(input)) return failure('INVALID_INPUT');
+        const id = goalInput.safeParse({ goalId: (input as { goalId?: unknown }).goalId });
+        const proposed = movesInput.safeParse({ moves: (input as { moves?: unknown }).moves });
+        const { goalId: _goalId, moves: _moves, ...rest } = input as Record<string, unknown>;
+        const limitsParsed = recoveryPlanRequestSchema.safeParse(rest);
+        if (!id.success || !proposed.success || !limitsParsed.success) return failure('INVALID_INPUT');
+        const context = await ownedContext(db, access.userId, id.data.goalId, now());
+        const selected = resolveRecoveryScope(context, limitsParsed.data.selectedStepIds);
+        const report = verifyOwnedMoves(context, limitsOf(limitsParsed.data), selected, proposed.data.moves);
+        if (report.dateVerdict !== 'PASS') {
+          return { ok: true, data: { ...report, outcome: report.dateVerdict, prepared: false, fullRecovery: false } };
+        }
+        const prepared = issuePreparedApplication({
+          userId: access.userId,
+          goalId: id.data.goalId,
+          fingerprint: context.fingerprint,
+          selected,
+          ...(limitsParsed.data.selectedStepIds ? { selectedStepIds: limitsParsed.data.selectedStepIds } : {}),
+          limits: limitsOf(limitsParsed.data),
+          moves: report.moves.map(({ stepId, missedDate, recoveryDate }) => ({ stepId, missedDate, recoveryDate })),
+          secret: getConfig().jwtAccessSecret,
+          now: now(),
+        });
+        const stored = await storeRecoveryConfirmation({
+          db, userId: access.userId, goalId: id.data.goalId, authId: access.tokenId,
+          applicationToken: prepared.applicationToken, now: now(),
+        });
+        return { ok: true, data: {
+          prepared: true,
+          confirmationId: stored.id,
+          confirmUrl: confirmOrigin + '/recovery-confirmations/' + stored.id,
+          expiresAt: stored.expiresAt,
+          outcome: report.fullRecovery ? 'VERIFIED_FULL_RECOVERY' : 'VERIFIED_PARTIAL_RECOVERY',
+          fullRecovery: report.fullRecovery,
+          requestedCount: report.requestedCount,
+          verifiedRecoverableCount: report.verifiedRecoverableCount,
+          remainingMissedCount: report.remainingMissedCount,
+          moves: report.moves.map(({ stepId, missedDate, recoveryDate }) => ({ stepId, missedDate, recoveryDate })),
+        } };
+      }
+
       return failure('UNKNOWN_TOOL');
     } catch (error) {
+      if (error instanceof ProposalLimitError) return failure('PROPOSAL_LIMIT');
       if (error instanceof GoalLifecycleError) {
         if (error.status === 404) return failure('NOT_FOUND');
         if (error.message.includes('at most')) return failure('TOO_MANY_MISSES');

@@ -2,8 +2,11 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { Prisma, type PrismaClient } from '@prisma/client';
 
 export const MCP_TOKEN_PREFIX = 'sgmcp_';
-export const MCP_SCOPES = ['goals:read', 'recovery:compute'] as const;
+export const MCP_READ_SCOPES = ['goals:read', 'recovery:compute'] as const;
+export const MCP_WRITE_SCOPE = 'recovery:write' as const;
+export const MCP_SCOPES = [...MCP_READ_SCOPES, MCP_WRITE_SCOPE] as const;
 export type McpScope = (typeof MCP_SCOPES)[number];
+export const MCP_AUTH_KIND = 'mcp_access_token';
 export const MCP_ACTIVE_TOKEN_LIMIT = 5;
 export const MCP_TOKEN_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -53,8 +56,9 @@ export function createMcpTokenMaterial(now = new Date()) {
   };
 }
 
-export async function issueMcpToken(db: PrismaClient, userId: string, now = new Date()): Promise<IssuedMcpToken> {
+export async function issueMcpToken(db: PrismaClient, userId: string, now = new Date(), includeWrite = false): Promise<IssuedMcpToken> {
   const material = createMcpTokenMaterial(now);
+  const scopes: McpScope[] = includeWrite ? [...MCP_SCOPES] : [...MCP_READ_SCOPES];
   const row = await db.$transaction(async tx => {
     const locked = await tx.$queryRaw<Array<{ id: string }>>(
       Prisma.sql`SELECT id FROM "User" WHERE id = ${userId} FOR UPDATE`
@@ -69,7 +73,7 @@ export async function issueMcpToken(db: PrismaClient, userId: string, now = new 
         userId,
         tokenHash: material.tokenHash,
         tokenPrefix: material.tokenPrefix,
-        scopes: [...MCP_SCOPES],
+        scopes,
         expiresAt: material.expiresAt,
       },
     });
@@ -78,7 +82,7 @@ export async function issueMcpToken(db: PrismaClient, userId: string, now = new 
     id: row.id,
     token: material.token,
     tokenPrefix: row.tokenPrefix,
-    scopes: [...MCP_SCOPES],
+    scopes,
     expiresAt: row.expiresAt,
     createdAt: row.createdAt,
   };
@@ -112,10 +116,11 @@ export async function resolveMcpToken(db: TokenDb, presented: string, now = new 
   const tokenHash = digest(presented);
   const row = await db.mcpAccessToken.findUnique({
     where: { tokenHash },
-    select: { tokenHash: true, userId: true, scopes: true, expiresAt: true, revokedAt: true },
+    select: { id: true, tokenHash: true, userId: true, scopes: true, expiresAt: true, revokedAt: true },
   });
   if (!row || !sameHash(tokenHash, row.tokenHash)) return null;
   if (row.revokedAt || row.expiresAt.getTime() <= now.getTime()) return null;
-  const scopes = row.scopes.filter((scope): scope is McpScope => scope === 'goals:read' || scope === 'recovery:compute');
-  return { userId: row.userId, scopes };
+  const scopes = row.scopes.filter((scope): scope is McpScope =>
+    scope === 'goals:read' || scope === 'recovery:compute' || scope === MCP_WRITE_SCOPE);
+  return { tokenId: row.id, userId: row.userId, scopes };
 }

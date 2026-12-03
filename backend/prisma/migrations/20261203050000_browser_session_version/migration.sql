@@ -1,0 +1,1 @@
+ALTER TABLE "User" ADD COLUMN "browserSessionVersion" INTEGER NOT NULL DEFAULT 0;

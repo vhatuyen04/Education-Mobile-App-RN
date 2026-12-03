@@ -623,11 +623,6 @@ export function GoalDetailScreen() {
                         {s.description ? <Text style={styles.meta}>{s.description}</Text> : null}
                         <Text style={styles.meta}>{schedulePhrase({ ...parseScheduleShortText(s.scheduleText), scheduleText: s.scheduleText })}</Text>
                         {shownDuration(s.durationText) ? <Text style={styles.meta}>{shownDuration(s.durationText)}</Text> : null}
-                        {s.recoveryMoves?.map(move => (
-                          <Text key={move.missedDate} style={styles.meta}>
-                            Recovery {formatStepDate(move.recoveryDate)} · missed {formatStepDate(move.missedDate)}
-                          </Text>
-                        ))}
                         {s.archivedAt ? <Text style={styles.meta}>History is read only</Text> : null}
                       </Pressable>
                     ) : (

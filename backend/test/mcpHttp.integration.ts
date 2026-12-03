@@ -135,9 +135,10 @@ test('authenticated MCP discovery, recovery checks, token revocation, and local-
     assert.ok(connected.transport.protocolVersion && cursorProtocols.includes(connected.transport.protocolVersion));
     const tools = await connected.client.listTools();
     assert.deepEqual(tools.tools.map(tool => tool.name), [
-      'list_goals', 'get_recovery_context', 'generate_rule_recovery_plan', 'verify_recovery_plan',
+      'list_goals', 'get_recovery_context', 'generate_rule_recovery_plan', 'verify_recovery_plan', 'prepare_recovery_application',
     ]);
-    assert.ok(tools.tools.every(tool => tool.annotations?.readOnlyHint));
+    assert.ok(tools.tools.filter(tool => tool.name !== 'prepare_recovery_application').every(tool => tool.annotations?.readOnlyHint));
+    assert.equal(tools.tools.find(tool => tool.name === 'prepare_recovery_application')?.annotations?.readOnlyHint, false);
 
     const goal = await prisma.goal.create({ data: { userId: owner.id, title: 'Private practice', createdAt: date(-40), dueAt: date(17) } });
     const step = await prisma.goalStep.create({ data: {

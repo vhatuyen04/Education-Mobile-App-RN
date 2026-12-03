@@ -52,8 +52,12 @@ type Claims = z.infer<typeof claimsSchema>;
 
 export { limitsSchema as recoveryLimitsSchema, plansSchema as recoveryPlanRequestSchema, move as recoveryMoveSchema };
 
-function scopeHash(scope: Array<{ stepId: string; missedDate: string }>) {
+export function recoveryScopeHash(scope: Array<{ stepId: string; missedDate: string }>) {
   return createHash('sha256').update(JSON.stringify(scope.map(item => occurrenceKey(item.stepId, item.missedDate)).sort())).digest('hex');
+}
+
+function scopeHash(scope: Array<{ stepId: string; missedDate: string }>) {
+  return recoveryScopeHash(scope);
 }
 
 function parse<T>(schema: z.ZodType<T>, value: unknown): T {
@@ -66,13 +70,20 @@ function mac(payload: string, secret: string) {
   return createHmac('sha256', secret).update('smartgoal:recovery-apply:v1\0').update(payload).digest();
 }
 
-function issue(claims: Claims, secret: string) {
+export const RECOVERY_APPLICATION_TTL_MS = 15 * 60_000;
+
+export function issueRecoveryApplication(claims: Claims, secret: string) {
   const payload = Buffer.from(JSON.stringify(claims)).toString('base64url');
   return payload + '.' + mac(payload, secret).toString('base64url');
 }
 
-function open(token: string, secret: string) {
+function issue(claims: Claims, secret: string) {
+  return issueRecoveryApplication(claims, secret);
+}
+
+export function openRecoveryApplication(token: string, secret: string) {
   const [payload, signature] = token.split('.');
+  if (!payload || !signature || token.split('.').length !== 2) throw new GoalLifecycleError(400, 'Invalid apply token');
   const actual = Buffer.from(signature, 'base64url');
   const expected = mac(payload, secret);
   if (actual.length !== expected.length || !timingSafeEqual(actual, expected) || actual.toString('base64url') !== signature) {
@@ -85,6 +96,51 @@ function open(token: string, secret: string) {
     throw new GoalLifecycleError(400, 'Invalid apply token');
   }
   return parse(claimsSchema, value);
+}
+
+function open(token: string, secret: string) {
+  return openRecoveryApplication(token, secret);
+}
+
+export async function commitRecoveryApplication(input: {
+  tx: Prisma.TransactionClient;
+  userId: string;
+  goalId: string;
+  applicationToken: string;
+  secret: string;
+  now: Date;
+  lockOwnedGoal: (tx: Prisma.TransactionClient, goalId: string, userId: string) =>
+    Promise<{ completed: boolean; failedAt: Date | null; deletedAt: Date | null } | null>;
+}) {
+  const claims = open(input.applicationToken, input.secret);
+  if (claims.userId !== input.userId || claims.goalId !== input.goalId) throw new GoalLifecycleError(400, 'Invalid apply token');
+  if (claims.expiresAt <= input.now.getTime()) throw new GoalLifecycleError(409, 'Recovery plan expired');
+  return withLockedGoal(async () => {
+    const owned = await input.lockOwnedGoal(input.tx, input.goalId, input.userId);
+    return owned && !owned.deletedAt ? owned : null;
+  }, async () => {
+    const context = await loadRecoveryContext(input.tx, input.userId, input.goalId, input.now);
+    if (claims.fingerprint !== context.fingerprint) throw new GoalLifecycleError(409, 'Recovery context changed');
+    const selected = resolveRecoveryScope(context, claims.selectedStepIds);
+    if ('version' in claims && claims.requestedScopeHash !== scopeHash(selected)) {
+      throw new GoalLifecycleError(409, 'Recovery scope changed');
+    }
+    const checked = 'version' in claims
+      ? verifyRecoveryMoves(context, claims.limits, selected, claims.moves, claims.version === 3 ? 'recovery_dates' : 'all_dates')
+      : recoveryPlanner(context, claims.limits, selected, 'all_dates').check(claims.assignments);
+    const expected = 'version' in claims ? claims.moves.length : selected.length;
+    if (!checked || checked.verification.dateVerdict !== 'PASS' || checked.verification.verifiedCoverage.covered !== expected ||
+        checked.moves.length !== expected || !expected) {
+      throw new GoalLifecycleError(409, 'Recovery plan is no longer applicable');
+    }
+    const moves = canonicalMoves(checked.moves);
+    await input.tx.goalRecoveryMove.createMany({
+      data: moves.map(({ stepId, missedDate, recoveryDate }) => ({
+        goalId: input.goalId, stepId, missedDate: utcMidnightFromCivil(missedDate)!, recoveryDate: utcMidnightFromCivil(recoveryDate)!,
+      })),
+    });
+    return { moves, context: publicRecoveryContext(await loadRecoveryContext(input.tx, input.userId, input.goalId, input.now)) };
+  });
 }
 
 function recoveryModel(): LlmClient {
@@ -213,33 +269,9 @@ export function createRecoveryRouter(options: Options) {
 
   router.post('/apply', handle(async (req, res, goalId, userId) => {
     const { applyToken } = parse(applySchema, req.body);
-    const applied = await withActiveGoal(goalId, userId, async tx => {
-      const claims = open(applyToken, options.secret());
-      if (claims.userId !== userId || claims.goalId !== goalId) throw new GoalLifecycleError(400, 'Invalid apply token');
-      const currentTime = now();
-      if (claims.expiresAt <= currentTime.getTime()) throw new GoalLifecycleError(409, 'Recovery plan expired');
-      const context = await loadRecoveryContext(tx, userId, goalId, currentTime);
-      if (claims.fingerprint !== context.fingerprint) throw new GoalLifecycleError(409, 'Recovery context changed');
-      const selected = resolveRecoveryScope(context, claims.selectedStepIds);
-      if ('version' in claims && claims.requestedScopeHash !== scopeHash(selected)) {
-        throw new GoalLifecycleError(409, 'Recovery scope changed');
-      }
-      const checked = 'version' in claims
-        ? verifyRecoveryMoves(context, claims.limits, selected, claims.moves, claims.version === 3 ? 'recovery_dates' : 'all_dates')
-        : recoveryPlanner(context, claims.limits, selected, 'all_dates').check(claims.assignments);
-      const expected = 'version' in claims ? claims.moves.length : selected.length;
-      if (!checked || checked.verification.dateVerdict !== 'PASS' || checked.verification.verifiedCoverage.covered !== expected ||
-          checked.moves.length !== expected || !expected) {
-        throw new GoalLifecycleError(409, 'Recovery plan is no longer applicable');
-      }
-      const moves = canonicalMoves(checked.moves);
-      await tx.goalRecoveryMove.createMany({
-        data: moves.map(({ stepId, missedDate, recoveryDate }) => ({
-          goalId, stepId, missedDate: utcMidnightFromCivil(missedDate)!, recoveryDate: utcMidnightFromCivil(recoveryDate)!,
-        })),
-      });
-      return { moves, context: publicRecoveryContext(await loadRecoveryContext(tx, userId, goalId, currentTime)) };
-    });
+    const applied = await options.db.$transaction(tx => commitRecoveryApplication({
+      tx, userId, goalId, applicationToken: applyToken, secret: options.secret(), now: now(), lockOwnedGoal: options.lockOwnedGoal,
+    }));
     res.status(201).json(applied);
   }));
 

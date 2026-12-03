@@ -48,6 +48,7 @@ model User {
   passwordHash       String
   name               String?
   refreshTokenHash   String?
+  browserSessionVersion Int @default(0)
   sportScore         Int?     @default(0)
   academyScore       Int?     @default(0)
   entertainmentScore Int?     @default(0)
@@ -65,6 +66,7 @@ model User {
   scoreHistoryPoints     ScoreHistoryPoint[]
   notifications         UserNotification[]
   mcpAccessTokens       McpAccessToken[]
+  recoveryConfirmations RecoveryConfirmation[]
 }
 
 model McpAccessToken {
@@ -80,6 +82,27 @@ model McpAccessToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, revokedAt, expiresAt])
+}
+
+// A pending external recovery proposal. authKind is mcp_access_token today and
+// can name a future OAuth grant without treating the row id as a credential.
+model RecoveryConfirmation {
+  id               String    @id @default(cuid())
+  userId           String
+  goalId           String
+  authKind         String
+  authId           String
+  applicationToken String    @db.Text
+  expiresAt        DateTime
+  consumedAt       DateTime?
+  invalidatedAt    DateTime?
+  createdAt        DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, consumedAt, expiresAt])
+  @@index([authKind, authId])
+  @@index([expiresAt])
 }
 
 model ScoreHistoryPoint {

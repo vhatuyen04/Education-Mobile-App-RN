@@ -3,7 +3,10 @@ import React, { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-import { createMcpToken, listMcpTokens, revokeMcpToken, type McpTokenRecord } from '../api/auth';
+import {
+  applyRecoveryProposal, createMcpToken, listMcpTokens, listRecoveryProposals, revokeMcpToken,
+  type McpTokenRecord, type RecoveryProposal,
+} from '../api/auth';
 import { useAuth } from '../auth/AuthContext';
 import { Button } from '../components/Button';
 import { Card } from '../components/Card';
@@ -18,15 +21,17 @@ export function ExternalAiScreen() {
   const [serverUrl, setServerUrl] = useState('');
   const [cursorConfig, setCursorConfig] = useState('');
   const [issuedToken, setIssuedToken] = useState<string | null>(null);
+  const [proposals, setProposals] = useState<RecoveryProposal[]>([]);
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
     if (!token) return;
     try {
-      const data = await listMcpTokens(token);
+      const [data, pending] = await Promise.all([listMcpTokens(token), listRecoveryProposals(token)]);
       setRows(data.tokens);
       setServerUrl(data.serverUrl);
       setCursorConfig(data.cursorConfig);
+      setProposals(pending.proposals);
     } catch (error: unknown) {
       toast(error instanceof Error ? error.message : 'Could not load MCP tokens');
     }
@@ -36,18 +41,32 @@ export function ExternalAiScreen() {
     void load();
   }, [load]));
 
-  async function generate() {
+  async function generate(includeWrite = false) {
     if (!token || busy) return;
     setBusy(true);
     try {
-      const issued = await createMcpToken(token);
+      const issued = await createMcpToken(token, includeWrite ? { includeWrite: true } : {});
       setIssuedToken(issued.token);
       setServerUrl(issued.serverUrl);
       setCursorConfig(issued.cursorConfig);
       await load();
-      toast('Token created. It is shown once on this screen.');
+      toast(includeWrite ? 'Write token created. It is shown once.' : 'Token created. It is shown once on this screen.');
     } catch (error: unknown) {
       toast(error instanceof Error ? error.message : 'Could not create a token');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function applyProposal(id: string) {
+    if (!token || busy) return;
+    setBusy(true);
+    try {
+      await applyRecoveryProposal(token, id);
+      await load();
+      toast('Recovery proposal applied');
+    } catch (error: unknown) {
+      toast(error instanceof Error ? error.message : 'Could not apply the proposal');
     } finally {
       setBusy(false);
     }
@@ -91,7 +110,11 @@ export function ExternalAiScreen() {
           <Text style={styles.body}>
             This token lets a local MCP client call four read-only tools: list goals, read recovery context, generate a rule recovery plan, and verify a proposed plan. It expires in 30 days and can be revoked here. Changing your password revokes every token. Logging out does not.
           </Text>
-          <Button title={busy ? 'Working…' : 'Generate access token'} variant="primary" onPress={generate} />
+          <Button title={busy ? 'Working…' : 'Generate access token'} variant="primary" onPress={() => void generate(false)} />
+          <Button title="Generate write token" onPress={() => void generate(true)} disabled={busy} />
+          <Text style={styles.body}>
+            A write token can prepare a recovery proposal. It still cannot apply one. Applying happens on this screen, or on the SmartGoal confirmation page, after you review the exact plan.
+          </Text>
           {issuedToken ? (
             <View style={styles.block}>
               <Text style={styles.label}>New token, shown once</Text>
@@ -127,6 +150,29 @@ export function ExternalAiScreen() {
           <Text style={styles.body}>
             On Windows, set the user variable SMARTGOAL_MCP_TOKEN, fully quit Cursor, and open it again. In Cursor Settings, open Tools & MCP and confirm the smartgoal server. Ask it to list your goals. A successful tool call is the connection. The token list here never changes to Connected.
           </Text>
+        </Card>
+
+        <Card>
+          <Text style={styles.section}>Pending recovery proposals</Text>
+          <Text style={styles.body}>Signing in is not the same as applying. Apply only after you recognise the assignments below.</Text>
+          {proposals.length ? proposals.map(proposal => (
+            <View key={proposal.id} style={styles.block}>
+              <Text style={styles.name}>{proposal.readable ? proposal.goalTitle : 'Unreadable proposal'}</Text>
+              <Text style={styles.meta}>
+                {proposal.fullRecovery ? 'Covers every current eligible miss' : 'Partial proposal'}
+                {' · '}
+                {proposal.moves.length} assignments
+                {' · '}
+                Expires {proposal.expiresAt.slice(0, 10)}
+              </Text>
+              {proposal.moves.map(move => (
+                <Text key={move.stepId + move.missedDate} style={styles.meta}>
+                  {move.stepText}: missed {move.missedDate}, recovery {move.recoveryDate}
+                </Text>
+              ))}
+              <Button title="Apply to SmartGoal" small disabled={!proposal.readable || busy} onPress={() => void applyProposal(proposal.id)} />
+            </View>
+          )) : <Text style={styles.body}>No proposals waiting.</Text>}
         </Card>
 
         <Card>

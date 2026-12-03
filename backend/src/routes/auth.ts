@@ -40,8 +40,10 @@ import {
 } from '../goals/proofSampling.js';
 import { GoalLifecycleError, withLockedGoal } from '../goals/goalCriticalSection.js';
 import { recoveryDateSelect } from '../goals/recoveryContext.js';
+import { invalidateConfirmationsForUser, revokeBrowserSessions } from '../mcp/confirmations.js';
 import { revokeMcpTokensForUser } from '../mcp/tokens.js';
 import { createMcpTokenRouter } from './mcpTokens.js';
+import { createRecoveryConfirmationApi } from './recoveryConfirmationApi.js';
 import { createRecoveryRouter } from './recovery.js';
 import {
   commitReplacement,
@@ -807,6 +809,19 @@ function getAccessTokenFromReq(req: Request): string | null {
   const m = raw.match(/^Bearer\s+(.+)$/i);
   return m ? m[1] : null;
 }
+
+authRouter.use('/me/recovery-confirmations', createRecoveryConfirmationApi({
+  db: prisma,
+  authenticate(req) {
+    const token = getAccessTokenFromReq(req);
+    if (!token || token.startsWith('sgmcp_')) return null;
+    try {
+      return verifyAccessToken(token).sub;
+    } catch {
+      return null;
+    }
+  },
+}));
 
 authRouter.use('/me/mcp-tokens', createMcpTokenRouter({
   db: prisma,
@@ -1575,12 +1590,18 @@ authRouter.post('/logout', async (req: Request, res: Response) => {
     return res.status(200).json({ ok: true });
   }
 
-  await writeRefreshHashIfUnchanged(
-    args => prismaAny.user.updateMany(args),
-    user.id,
-    user.refreshTokenHash,
-    null
-  );
+  const refreshTokenHash = user.refreshTokenHash;
+  const cleared = await prisma.$transaction(async tx => {
+    const updated = await writeRefreshHashIfUnchanged(
+      args => tx.user.updateMany(args),
+      user.id,
+      refreshTokenHash,
+      null,
+    );
+    if (updated) await revokeBrowserSessions(tx, user.id);
+    return updated;
+  });
+  if (!cleared) return res.status(200).json({ ok: true });
 
   return res.json({ ok: true });
 });
@@ -1902,8 +1923,9 @@ authRouter.put('/me/password', async (req: Request, res: Response) => {
 
   const nextHash = await bcrypt.hash(newPassword, 10);
   await prisma.$transaction(async tx => {
-    await tx.user.update({ where: { id: userId }, data: { passwordHash: nextHash } });
+    await tx.user.update({ where: { id: userId }, data: { passwordHash: nextHash, browserSessionVersion: { increment: 1 } } });
     await revokeMcpTokensForUser(tx, userId);
+    await invalidateConfirmationsForUser(tx, userId);
   });
 
   return res.json({ ok: true });

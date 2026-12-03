@@ -1,8 +1,10 @@
 import type { PrismaClient } from '@prisma/client';
 import { Router, type Request } from 'express';
 
+import { invalidateConfirmationsForAuth } from '../mcp/confirmations.js';
 import { cursorMcpConfig, mcpServerUrl } from '../mcp/http.js';
-import { issueMcpToken, listMcpTokens, McpTokenLimitError, revokeMcpToken } from '../mcp/tokens.js';
+import { issueMcpToken, listMcpTokens, MCP_AUTH_KIND, McpTokenLimitError, revokeMcpToken } from '../mcp/tokens.js';
+import { z } from 'zod/v4';
 
 type Options = {
   db: PrismaClient;
@@ -50,8 +52,13 @@ export function createMcpTokenRouter(options: Options) {
       res.status(401).json({ error: 'Invalid access token' });
       return;
     }
+    const parsed = z.strictObject({ includeWrite: z.boolean().optional() }).safeParse(req.body ?? {});
+    if (!parsed.success) {
+      res.status(400).json({ error: 'Invalid payload' });
+      return;
+    }
     try {
-      const issued = await issueMcpToken(options.db, userId, now());
+      const issued = await issueMcpToken(options.db, userId, now(), parsed.data.includeWrite === true);
       const serverUrl = mcpServerUrl(options.port());
       res.status(201).json({
         id: issued.id,
@@ -78,7 +85,12 @@ export function createMcpTokenRouter(options: Options) {
       res.status(401).json({ error: 'Invalid access token' });
       return;
     }
-    const revoked = await revokeMcpToken(options.db, userId, String(req.params.id), now());
+    const tokenId = String(req.params.id);
+    const revoked = await options.db.$transaction(async tx => {
+      const updated = await revokeMcpToken(tx, userId, tokenId, now());
+      if (updated) await invalidateConfirmationsForAuth(tx, MCP_AUTH_KIND, tokenId, now());
+      return updated;
+    });
     if (!revoked) {
       res.status(404).json({ error: 'Not found' });
       return;
