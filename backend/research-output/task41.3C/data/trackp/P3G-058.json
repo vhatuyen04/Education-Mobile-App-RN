@@ -1,0 +1,51 @@
+{
+  "scenarioId": "P3G-058",
+  "lookbackDays": 14,
+  "horizonDays": 366,
+  "futureHorizonDays": 365,
+  "itemLimit": 100,
+  "eligibleCount": 14,
+  "selectedCount": 14,
+  "workloadScope": "recovery_dates",
+  "outcome": "PARTIAL_RECOVERY",
+  "fullOutcome": "INFEASIBLE",
+  "fullReasons": [
+    "step_exceeds_available_days"
+  ],
+  "partialOutcome": "attempted",
+  "partialProbes": 1,
+  "partialSearchNodes": 3,
+  "budgetReached": false,
+  "provenZero": false,
+  "recovered": 2,
+  "verified": 2,
+  "probes": 1,
+  "searchNodes": 3,
+  "runtimeMs": 0.41050000000007003,
+  "dateVerdict": "PASS",
+  "violationCodes": [],
+  "notEvaluated": [],
+  "quality": {
+    "minRemainingMinutes": 40,
+    "deadlineBufferDays": 4
+  },
+  "moves": [
+    {
+      "missedDate": "2026-11-19",
+      "stepId": "s-weekly",
+      "recoveryDate": "2026-12-04"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "stepId": "s-weekly",
+      "recoveryDate": "2026-12-05"
+    }
+  ],
+  "dateShortfalls": [
+    {
+      "stepId": "s-daily",
+      "requiredDates": 12,
+      "availableDates": 0
+    }
+  ]
+}

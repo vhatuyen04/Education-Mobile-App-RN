@@ -1,0 +1,78 @@
+{
+  "scenarioId": "P3G-097",
+  "trackF": {
+    "assignmentCount": 1,
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-monthly"
+      }
+    ],
+    "bestBound": null,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "assignments": [
+        {
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03",
+          "stepId": "s-monthly"
+        }
+      ],
+      "bestBound": 6100,
+      "branches": 0,
+      "conflicts": 0,
+      "kind": "lexicographic-min-remaining-then-deadline-buffer",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 6100,
+      "quality": {
+        "deadlineBufferDays": 59,
+        "minRemainingMinutes": 100
+      },
+      "reason": null,
+      "seed": 1,
+      "solveTimeSeconds": 0.0055427,
+      "status": "OPTIMAL",
+      "timeLimitSeconds": 30.0,
+      "workers": 1
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0010391,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 30.0,
+    "track": "F",
+    "variableCount": 60,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 1,
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2027-01-31",
+        "stepId": "s-monthly"
+      }
+    ],
+    "bestBound": 1,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 1,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0031432,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 58,
+    "workers": 1
+  }
+}

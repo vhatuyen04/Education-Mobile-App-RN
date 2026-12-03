@@ -1,0 +1,76 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily"
+    },
+    {
+      "missedDate": "2026-11-19",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-weekly"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    }
+  ],
+  "countingArgument": "Under the product occupancy rule the daily step has no free date. The weekly misses fit on other weekdays, so a nonempty proper subset is recoverable and the full eligible set is not.",
+  "domain": "University study",
+  "draw": 0,
+  "eligibleCount": 4,
+  "expected": null,
+  "intention": "partial-opportunity",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 240,
+    "durationMultiset": [
+      40,
+      40
+    ],
+    "horizonDays": 18,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 4,
+    "stratumFamily": "P"
+  },
+  "scenarioId": "P3G-071",
+  "scopeRejected": false,
+  "seed": "3059f30e934d2f4bd7ef9d361ab432167fd4b940e632c75d1ef66ad821e1d117",
+  "stratumId": "P01",
+  "stratumIndex": 4,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 240,
+    "durationMultiset": [
+      40,
+      40
+    ],
+    "horizonDays": 18,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 4
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-19",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-05",
+      "stepId": "s-weekly"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "outcome": "INFEASIBLE",
+  "reasons": [
+    "full_recovery_exceeds_capacity"
+  ],
+  "searchNodes": 6,
+  "searchNodeLimit": 256,
+  "assignments": null,
+  "candidate": null,
+  "verification": null,
+  "scenarioId": "P3G-055",
+  "runtimeMs": 0.3689000000000533,
+  "workloadScope": "all_dates"
+}

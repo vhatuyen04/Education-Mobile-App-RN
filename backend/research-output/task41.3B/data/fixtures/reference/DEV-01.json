@@ -1,0 +1,62 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    }
+  ],
+  "countingArgument": "One 30-minute miss fits on any of the four open days under a 90-minute limit. Thursday 3 December is occupied for the product contract, so the witness uses 4 December.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": {
+    "justification": "One required miss and four Track F dates. The assignment is feasible, so the full-recovery optimum is coverage 1.",
+    "trackF": {
+      "coverage": 1,
+      "status": "OPTIMAL"
+    },
+    "trackP": {
+      "coverage": 1,
+      "status": "OPTIMAL"
+    }
+  },
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 90,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-01",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 90,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    }
+  ]
+}

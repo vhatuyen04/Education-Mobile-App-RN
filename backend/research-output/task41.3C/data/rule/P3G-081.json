@@ -1,0 +1,14 @@
+{
+  "outcome": "INSUFFICIENT_INFORMATION",
+  "reasons": [
+    "missing_daily_workload_limit"
+  ],
+  "searchNodes": 0,
+  "searchNodeLimit": 256,
+  "assignments": null,
+  "candidate": null,
+  "verification": null,
+  "scenarioId": "P3G-081",
+  "runtimeMs": 0.28540000000009513,
+  "workloadScope": "all_dates"
+}

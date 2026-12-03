@@ -1,0 +1,10 @@
+{
+  "domainReason": null,
+  "frozenCoverage": null,
+  "frozenNativeStatus": null,
+  "frozenStatus": "PRODUCT_SCOPE_REJECTED",
+  "productVerified": 0,
+  "qualityStatus": "NOT_COMPARED",
+  "reason": "coverage_differs_or_optimum_unproved",
+  "scenarioId": "P3G-074"
+}

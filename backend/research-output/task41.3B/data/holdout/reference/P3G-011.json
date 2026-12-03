@@ -1,0 +1,51 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-19",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-weekly"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    }
+  ],
+  "countingArgument": "Loose capacity: the daily limit is four times one recovery duration, and the horizon has a date for every same-step miss.",
+  "domain": "Reading",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 180,
+    "durationMultiset": [
+      45
+    ],
+    "horizonDays": 9,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-011",
+  "scopeRejected": false,
+  "seed": "1e127366ec4b02f264cea11b92ae8b88581c79d85a090784c34f8c443ff0c16d",
+  "stratumId": "F01",
+  "stratumIndex": 6,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 180,
+    "durationMultiset": [
+      45
+    ],
+    "horizonDays": 9,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

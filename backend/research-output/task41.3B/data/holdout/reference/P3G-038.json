@@ -1,0 +1,56 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-30",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-05",
+      "stepId": "s-daily-1"
+    }
+  ],
+  "countingArgument": "The deadline is at most seven days after the as-of date.",
+  "domain": "Reading",
+  "draw": 0,
+  "eligibleCount": 3,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 105,
+    "durationMultiset": [
+      35
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 3,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-038",
+  "scopeRejected": false,
+  "seed": "e16524212041f1f56c8ba76e5090c6c0039390a7a0ccdbf1b3a8feb1aa70963f",
+  "stratumId": "F06",
+  "stratumIndex": 3,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 105,
+    "durationMultiset": [
+      35
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 3
+  },
+  "trackPWitness": null
+}

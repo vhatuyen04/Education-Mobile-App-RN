@@ -1,0 +1,35 @@
+{
+  "outcome": "PLAN_GENERATED",
+  "reasons": [],
+  "searchNodes": 2,
+  "searchNodeLimit": 256,
+  "assignments": [
+    {
+      "itemId": "R1",
+      "recoveryDate": "2026-12-03"
+    }
+  ],
+  "candidate": [
+    {
+      "stepId": "S1",
+      "date": "2026-12-03",
+      "durationMinutes": 30
+    }
+  ],
+  "verification": {
+    "dateVerdict": "PASS",
+    "violationCodes": [],
+    "notEvaluated": [],
+    "rawCoverage": {
+      "covered": 1,
+      "required": 1
+    },
+    "verifiedCoverage": {
+      "covered": 1,
+      "required": 1
+    }
+  },
+  "scenarioId": "P3G-095",
+  "runtimeMs": 0.4753000000000611,
+  "workloadScope": "all_dates"
+}

@@ -1,0 +1,10 @@
+{
+  "domainReason": "unspecified_availability",
+  "frozenCoverage": null,
+  "frozenNativeStatus": null,
+  "frozenStatus": "UNKNOWN",
+  "productVerified": 0,
+  "qualityStatus": "NOT_COMPARED",
+  "reason": "coverage_differs_or_optimum_unproved",
+  "scenarioId": "P3G-083"
+}

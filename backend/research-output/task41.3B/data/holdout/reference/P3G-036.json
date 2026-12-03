@@ -1,0 +1,51 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-07",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-1"
+    }
+  ],
+  "countingArgument": "The deadline is at most seven days after the as-of date.",
+  "domain": "University study",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 90,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 5,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-036",
+  "scopeRejected": false,
+  "seed": "8dc3e7ca4a38e99f6a7e61607f2c640695ba2b3335594941b3c92dc2190ad9ba",
+  "stratumId": "F06",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 90,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 5,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

@@ -1,0 +1,40 @@
+{
+  "certificate": null,
+  "countingArgument": "A numeric daily limit is present and the required step has no duration. The one-minute lower bound does not exceed the limit.",
+  "domain": "University study",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": null,
+  "intention": "missing-duration",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 45,
+    "durationMultiset": [
+      null
+    ],
+    "horizonDays": 9,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "U"
+  },
+  "scenarioId": "P3G-077",
+  "scopeRejected": false,
+  "seed": "c2207e1de586d4aab5f15153d1ed50cb4cf7e1b37155e1315326f346c74e39f1",
+  "stratumId": "U01",
+  "stratumIndex": 2,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 45,
+    "durationMultiset": [
+      null
+    ],
+    "horizonDays": 9,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

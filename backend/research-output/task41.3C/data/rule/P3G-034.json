@@ -1,0 +1,116 @@
+{
+  "outcome": "PLAN_GENERATED",
+  "reasons": [],
+  "searchNodes": 6,
+  "searchNodeLimit": 256,
+  "assignments": [
+    {
+      "itemId": "R1",
+      "recoveryDate": "2026-12-03"
+    },
+    {
+      "itemId": "R2",
+      "recoveryDate": "2026-12-04"
+    },
+    {
+      "itemId": "R3",
+      "recoveryDate": "2026-12-05"
+    },
+    {
+      "itemId": "R4",
+      "recoveryDate": "2026-12-06"
+    },
+    {
+      "itemId": "R5",
+      "recoveryDate": "2026-12-07"
+    }
+  ],
+  "candidate": [
+    {
+      "stepId": "S1",
+      "date": "2026-11-19",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-11-20",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-11-21",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-11-22",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-11-23",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-11-24",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-11-25",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-11-26",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-11-27",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-03",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-04",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-05",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-06",
+      "durationMinutes": 40
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-07",
+      "durationMinutes": 40
+    }
+  ],
+  "verification": {
+    "dateVerdict": "PASS",
+    "violationCodes": [],
+    "notEvaluated": [],
+    "rawCoverage": {
+      "covered": 5,
+      "required": 5
+    },
+    "verifiedCoverage": {
+      "covered": 5,
+      "required": 5
+    }
+  },
+  "scenarioId": "P3G-034",
+  "runtimeMs": 1.8857999999999038,
+  "workloadScope": "all_dates"
+}

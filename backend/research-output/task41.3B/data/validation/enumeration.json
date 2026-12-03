@@ -1,0 +1,1262 @@
+[
+  {
+    "oracle": {
+      "fullAssignments": 4,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 60
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-01",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 60
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-01",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 0,
+      "maximumCoverage": 0,
+      "quality": null,
+      "reason": null,
+      "status": "INFEASIBLE"
+    },
+    "scenarioId": "DEV-02",
+    "solverCoverage": null,
+    "solverStatus": "INFEASIBLE",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-02",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 0,
+      "maximumCoverage": null,
+      "reason": "lower_bound_overload",
+      "status": "INFEASIBLE"
+    },
+    "scenarioId": "DEV-03",
+    "solverCoverage": null,
+    "solverStatus": "INFEASIBLE",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-03",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 2,
+      "maximumCoverage": 2,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 10
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-04",
+    "solverCoverage": 2,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 2,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 10
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-04",
+    "solverCoverage": 2,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 3,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 20
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-05",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 30
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-05",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 4,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 40
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-06",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 40
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-06",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 1,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 40
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-07",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 40
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-07",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "DEV-08",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "DEV-08",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_daily_workload_limit",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "DEV-09",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_daily_workload_limit",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "DEV-09",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 3,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-10",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-10",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 0,
+      "maximumCoverage": 0,
+      "quality": null,
+      "reason": null,
+      "status": "INFEASIBLE"
+    },
+    "scenarioId": "DEV-11",
+    "solverCoverage": null,
+    "solverStatus": "INFEASIBLE",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 2,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 0
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-11",
+    "solverCoverage": 2,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 0,
+      "maximumCoverage": null,
+      "reason": "lower_bound_overload",
+      "status": "INFEASIBLE"
+    },
+    "scenarioId": "DEV-12",
+    "solverCoverage": null,
+    "solverStatus": "INFEASIBLE",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 30
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "DEV-12",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 1,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": 60
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-001",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-001",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 1,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": 50
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-002",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-002",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 1,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": 55
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-003",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-003",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 1,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": 40
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-004",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-004",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 60
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-005",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 3,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 45
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-010",
+    "solverCoverage": 3,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 4,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 0
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-013",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 0
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-013",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 2,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 0
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-014",
+    "solverCoverage": 2,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 3,
+      "quality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 0
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-015",
+    "solverCoverage": 3,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-031",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-032",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 3,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 40
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-035",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-035",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 20,
+      "maximumCoverage": 2,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 60
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-036",
+    "solverCoverage": 2,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-036",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-037",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-038",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-039",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-040",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-041",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-043",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-044",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-045",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-075",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-075",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-076",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-076",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-077",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-077",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-078",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_duration",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-078",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_daily_workload_limit",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-079",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_daily_workload_limit",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-079",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_daily_workload_limit",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-080",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_daily_workload_limit",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-080",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_daily_workload_limit",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-081",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "missing_daily_workload_limit",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-081",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "unspecified_availability",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-082",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "unspecified_availability",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-082",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "unspecified_availability",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-083",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "unspecified_availability",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-083",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "unspecified_availability",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-084",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "unspecified_availability",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-084",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "ambiguous_schedule",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-085",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "ambiguous_schedule",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-085",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "ambiguous_schedule",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-086",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "ambiguous_schedule",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-086",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "domainReason": "ambiguous_schedule",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-087",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "domainReason": "ambiguous_schedule",
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "scenarioId": "P3G-087",
+    "solverCoverage": null,
+    "solverStatus": "UNKNOWN",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-088",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-089",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-090",
+    "solverCoverage": 0,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 2,
+      "maximumCoverage": 2,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 60
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-091",
+    "solverCoverage": 2,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 60
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-091",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 2,
+      "maximumCoverage": 2,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 90
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-092",
+    "solverCoverage": 2,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 90
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-092",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 2,
+      "maximumCoverage": 2,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 120
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-093",
+    "solverCoverage": 2,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 120
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-093",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  },
+  {
+    "oracle": {
+      "fullAssignments": 2,
+      "maximumCoverage": 2,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 75
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-094",
+    "solverCoverage": 2,
+    "solverStatus": "OPTIMAL",
+    "track": "F"
+  },
+  {
+    "oracle": {
+      "fullAssignments": null,
+      "maximumCoverage": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 75
+      },
+      "reason": null,
+      "status": "OPTIMAL"
+    },
+    "scenarioId": "P3G-094",
+    "solverCoverage": 1,
+    "solverStatus": "OPTIMAL",
+    "track": "P"
+  }
+]

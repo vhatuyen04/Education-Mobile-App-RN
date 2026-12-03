@@ -1,0 +1,51 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily-1"
+    }
+  ],
+  "countingArgument": "Sunday and one explicit civil date are blocked. The remaining open dates still hold the required misses.",
+  "domain": "Reading",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "restricted",
+    "dailyLimit": 75,
+    "durationMultiset": [
+      25
+    ],
+    "horizonDays": 14,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-041",
+  "scopeRejected": false,
+  "seed": "12f03775157867caf5473a767c5c4155e388b605083b24b9a07c16e009c517f4",
+  "stratumId": "F07",
+  "stratumIndex": 2,
+  "structuralKey": {
+    "availabilityKind": "restricted",
+    "dailyLimit": 75,
+    "durationMultiset": [
+      25
+    ],
+    "horizonDays": 14,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

@@ -1,0 +1,56 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-30",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-05",
+      "stepId": "s-daily-1"
+    }
+  ],
+  "countingArgument": "The recovery horizon is longer than 60 days and the daily limit is loose relative to one recovery.",
+  "domain": "Technical skills",
+  "draw": 0,
+  "eligibleCount": 3,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 120,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 90,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 3,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-032",
+  "scopeRejected": false,
+  "seed": "f2b093415285f556d210eb8f6e18cfba614c7b36f6fab09ac7dea776b3ed692f",
+  "stratumId": "F05",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 120,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 90,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 3
+  },
+  "trackPWitness": null
+}

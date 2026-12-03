@@ -1,0 +1,44 @@
+{
+  "certificate": null,
+  "countingArgument": "One step has no definite schedule, so the schedule check cannot be completed.",
+  "domain": "Personal administration",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "ambiguous-schedule",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30,
+      30
+    ],
+    "horizonDays": 9,
+    "recurrenceFamilies": [
+      "daily",
+      "none"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "U"
+  },
+  "scenarioId": "P3G-086",
+  "scopeRejected": false,
+  "seed": "dcab279768b9974fcab0a297f6e62a6cb017fd96a2ae1050e119f7b4fa3b283a",
+  "stratumId": "U04",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30,
+      30
+    ],
+    "horizonDays": 9,
+    "recurrenceFamilies": [
+      "daily",
+      "none"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

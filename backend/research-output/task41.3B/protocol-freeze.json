@@ -1,0 +1,31 @@
+{
+  "frozenBeforeHoldoutGeneration": true,
+  "holdoutFilesExistedWhenFrozen": false,
+  "protocolVersion": "41.3A-v1",
+  "amendment": null,
+  "sourceCommit": "de511961e91046a1948fc24d95f1199a70535ad6",
+  "documentationCommit": "f3395f29754d931ea4985004c628180903efe8b7",
+  "protocolFiles": {
+    "backend/research-output/task41.3A/PHASE_3G_PROTOCOL.md": "04b4c3eccc90a7cfb809d5a373da27268cac37a8d8e739bed94b5c6d215af9ba",
+    "backend/research-output/task41.3A/METRIC_DICTIONARY.md": "e74ad92ab1a1248979090113cde049cbb7c491e3cc5abc2a45f7ef30cfc79bc9",
+    "backend/research-output/task41.3A/STATISTICAL_ANALYSIS_PLAN.md": "284a992da5213c542e518766c793ed60962bd1a37e4fe6e4ad2c66c1d7faa1ad",
+    "backend/research-output/task41.3A/protocol-config.json": "51ece69209471b3883e84bdefb04b4f43abc255d4e04d00835aa50150c092970"
+  },
+  "sourceFiles": {
+    "backend/src/research/rulePlanner.ts": "ae335e5ad93443fc574a59446811d5572616916faf6db60efa5f8012162a17ff",
+    "backend/src/goals/verifyRecoveryPlan.ts": "9bd71312fc7efbd75d22ae1155638aca5ff759128e1133ce8d8740cd67d5337e",
+    "backend/src/research/hybridRecovery.ts": "c369cb846d9c75548a2220b0e0a3fa1597e537401d305b70645d13fa33da2731",
+    "backend/src/research/llm/recoveryPrompt.ts": "0e22887d7f9f1e9bdabcdd1daff26789029e2a77dbd76ebedbafb1dc09f58b6c",
+    "backend/src/research/llm/llmClient.ts": "3894c098a65a566982d986b8906ac04626887966bbe4480287b6540a805b37b2",
+    "backend/src/goals/partialRecovery.ts": "70c135065914bfeaa7acbce3368fe1d86416f700bf1b26866a2fc7703bfe15ea",
+    "backend/src/goals/recoveryPlanning.ts": "e2d37fa9d4c3e2a11ae074607790988c52ab07586a0b4962b36dabbaccf70f63",
+    "backend/src/goals/recoveryContext.ts": "2d4ce568dd4c1591324b340974eb636d29ad14a1c3816137d39dd6c75e9bb511"
+  },
+  "dataset": {
+    "asOf": "2026-12-03",
+    "masterSeed": 20261203,
+    "scenarioSeedFormula": "sha256-utf8(phase3g-v1|{stratumId}|{index}|20261203) for draw 0; sha256-utf8(phase3g-v1|{stratumId}|{index}|20261203|draw|{k}) for draw k>0",
+    "holdoutSize": 100,
+    "developmentFixtures": 12
+  }
+}

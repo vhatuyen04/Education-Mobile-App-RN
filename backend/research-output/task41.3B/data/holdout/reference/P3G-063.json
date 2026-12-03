@@ -1,0 +1,44 @@
+{
+  "certificate": null,
+  "countingArgument": "One daily step has 14 required misses and the horizon has only 8 dates. The instance has 28 required misses, inside the 28 to 48 search-stress band.",
+  "domain": "Reading",
+  "draw": 0,
+  "eligibleCount": 28,
+  "expected": null,
+  "intention": "infeasible-search-stress",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 200,
+    "durationMultiset": [
+      15,
+      15
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "daily",
+      "daily"
+    ],
+    "requiredCount": 28,
+    "stratumFamily": "I"
+  },
+  "scenarioId": "P3G-063",
+  "scopeRejected": false,
+  "seed": "b45db837a4d8df6a0fd3190cc37c090d708a7d3e9b2c05a72d499475d1d16144",
+  "stratumId": "I03",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 200,
+    "durationMultiset": [
+      15,
+      15
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "daily",
+      "daily"
+    ],
+    "requiredCount": 28
+  },
+  "trackPWitness": null
+}

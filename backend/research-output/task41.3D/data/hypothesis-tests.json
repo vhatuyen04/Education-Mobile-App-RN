@@ -1,0 +1,247 @@
+{
+  "H1": {
+    "id": "H1",
+    "differences": {
+      "n": 82,
+      "mean": -0.1048780487804878,
+      "sd": 0.29351107368614326,
+      "median": 0.0,
+      "minimum": -1.0,
+      "maximum": 0.0
+    },
+    "left": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "right": {
+      "n": 82,
+      "mean": 0.7365853658536585,
+      "sd": 0.433051815997524,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "pairedScenarios": 82,
+    "underlyingTrials": 410,
+    "interval": {
+      "estimate": -0.1048780487804878,
+      "low": -0.17317073170731706,
+      "high": -0.046341463414634146,
+      "scenarios": 82,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": true
+    },
+    "test": {
+      "status": "computed",
+      "reason": null,
+      "n": 82,
+      "zeros": 72,
+      "statistic": 0.0,
+      "pvalue": 0.0015730566552062297,
+      "method": "scipy.stats.wilcoxon two-sided, zero_method=pratt, method=auto (scipy.stats.wilcoxon)",
+      "adjustedP": 0.0031461133104124595
+    },
+    "significant": true
+  },
+  "H2": {
+    "id": "H2",
+    "differences": {
+      "n": 82,
+      "mean": 0.0,
+      "sd": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "left": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "right": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "pairedScenarios": 82,
+    "underlyingTrials": 410,
+    "interval": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "scenarios": 82,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": false
+    },
+    "test": {
+      "status": "degenerate",
+      "reason": "Every paired difference is zero. The signed-rank statistic is undefined, and no p-value is reported.",
+      "n": 82,
+      "zeros": 82,
+      "statistic": null,
+      "pvalue": null,
+      "method": null,
+      "adjustedP": null
+    },
+    "significant": false
+  },
+  "H3": {
+    "id": "H3",
+    "differences": {
+      "n": 66,
+      "mean": 7.742424242424242,
+      "sd": 14.641679817520524,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 60.0
+    },
+    "left": {
+      "n": 0,
+      "mean": null,
+      "sd": null,
+      "median": null,
+      "minimum": null,
+      "maximum": null
+    },
+    "right": {
+      "n": 0,
+      "mean": null,
+      "sd": null,
+      "median": null,
+      "minimum": null,
+      "maximum": null
+    },
+    "pairedScenarios": 66,
+    "underlyingTrials": 330,
+    "interval": {
+      "estimate": 7.742424242424242,
+      "low": 4.424242424242424,
+      "high": 11.379166666666661,
+      "scenarios": 66,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": true
+    },
+    "test": {
+      "status": "computed",
+      "reason": null,
+      "n": 66,
+      "zeros": 49,
+      "statistic": 0.0,
+      "pvalue": 3.9794048388460494e-05,
+      "method": "scipy.stats.wilcoxon two-sided, zero_method=pratt, method=auto (scipy.stats.wilcoxon)",
+      "adjustedP": 0.00011938214516538148
+    },
+    "significant": true
+  },
+  "H4": {
+    "id": "H4",
+    "differences": {
+      "n": 82,
+      "mean": 0.0,
+      "sd": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "left": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "right": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "pairedScenarios": 82,
+    "underlyingTrials": 410,
+    "interval": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "scenarios": 82,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": false
+    },
+    "test": {
+      "status": "degenerate",
+      "reason": "Every paired difference is zero. The signed-rank statistic is undefined, and no p-value is reported.",
+      "n": 82,
+      "zeros": 82,
+      "statistic": null,
+      "pvalue": null,
+      "method": null,
+      "adjustedP": null
+    },
+    "significant": false
+  },
+  "H4b": {
+    "population": "Solver-resolved F",
+    "scenarios": 87,
+    "bothPositive": 69,
+    "rulePositiveSolverNegative": 0,
+    "ruleNegativeSolverPositive": 4,
+    "bothNegative": 14,
+    "discordant": 4,
+    "pvalue": 0.125,
+    "method": "exact McNemar via two-sided binomial test of the discordant cells, scipy.stats.binomtest",
+    "interval": {
+      "estimate": -0.04597701149425287,
+      "low": -0.09195402298850575,
+      "high": -0.011494252873563218,
+      "scenarios": 87,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": true
+    },
+    "emptyDiscordant": [
+      "P3G-001",
+      "P3G-002",
+      "P3G-003",
+      "P3G-004"
+    ],
+    "nonemptyDescriptive": {
+      "label": "Descriptive split of the same table. It is not a second confirmatory test.",
+      "scenarios": 83,
+      "bothPositive": 69,
+      "ruleOnly": 0,
+      "solverOnly": 0,
+      "bothNegative": 14
+    },
+    "referenceFeasibleRuleMissed": [],
+    "adjustedP": 0.25,
+    "significant": false
+  },
+  "holmPrimary": {
+    "H1": 0.0031461133104124595
+  },
+  "holmSecondary": {
+    "H3": 0.00011938214516538148,
+    "H4b": 0.25
+  }
+}

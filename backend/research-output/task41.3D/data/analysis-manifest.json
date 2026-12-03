@@ -1,0 +1,52 @@
+{
+  "experiment": "41.3D",
+  "protocol": "41.3A-v1",
+  "datasetManifest": "7f7d72214c483f5e9bee86296075366479c840352be8d0e125fbed2f140d6e52",
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261203
+  },
+  "paidModelCalls": 0,
+  "figures": [
+    "fig01-trackf-coverage.png",
+    "fig01-trackf-coverage.svg",
+    "fig02-paired-intervals.png",
+    "fig02-paired-intervals.svg",
+    "fig03-raw-verified.png",
+    "fig03-raw-verified.svg",
+    "fig04-violations.png",
+    "fig04-violations.svg",
+    "fig05-stability.png",
+    "fig05-stability.svg",
+    "fig06-size-bands.png",
+    "fig06-size-bands.svg",
+    "fig07-trackp-reference.png",
+    "fig07-trackp-reference.svg",
+    "fig08-quality.png",
+    "fig08-quality.svg"
+  ],
+  "hashes": {
+    "py/analyse.py": "35bd5ce50cac8f3f4e94288ad02f2485412b69045197a68238a4eb832500006b",
+    "data/statistical-results.json": "9939f386789d52f3b074c89fa897f9259dd8b526c197da4a52caf74965a63f82",
+    "data/hypothesis-tests.json": "4b29814e7902bf34b1e4a0c29945d46ddde4ff94e29fea0bf83a889d184e3115",
+    "data/analysis-input-validation.json": "9e659f52294b823a7c06518d955b248425c885ba1f80d91c3c90c4b4ea946124",
+    "data/scenario-level.json": "10f92975b8547bfc1a51bbba83faf80e4c6ac29752064f4936d581f79c295ccc",
+    "data/trackp-gaps.json": "ccd344ee61245305999920edbef126a2d70e94f88d18f5a4d57749992572c565",
+    "tables/results-tables.tex": "80d556609dd703ee0d63c12496170f56dbd70ca748c4477a5c8ee9530814e304",
+    "ANALYSIS_INPUT_VALIDATION.md": "bd146dece67d816af34304ef32d874ef3b2613b25f9190f126b096f8f7db5f45",
+    "STATISTICAL_RESULTS.md": "5b1efd94a206e387d69f2eb1578f296f22a0ebdc703720610dc0a7cd7452ebea",
+    "HYPOTHESIS_TEST_RESULTS.md": "8837889b9eb00e40b629cc427b152bd842e7ab633b58d5addae7faa51e9467c3",
+    "EXACT_REFERENCE_ANALYSIS.md": "879f02a7ef17e5087690df1e53dbebe2d0ba74c1376d6ee0728a78104b62a5d4",
+    "FAILURE_MODE_ANALYSIS.md": "5aca2d39a98b16acfc6592aed6e5ea7480ca51ee9454e7a604aaf7098cc4eeae",
+    "SCIENTIFIC_INTERPRETATION.md": "d8b3a559c3b80acb421ce1956fc6b7b9af15cb9e80c79aefdb5d3195e168b968",
+    "PHASE_3G_FINAL_FINDINGS.md": "9eb48fec8cab1db2b998400c1c17961409bc0d88335d8030ce5276fe946c925d",
+    "CLAIMS_EVIDENCE_REGISTER.md": "82d45af0a94b1440f2fd49301daf1881a1990a14f01aff8c70bd4c0d1c303346"
+  }
+}

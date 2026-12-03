@@ -1,0 +1,151 @@
+{
+  "complete": true,
+  "scenarioId": "P3G-043",
+  "trial": 3,
+  "model": "gpt-4o-mini-2024-07-18",
+  "runtimeMs": 3600.0756000000983,
+  "outcome": "VERIFIED_FULL_RECOVERY",
+  "selectionReason": "verified_original_retained",
+  "proof": null,
+  "ruleOutcome": "PLAN_GENERATED",
+  "ruleReasons": [],
+  "ruleSearchNodes": 3,
+  "bestVerifiedOriginal": "A",
+  "selectedVerified": "A",
+  "provisional": null,
+  "apiCalls": 2,
+  "inputTokens": 2729,
+  "outputTokens": 123,
+  "candidates": {
+    "A": {
+      "source": "A",
+      "status": "candidate",
+      "reason": "PLAN_GENERATED",
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-05"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 2,
+        "required": 2
+      },
+      "verifiedCoverage": {
+        "covered": 2,
+        "required": 2
+      },
+      "quality": {
+        "minRemainingMinutes": 10,
+        "deadlineBufferDays": 5
+      },
+      "feasibilityClaim": null,
+      "latencyMs": 0.5899000000208616,
+      "apiCalls": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    "B": {
+      "source": "B",
+      "status": "candidate",
+      "reason": "attempt_budget",
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-04"
+        }
+      ],
+      "verdict": "FAIL",
+      "violationCodes": [
+        "WORKLOAD_EXCEEDED"
+      ],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 2,
+        "required": 2
+      },
+      "verifiedCoverage": {
+        "covered": 0,
+        "required": 2
+      },
+      "quality": null,
+      "feasibilityClaim": "FEASIBLE",
+      "latencyMs": 2219.475100000156,
+      "apiCalls": 1,
+      "inputTokens": 1295,
+      "outputTokens": 75
+    },
+    "C": {
+      "source": "C",
+      "status": "candidate",
+      "reason": null,
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-05"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 2,
+        "required": 2
+      },
+      "verifiedCoverage": {
+        "covered": 2,
+        "required": 2
+      },
+      "quality": {
+        "minRemainingMinutes": 10,
+        "deadlineBufferDays": 5
+      },
+      "feasibilityClaim": "FEASIBLE",
+      "latencyMs": 1379.4435999998823,
+      "apiCalls": 1,
+      "inputTokens": 1434,
+      "outputTokens": 48
+    }
+  },
+  "calls": [
+    {
+      "logicalCallId": "P3G-043/trial-3/B",
+      "physicalAttemptId": "P3G-043/trial-3/B/attempt-1",
+      "stage": "B",
+      "httpStatus": 200,
+      "providerError": null,
+      "inputTokens": 1295,
+      "outputTokens": 75,
+      "cachedInputTokens": 1152,
+      "estimatedCostUsd": 0.00015285,
+      "budgetChargeSource": "provider_usage"
+    },
+    {
+      "logicalCallId": "P3G-043/trial-3/C",
+      "physicalAttemptId": "P3G-043/trial-3/C/attempt-1",
+      "stage": "C",
+      "httpStatus": 200,
+      "providerError": null,
+      "inputTokens": 1434,
+      "outputTokens": 48,
+      "cachedInputTokens": 1408,
+      "estimatedCostUsd": 0.0001383,
+      "budgetChargeSource": "provider_usage"
+    }
+  ]
+}

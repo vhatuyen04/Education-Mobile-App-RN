@@ -1,0 +1,145 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-19",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-21",
+      "recoveryDate": "2026-12-05",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-22",
+      "recoveryDate": "2026-12-06",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-23",
+      "recoveryDate": "2026-12-07",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-24",
+      "recoveryDate": "2026-12-08",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-25",
+      "recoveryDate": "2026-12-09",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-10",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-27",
+      "recoveryDate": "2026-12-11",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-28",
+      "recoveryDate": "2026-12-12",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-29",
+      "recoveryDate": "2026-12-13",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-30",
+      "recoveryDate": "2026-12-14",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-15",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-16",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-27",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-2"
+    },
+    {
+      "missedDate": "2026-11-28",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily-2"
+    },
+    {
+      "missedDate": "2026-11-29",
+      "recoveryDate": "2026-12-05",
+      "stepId": "s-daily-2"
+    },
+    {
+      "missedDate": "2026-11-30",
+      "recoveryDate": "2026-12-06",
+      "stepId": "s-daily-2"
+    },
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-07",
+      "stepId": "s-daily-2"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-08",
+      "stepId": "s-daily-2"
+    }
+  ],
+  "countingArgument": "The horizon covers every same-step miss and the daily limit can hold the steps that share a date.",
+  "domain": "Technical skills",
+  "draw": 0,
+  "eligibleCount": 20,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 240,
+    "durationMultiset": [
+      40,
+      40
+    ],
+    "horizonDays": 60,
+    "recurrenceFamilies": [
+      "daily",
+      "daily"
+    ],
+    "requiredCount": 20,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-026",
+  "scopeRejected": false,
+  "seed": "63dbe140304108e91d5afac088f0f56e0c722e98ec4a1eb227515ae94ac732af",
+  "stratumId": "F03",
+  "stratumIndex": 7,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 240,
+    "durationMultiset": [
+      40,
+      40
+    ],
+    "horizonDays": 60,
+    "recurrenceFamilies": [
+      "daily",
+      "daily"
+    ],
+    "requiredCount": 20
+  },
+  "trackPWitness": null
+}

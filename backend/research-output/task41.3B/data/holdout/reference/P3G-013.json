@@ -1,0 +1,46 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-weekly"
+    }
+  ],
+  "countingArgument": "Tight capacity: the daily limit equals one recovery duration, so same-day sharing is impossible, and the open dates are still enough.",
+  "domain": "Language learning",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-013",
+  "scopeRejected": false,
+  "seed": "ac3a18faef3c805230e4354d9aa76912c48b6ec6d3bce0f71462aec701cce0d1",
+  "stratumId": "F02",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

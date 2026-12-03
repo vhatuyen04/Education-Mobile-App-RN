@@ -1,0 +1,39 @@
+{
+  "scenarioId": "P3G-059",
+  "trackF": {
+    "assignmentCount": null,
+    "assignments": null,
+    "bestBound": null,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": "lower_bound_overload",
+    "lowerBoundContradiction": true,
+    "nativeStatus": "INFEASIBLE",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.00012080000000000001,
+    "status": "INFEASIBLE",
+    "timeLimitSeconds": 30.0,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 0,
+    "assignments": [],
+    "bestBound": 0,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 0,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0005241,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 0,
+    "workers": 1
+  }
+}

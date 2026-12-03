@@ -1,0 +1,51 @@
+{
+  "scenarioId": "P3G-090",
+  "trackF": {
+    "assignmentCount": 1,
+    "assignments": [
+      {
+        "missedDate": "2026-12-02",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-daily"
+      }
+    ],
+    "bestBound": null,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "reason": "minimum_remaining_minutes_undefined",
+      "status": "UNDEFINED"
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0005994,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 30.0,
+    "track": "F",
+    "variableCount": 12,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 0,
+    "assignments": [],
+    "bestBound": 0,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 0,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.00026710000000000004,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 0,
+    "workers": 1
+  }
+}

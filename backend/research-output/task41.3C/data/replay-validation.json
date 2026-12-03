@@ -1,0 +1,15 @@
+{
+  "compared": 1143,
+  "mismatches": [],
+  "dateVerdicts": {
+    "PASS": 992,
+    "FAIL": 64,
+    "UNKNOWN": 87
+  },
+  "combinedVerdicts": {
+    "PASS": 0,
+    "FAIL": 64,
+    "UNKNOWN": 1079
+  },
+  "timeConflictUnevaluated": 1143
+}

@@ -1,0 +1,40 @@
+{
+  "certificate": null,
+  "countingArgument": "Availability is explicitly null, so eligible dates are not known.",
+  "domain": "Professional development",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": null,
+  "intention": "null-availability",
+  "patternKey": {
+    "availabilityKind": "null",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 6,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "U"
+  },
+  "scenarioId": "P3G-082",
+  "scopeRejected": false,
+  "seed": "1eaf9a555bd9049ebf454ed33a757c3353e57db7b7def68e8e7932b5d25a2c42",
+  "stratumId": "U03",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "null",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 6,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

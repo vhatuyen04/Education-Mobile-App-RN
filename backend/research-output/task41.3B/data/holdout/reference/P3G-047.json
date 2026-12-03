@@ -1,0 +1,66 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-weekly"
+    }
+  ],
+  "countingArgument": "The scenario contains a daily step and a weekly step. Both required sets fit on distinct dates under a loose limit.",
+  "domain": "Personal administration",
+  "draw": 0,
+  "eligibleCount": 3,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 80,
+    "durationMultiset": [
+      20,
+      20
+    ],
+    "horizonDays": 16,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 3,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-047",
+  "scopeRejected": false,
+  "seed": "ce60a87130bdd9470e60bfb1ecff77f50fc040763d0b1a68a7c771c7af87aa75",
+  "stratumId": "F09",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 80,
+    "durationMultiset": [
+      20,
+      20
+    ],
+    "horizonDays": 16,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 3
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    }
+  ]
+}

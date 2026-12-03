@@ -1,0 +1,181 @@
+[
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-26",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-weekly"
+      }
+    ],
+    "scenarioId": "DEV-01",
+    "track": "F"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-26",
+        "recoveryDate": "2026-12-06",
+        "stepId": "s-weekly"
+      }
+    ],
+    "scenarioId": "DEV-01",
+    "track": "P"
+  },
+  {
+    "assignments": [],
+    "scenarioId": "DEV-02",
+    "track": "P"
+  },
+  {
+    "assignments": [],
+    "scenarioId": "DEV-03",
+    "track": "P"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-04",
+        "stepId": "s-custom"
+      },
+      {
+        "missedDate": "2026-11-21",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-04",
+    "track": "F"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      },
+      {
+        "missedDate": "2026-11-21",
+        "recoveryDate": "2026-12-04",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-04",
+    "track": "P"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-05",
+    "track": "F"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-06",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-05",
+    "track": "P"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-06",
+    "track": "F"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-08",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-06",
+    "track": "P"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-07",
+    "track": "F"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-07",
+    "track": "P"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-10",
+    "track": "F"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-05",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-10",
+    "track": "P"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-21",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      },
+      {
+        "missedDate": "2026-11-22",
+        "recoveryDate": "2026-12-04",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-11",
+    "track": "P"
+  },
+  {
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-06",
+        "stepId": "s-custom"
+      }
+    ],
+    "scenarioId": "DEV-12",
+    "track": "P"
+  }
+]

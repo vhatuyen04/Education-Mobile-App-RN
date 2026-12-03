@@ -1,0 +1,82 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-19",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    },
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-06",
+      "stepId": "s-custom"
+    },
+    {
+      "missedDate": "2026-11-21",
+      "recoveryDate": "2026-12-07",
+      "stepId": "s-custom"
+    },
+    {
+      "missedDate": "2026-11-22",
+      "recoveryDate": "2026-12-08",
+      "stepId": "s-custom"
+    }
+  ],
+  "countingArgument": "The step occurs only on an explicit custom-date list. Recovery uses dates outside that list.",
+  "domain": "Reading",
+  "draw": 0,
+  "eligibleCount": 4,
+  "expected": null,
+  "intention": "custom",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 75,
+    "durationMultiset": [
+      25
+    ],
+    "horizonDays": 16,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 4,
+    "stratumFamily": "X"
+  },
+  "scenarioId": "P3G-100",
+  "scopeRejected": false,
+  "seed": "8af6cb6fa2dabe560187ff6bb5da5bd13b2645b637a507abe4f6d5f7f20cd9b5",
+  "stratumId": "X03",
+  "stratumIndex": 2,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 75,
+    "durationMultiset": [
+      25
+    ],
+    "horizonDays": 16,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 4
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-19",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    },
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-06",
+      "stepId": "s-custom"
+    },
+    {
+      "missedDate": "2026-11-21",
+      "recoveryDate": "2026-12-07",
+      "stepId": "s-custom"
+    },
+    {
+      "missedDate": "2026-11-22",
+      "recoveryDate": "2026-12-08",
+      "stepId": "s-custom"
+    }
+  ]
+}

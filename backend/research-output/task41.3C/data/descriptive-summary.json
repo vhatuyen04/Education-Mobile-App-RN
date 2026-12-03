@@ -1,0 +1,313 @@
+{
+  "scenarios": 100,
+  "trials": 500,
+  "completeTrials": 500,
+  "primaryF": 96,
+  "emptyF": [
+    "P3G-001",
+    "P3G-002",
+    "P3G-003",
+    "P3G-004"
+  ],
+  "solverFeasibleNonemptyF": 69,
+  "solverResolvedF": 87,
+  "ruleOutcome": {
+    "PLAN_GENERATED": 73,
+    "INFEASIBLE": 14,
+    "INSUFFICIENT_INFORMATION": 13
+  },
+  "arms": {
+    "A": {
+      "arm": "A",
+      "trialRecords": 100,
+      "status": {
+        "candidate": 73,
+        "no_candidate": 27
+      },
+      "reason": {
+        "PLAN_GENERATED": 73,
+        "INFEASIBLE": 14,
+        "INSUFFICIENT_INFORMATION": 13
+      },
+      "dateVerdict": {
+        "PASS": 73,
+        "null": 27
+      },
+      "primaryF": {
+        "scenarios": 96,
+        "unweightedMeanFraction": 0.71875,
+        "unweightedFullRecovery": 0.71875,
+        "pooledVerified": 624.0,
+        "pooledRequired": 859,
+        "pooledFraction": 0.7264260768335273
+      },
+      "solverFeasibleNonemptyF": {
+        "scenarios": 69,
+        "unweightedMeanFraction": 1.0,
+        "unweightedFullRecovery": 1.0,
+        "pooledVerified": 624.0,
+        "pooledRequired": 624,
+        "pooledFraction": 1.0
+      },
+      "violations": {},
+      "providerErrors": 0,
+      "invalidResponses": 0
+    },
+    "B": {
+      "arm": "B",
+      "trialRecords": 500,
+      "status": {
+        "skipped": 90,
+        "candidate": 388,
+        "invalid_response": 6,
+        "no_candidate": 16
+      },
+      "reason": {
+        "verified_empty_recovery": 20,
+        "verified_full": 302,
+        "attempt_budget": 67,
+        "proven_infeasible": 70,
+        "insufficient_information": 41
+      },
+      "dateVerdict": {
+        "null": 112,
+        "PASS": 302,
+        "FAIL": 41,
+        "UNKNOWN": 45
+      },
+      "primaryF": {
+        "scenarios": 96,
+        "unweightedMeanFraction": 0.6291666666666667,
+        "unweightedFullRecovery": 0.6291666666666667,
+        "pooledVerified": 301.4,
+        "pooledRequired": 859,
+        "pooledFraction": 0.3508731082654249
+      },
+      "solverFeasibleNonemptyF": {
+        "scenarios": 69,
+        "unweightedMeanFraction": 0.8753623188405797,
+        "unweightedFullRecovery": 0.8753623188405797,
+        "pooledVerified": 301.4,
+        "pooledRequired": 624,
+        "pooledFraction": 0.48301282051282046
+      },
+      "violations": {
+        "REQUIRED_MISSING": 1024,
+        "WORKLOAD_EXCEEDED": 20
+      },
+      "providerErrors": 0,
+      "invalidResponses": 6
+    },
+    "C": {
+      "arm": "C",
+      "trialRecords": 500,
+      "status": {
+        "skipped": 110,
+        "candidate": 390
+      },
+      "reason": {
+        "verified_empty_recovery": 20,
+        "null": 390,
+        "proven_infeasible": 70,
+        "no_original_candidate": 20
+      },
+      "dateVerdict": {
+        "null": 110,
+        "PASS": 325,
+        "FAIL": 23,
+        "UNKNOWN": 42
+      },
+      "primaryF": {
+        "scenarios": 96,
+        "unweightedMeanFraction": 0.6770833333333334,
+        "unweightedFullRecovery": 0.6770833333333334,
+        "pooledVerified": 392.99999999999994,
+        "pooledRequired": 859,
+        "pooledFraction": 0.45750873108265416
+      },
+      "solverFeasibleNonemptyF": {
+        "scenarios": 69,
+        "unweightedMeanFraction": 0.9420289855072463,
+        "unweightedFullRecovery": 0.9420289855072463,
+        "pooledVerified": 392.99999999999994,
+        "pooledRequired": 624,
+        "pooledFraction": 0.6298076923076922
+      },
+      "violations": {
+        "REQUIRED_MISSING": 954,
+        "WORKLOAD_EXCEEDED": 8,
+        "AFTER_DEADLINE": 8
+      },
+      "providerErrors": 0,
+      "invalidResponses": 0
+    },
+    "bestVerifiedAB": {
+      "arm": "bestVerifiedAB",
+      "trialRecords": 500,
+      "status": {
+        "derived": 500
+      },
+      "reason": {
+        "A": 285,
+        "B": 80,
+        "null": 135
+      },
+      "dateVerdict": {
+        "PASS": 365,
+        "null": 135
+      },
+      "primaryF": {
+        "scenarios": 96,
+        "unweightedMeanFraction": 0.71875,
+        "unweightedFullRecovery": 0.71875,
+        "pooledVerified": 624.0,
+        "pooledRequired": 859,
+        "pooledFraction": 0.7264260768335273
+      },
+      "solverFeasibleNonemptyF": {
+        "scenarios": 69,
+        "unweightedMeanFraction": 1.0,
+        "unweightedFullRecovery": 1.0,
+        "pooledVerified": 624.0,
+        "pooledRequired": 624,
+        "pooledFraction": 1.0
+      },
+      "violations": {},
+      "providerErrors": 0,
+      "invalidResponses": 0
+    },
+    "finalHybrid": {
+      "arm": "finalHybrid",
+      "trialRecords": 500,
+      "status": {
+        "derived": 500
+      },
+      "reason": {
+        "A": 276,
+        "C": 9,
+        "B": 80,
+        "null": 135
+      },
+      "dateVerdict": {
+        "PASS": 365,
+        "null": 135
+      },
+      "primaryF": {
+        "scenarios": 96,
+        "unweightedMeanFraction": 0.71875,
+        "unweightedFullRecovery": 0.71875,
+        "pooledVerified": 624.0,
+        "pooledRequired": 859,
+        "pooledFraction": 0.7264260768335273
+      },
+      "solverFeasibleNonemptyF": {
+        "scenarios": 69,
+        "unweightedMeanFraction": 1.0,
+        "unweightedFullRecovery": 1.0,
+        "pooledVerified": 624.0,
+        "pooledRequired": 624,
+        "pooledFraction": 1.0
+      },
+      "violations": {},
+      "providerErrors": 0,
+      "invalidResponses": 0
+    }
+  },
+  "trialOutcome": {
+    "NOT_REQUIRED": 20,
+    "VERIFIED_FULL_RECOVERY": 345,
+    "INFEASIBLE": 70,
+    "INSUFFICIENT_INFORMATION": 65
+  },
+  "selectedSource": {
+    "A": 276,
+    "C": 9,
+    "B": 80,
+    "None": 135
+  },
+  "bestVerifiedOriginal": {
+    "A": 285,
+    "B": 80,
+    "None": 135
+  },
+  "bCoverageRescuesOfA": 0,
+  "bStrictQualityImprovementsAtFullCoverage": 80,
+  "cQualityImprovements": 9,
+  "cCoverageRescues": 0,
+  "feasibilityClaims": {
+    "null": 94,
+    "FEASIBLE": 375,
+    "excluded_unresolved": 61,
+    "NOT_EVALUABLE": 31
+  },
+  "feasibilityAgreement": {
+    "compared": 345,
+    "agree": 340
+  },
+  "product": {
+    "outcome": {
+      "NO_ELIGIBLE_MISSES": 4,
+      "FULL_RECOVERY": 20,
+      "INFEASIBLE": 50,
+      "PARTIAL_RECOVERY": 24,
+      "PRODUCT_SCOPE_REJECTED": 2
+    },
+    "verifiedSum": 91,
+    "selectedSum": 641,
+    "eligibleSum": 879,
+    "primaryP": 94,
+    "exactGaps": 81,
+    "gapSum": 0,
+    "exactMatches": 81
+  },
+  "quality": {
+    "status": {
+      "OPTIMAL": 82,
+      "NOT_COMPARED": 15,
+      "UNDEFINED": 3
+    },
+    "definedComparisons": 44,
+    "minutesEqual": 44,
+    "bufferEqual": 44
+  },
+  "ledger": {
+    "spentUsd": 0.3411141,
+    "reservedUsd": 0,
+    "logicalCalls": 800,
+    "physicalAttempts": 801,
+    "missingUsage": 0,
+    "concurrency": 2,
+    "stopped": null
+  },
+  "attempts": {
+    "files": 801,
+    "http": {
+      "200": 800,
+      "null": 1
+    },
+    "transient": 1,
+    "inputTokens": 3020666,
+    "outputTokens": 98829,
+    "cachedInputTokens": 2283776,
+    "successfulMissingUsage": 0,
+    "secretHits": 0,
+    "bOriginalPlansLeaks": 0,
+    "forbiddenPromptHits": 0
+  },
+  "latencyMs": {
+    "min": 0.39819999993778765,
+    "p50": 3627.3863999999594,
+    "p90": 16473.903099999996,
+    "max": 99722.07030000002
+  },
+  "contractClasses": {
+    "same_proved_coverage": 24,
+    "product_occupancy_leaves_no_date": 32,
+    "product_optimum_below_track_f": 26,
+    "required_sets_differ": 3,
+    "scope_rejected": 2,
+    "insufficient_information": 13
+  },
+  "searchFailed": 0,
+  "ruleNodesAtLimit": 0
+}

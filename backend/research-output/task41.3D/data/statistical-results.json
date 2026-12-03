@@ -1,0 +1,2512 @@
+{
+  "validation": {
+    "scenarios": 100,
+    "ruleFiles": 100,
+    "productFiles": 100,
+    "solverFiles": 100,
+    "trialFiles": 500,
+    "completeTrials": 500,
+    "attemptFiles": 801,
+    "logicalCalls": 800,
+    "physicalAttempts": 801,
+    "spentUsd": 0.3411141,
+    "missingUsageLedger": 0,
+    "replayMismatches": 0,
+    "modelIds": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "bLogicalCalls": 410,
+    "cLogicalCalls": 390,
+    "bAccounting": {
+      "logical_skip:verified_empty_recovery": 20,
+      "date_verdict": 388,
+      "logical_skip:proven_infeasible": 70,
+      "invalid_response": 6,
+      "no_candidate": 16
+    },
+    "successfulResponses": 800,
+    "transientAttempts": 1,
+    "observedProviderCostUsd": 0.3411141,
+    "costMatchesLedger": true,
+    "headlineMatches": true
+  },
+  "pairedScenarioIds": [
+    "P3G-005",
+    "P3G-006",
+    "P3G-007",
+    "P3G-008",
+    "P3G-009",
+    "P3G-010",
+    "P3G-011",
+    "P3G-012",
+    "P3G-013",
+    "P3G-014",
+    "P3G-015",
+    "P3G-016",
+    "P3G-017",
+    "P3G-018",
+    "P3G-019",
+    "P3G-020",
+    "P3G-021",
+    "P3G-022",
+    "P3G-023",
+    "P3G-024",
+    "P3G-025",
+    "P3G-026",
+    "P3G-027",
+    "P3G-028",
+    "P3G-029",
+    "P3G-030",
+    "P3G-031",
+    "P3G-032",
+    "P3G-033",
+    "P3G-034",
+    "P3G-035",
+    "P3G-036",
+    "P3G-037",
+    "P3G-038",
+    "P3G-039",
+    "P3G-040",
+    "P3G-041",
+    "P3G-042",
+    "P3G-043",
+    "P3G-044",
+    "P3G-045",
+    "P3G-046",
+    "P3G-047",
+    "P3G-048",
+    "P3G-049",
+    "P3G-050",
+    "P3G-051",
+    "P3G-052",
+    "P3G-067",
+    "P3G-068",
+    "P3G-069",
+    "P3G-070",
+    "P3G-071",
+    "P3G-072",
+    "P3G-073",
+    "P3G-074",
+    "P3G-075",
+    "P3G-076",
+    "P3G-077",
+    "P3G-078",
+    "P3G-079",
+    "P3G-080",
+    "P3G-081",
+    "P3G-082",
+    "P3G-083",
+    "P3G-084",
+    "P3G-085",
+    "P3G-086",
+    "P3G-087",
+    "P3G-088",
+    "P3G-089",
+    "P3G-090",
+    "P3G-091",
+    "P3G-092",
+    "P3G-093",
+    "P3G-094",
+    "P3G-095",
+    "P3G-096",
+    "P3G-097",
+    "P3G-098",
+    "P3G-099",
+    "P3G-100"
+  ],
+  "excluded": [
+    {
+      "scenarioId": "P3G-001",
+      "reason": "empty required set"
+    },
+    {
+      "scenarioId": "P3G-002",
+      "reason": "empty required set"
+    },
+    {
+      "scenarioId": "P3G-003",
+      "reason": "empty required set"
+    },
+    {
+      "scenarioId": "P3G-004",
+      "reason": "empty required set"
+    },
+    {
+      "scenarioId": "P3G-053",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-054",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-055",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-056",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-057",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-058",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-059",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-060",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-061",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-062",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-063",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-064",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-065",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    },
+    {
+      "scenarioId": "P3G-066",
+      "reason": "T_s empty: Direct LLM B received no provider response"
+    }
+  ],
+  "arms": {
+    "rulePrimaryF": {
+      "n": 96,
+      "mean": 0.71875,
+      "sd": 0.45196937483581084,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "missing": 0,
+      "pooledVerified": 624.0,
+      "pooledRequired": 859,
+      "pooledFraction": 0.7264260768335273
+    },
+    "rulePaired": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "missing": 0,
+      "pooledVerified": 624.0,
+      "pooledRequired": 642,
+      "pooledFraction": 0.9719626168224299
+    },
+    "directLlm": {
+      "n": 82,
+      "mean": 0.7365853658536585,
+      "sd": 0.433051815997524,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "missing": 0,
+      "pooledVerified": 301.4,
+      "pooledRequired": 642,
+      "pooledFraction": 0.46947040498442366
+    },
+    "best": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "missing": 0,
+      "pooledVerified": 624.0,
+      "pooledRequired": 642,
+      "pooledFraction": 0.9719626168224299
+    },
+    "consolidation": {
+      "n": 82,
+      "mean": 0.7926829268292683,
+      "sd": 0.3980757691401388,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "missing": 0,
+      "pooledVerified": 393.0,
+      "pooledRequired": 642,
+      "pooledFraction": 0.6121495327102804
+    },
+    "hybrid": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "missing": 0,
+      "pooledVerified": 624.0,
+      "pooledRequired": 642,
+      "pooledFraction": 0.9719626168224299
+    }
+  },
+  "H1": {
+    "id": "H1",
+    "differences": {
+      "n": 82,
+      "mean": -0.1048780487804878,
+      "sd": 0.29351107368614326,
+      "median": 0.0,
+      "minimum": -1.0,
+      "maximum": 0.0
+    },
+    "left": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "right": {
+      "n": 82,
+      "mean": 0.7365853658536585,
+      "sd": 0.433051815997524,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "pairedScenarios": 82,
+    "underlyingTrials": 410,
+    "interval": {
+      "estimate": -0.1048780487804878,
+      "low": -0.17317073170731706,
+      "high": -0.046341463414634146,
+      "scenarios": 82,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": true
+    },
+    "test": {
+      "status": "computed",
+      "reason": null,
+      "n": 82,
+      "zeros": 72,
+      "statistic": 0.0,
+      "pvalue": 0.0015730566552062297,
+      "method": "scipy.stats.wilcoxon two-sided, zero_method=pratt, method=auto (scipy.stats.wilcoxon)",
+      "adjustedP": 0.0031461133104124595
+    },
+    "significant": true
+  },
+  "H2": {
+    "id": "H2",
+    "differences": {
+      "n": 82,
+      "mean": 0.0,
+      "sd": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "left": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "right": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "pairedScenarios": 82,
+    "underlyingTrials": 410,
+    "interval": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "scenarios": 82,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": false
+    },
+    "test": {
+      "status": "degenerate",
+      "reason": "Every paired difference is zero. The signed-rank statistic is undefined, and no p-value is reported.",
+      "n": 82,
+      "zeros": 82,
+      "statistic": null,
+      "pvalue": null,
+      "method": null,
+      "adjustedP": null
+    },
+    "significant": false
+  },
+  "H3": {
+    "id": "H3",
+    "differences": {
+      "n": 66,
+      "mean": 7.742424242424242,
+      "sd": 14.641679817520524,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 60.0
+    },
+    "left": {
+      "n": 0,
+      "mean": null,
+      "sd": null,
+      "median": null,
+      "minimum": null,
+      "maximum": null
+    },
+    "right": {
+      "n": 0,
+      "mean": null,
+      "sd": null,
+      "median": null,
+      "minimum": null,
+      "maximum": null
+    },
+    "pairedScenarios": 66,
+    "underlyingTrials": 330,
+    "interval": {
+      "estimate": 7.742424242424242,
+      "low": 4.424242424242424,
+      "high": 11.379166666666661,
+      "scenarios": 66,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": true
+    },
+    "test": {
+      "status": "computed",
+      "reason": null,
+      "n": 66,
+      "zeros": 49,
+      "statistic": 0.0,
+      "pvalue": 3.9794048388460494e-05,
+      "method": "scipy.stats.wilcoxon two-sided, zero_method=pratt, method=auto (scipy.stats.wilcoxon)",
+      "adjustedP": 0.00011938214516538148
+    },
+    "significant": true
+  },
+  "H3scenarioIds": [
+    "P3G-005",
+    "P3G-006",
+    "P3G-007",
+    "P3G-008",
+    "P3G-009",
+    "P3G-010",
+    "P3G-011",
+    "P3G-012",
+    "P3G-013",
+    "P3G-014",
+    "P3G-015",
+    "P3G-016",
+    "P3G-017",
+    "P3G-018",
+    "P3G-019",
+    "P3G-020",
+    "P3G-021",
+    "P3G-022",
+    "P3G-023",
+    "P3G-024",
+    "P3G-025",
+    "P3G-026",
+    "P3G-027",
+    "P3G-028",
+    "P3G-029",
+    "P3G-030",
+    "P3G-031",
+    "P3G-032",
+    "P3G-033",
+    "P3G-034",
+    "P3G-035",
+    "P3G-036",
+    "P3G-037",
+    "P3G-038",
+    "P3G-039",
+    "P3G-040",
+    "P3G-041",
+    "P3G-042",
+    "P3G-043",
+    "P3G-044",
+    "P3G-045",
+    "P3G-046",
+    "P3G-047",
+    "P3G-048",
+    "P3G-049",
+    "P3G-050",
+    "P3G-051",
+    "P3G-052",
+    "P3G-067",
+    "P3G-068",
+    "P3G-069",
+    "P3G-070",
+    "P3G-071",
+    "P3G-072",
+    "P3G-073",
+    "P3G-074",
+    "P3G-091",
+    "P3G-092",
+    "P3G-093",
+    "P3G-094",
+    "P3G-095",
+    "P3G-096",
+    "P3G-097",
+    "P3G-098",
+    "P3G-099",
+    "P3G-100"
+  ],
+  "deadlineBuffer": {
+    "scenarios": [
+      "P3G-005",
+      "P3G-006",
+      "P3G-007",
+      "P3G-008",
+      "P3G-009",
+      "P3G-010",
+      "P3G-011",
+      "P3G-012",
+      "P3G-013",
+      "P3G-014",
+      "P3G-015",
+      "P3G-016",
+      "P3G-017",
+      "P3G-018",
+      "P3G-019",
+      "P3G-020",
+      "P3G-021",
+      "P3G-022",
+      "P3G-023",
+      "P3G-024",
+      "P3G-025",
+      "P3G-026",
+      "P3G-027",
+      "P3G-028",
+      "P3G-029",
+      "P3G-030",
+      "P3G-031",
+      "P3G-032",
+      "P3G-033",
+      "P3G-034",
+      "P3G-035",
+      "P3G-036",
+      "P3G-037",
+      "P3G-038",
+      "P3G-039",
+      "P3G-040",
+      "P3G-041",
+      "P3G-042",
+      "P3G-043",
+      "P3G-044",
+      "P3G-045",
+      "P3G-046",
+      "P3G-047",
+      "P3G-048",
+      "P3G-049",
+      "P3G-050",
+      "P3G-051",
+      "P3G-052",
+      "P3G-067",
+      "P3G-068",
+      "P3G-069",
+      "P3G-070",
+      "P3G-071",
+      "P3G-072",
+      "P3G-073",
+      "P3G-074",
+      "P3G-091",
+      "P3G-092",
+      "P3G-093",
+      "P3G-094",
+      "P3G-095",
+      "P3G-096",
+      "P3G-097",
+      "P3G-098",
+      "P3G-099",
+      "P3G-100"
+    ],
+    "summary": {
+      "n": 66,
+      "mean": -1.0151515151515151,
+      "sd": 2.9563617153647814,
+      "median": 0.0,
+      "minimum": -21.0,
+      "maximum": 0.0
+    },
+    "interval": {
+      "estimate": -1.0151515151515151,
+      "low": -1.8333333333333333,
+      "high": -0.42424242424242425,
+      "scenarios": 66,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": true
+    },
+    "label": "exploratory deadline-buffer difference on the H3 subset; no confirmatory test"
+  },
+  "H4": {
+    "id": "H4",
+    "differences": {
+      "n": 82,
+      "mean": 0.0,
+      "sd": 0.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "left": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "right": {
+      "n": 82,
+      "mean": 0.8414634146341463,
+      "sd": 0.36749106632702194,
+      "median": 1.0,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "pairedScenarios": 82,
+    "underlyingTrials": 410,
+    "interval": {
+      "estimate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "scenarios": 82,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": false
+    },
+    "test": {
+      "status": "degenerate",
+      "reason": "Every paired difference is zero. The signed-rank statistic is undefined, and no p-value is reported.",
+      "n": 82,
+      "zeros": 82,
+      "statistic": null,
+      "pvalue": null,
+      "method": null,
+      "adjustedP": null
+    },
+    "significant": false
+  },
+  "H4b": {
+    "population": "Solver-resolved F",
+    "scenarios": 87,
+    "bothPositive": 69,
+    "rulePositiveSolverNegative": 0,
+    "ruleNegativeSolverPositive": 4,
+    "bothNegative": 14,
+    "discordant": 4,
+    "pvalue": 0.125,
+    "method": "exact McNemar via two-sided binomial test of the discordant cells, scipy.stats.binomtest",
+    "interval": {
+      "estimate": -0.04597701149425287,
+      "low": -0.09195402298850575,
+      "high": -0.011494252873563218,
+      "scenarios": 87,
+      "draws": 10000,
+      "seed": 20261203,
+      "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+      "excludesZero": true
+    },
+    "emptyDiscordant": [
+      "P3G-001",
+      "P3G-002",
+      "P3G-003",
+      "P3G-004"
+    ],
+    "nonemptyDescriptive": {
+      "label": "Descriptive split of the same table. It is not a second confirmatory test.",
+      "scenarios": 83,
+      "bothPositive": 69,
+      "ruleOnly": 0,
+      "solverOnly": 0,
+      "bothNegative": 14
+    },
+    "referenceFeasibleRuleMissed": [],
+    "adjustedP": 0.25,
+    "significant": false
+  },
+  "H5": {
+    "directCalls": {
+      "summary": {
+        "n": 82,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      "interval": {
+        "estimate": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "scenarios": 82,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": true
+      }
+    },
+    "hybridCalls": {
+      "summary": {
+        "n": 82,
+        "mean": 1.951219512195122,
+        "sd": 0.21673440675482064,
+        "median": 2.0,
+        "minimum": 1.0,
+        "maximum": 2.0
+      },
+      "interval": {
+        "estimate": 1.951219512195122,
+        "low": 1.9024390243902438,
+        "high": 1.9878048780487805,
+        "scenarios": 82,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": true
+      }
+    },
+    "costUsdPerTrial": {
+      "summary": {
+        "n": 82,
+        "mean": 0.0008319856097560976,
+        "sd": 0.001260334829692508,
+        "median": 0.00035343,
+        "minimum": 0.00011421,
+        "maximum": 0.00796317
+      },
+      "interval": {
+        "estimate": 0.0008319856097560976,
+        "low": 0.0005889520426829268,
+        "high": 0.001125598106707317,
+        "scenarios": 82,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": true
+      }
+    },
+    "latencyMsAboveRule": {
+      "summary": {
+        "n": 82,
+        "mean": 7871.455912682922,
+        "sd": 10445.116877119735,
+        "median": 4213.972039999999,
+        "minimum": 1069.4521400000326,
+        "maximum": 60016.111840000005
+      },
+      "interval": {
+        "estimate": 7871.455912682922,
+        "low": 5794.950447737797,
+        "high": 10232.56606418902,
+        "scenarios": 82,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": true
+      }
+    },
+    "ruleLatencyMs": {
+      "n": 82,
+      "mean": 1.013748780487801,
+      "sd": 0.815437545994936,
+      "median": 0.6931000000000438,
+      "minimum": 0.20139999999992142,
+      "maximum": 4.649499999999989
+    },
+    "reportingRule": "Coverage intervals that include zero are additional cost without a demonstrated coverage gain. No cost-effectiveness ratio is computed.",
+    "additionalVerifiedOccurrences": 0,
+    "costPerAdditionalOccurrence": null
+  },
+  "H6": {
+    "rule": {
+      "exact": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "summary": {
+        "n": 83,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "interval": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "scenarios": 83,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": false
+      },
+      "noExactGap": 13,
+      "modelInvalid": []
+    },
+    "directLlm": {
+      "exact": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        9.6,
+        7.200000000000001,
+        0.0,
+        0.0,
+        16.799999999999997,
+        0.0,
+        40.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        4.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        112.0,
+        126.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "summary": {
+        "n": 69,
+        "mean": 4.67536231884058,
+        "sd": 20.640824808225403,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 126.0
+      },
+      "interval": {
+        "estimate": 4.67536231884058,
+        "low": 0.6376811594202899,
+        "high": 10.153768115942027,
+        "scenarios": 69,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": true
+      },
+      "noExactGap": 13,
+      "modelInvalid": []
+    },
+    "finalHybrid": {
+      "exact": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "summary": {
+        "n": 69,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "interval": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "scenarios": 69,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": false
+      },
+      "noExactGap": 13,
+      "modelInvalid": []
+    }
+  },
+  "H6P": {
+    "positiveOptimum": {
+      "n": 44,
+      "exactMatches": 44,
+      "absolute": {
+        "n": 44,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "normalised": {
+        "n": 44,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "interval": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "scenarios": 44,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": false
+      }
+    },
+    "zeroOptimumNonempty": {
+      "n": 37,
+      "exactMatches": 37
+    },
+    "bounds": [],
+    "scopeRejected": [
+      "P3G-073",
+      "P3G-074"
+    ]
+  },
+  "holmPrimary": {
+    "H1": 0.0031461133104124595
+  },
+  "holmSecondary": {
+    "H3": 0.00011938214516538148,
+    "H4b": 0.25
+  },
+  "stability": {
+    "0": 20,
+    "1": 0,
+    "2": 2,
+    "3": 1,
+    "4": 0,
+    "5": 59
+  },
+  "violations": {
+    "scenarios": {
+      "B": {
+        "REQUIRED_MISSING": [
+          "P3G-024",
+          "P3G-025",
+          "P3G-028",
+          "P3G-030",
+          "P3G-073",
+          "P3G-074"
+        ],
+        "WORKLOAD_EXCEEDED": [
+          "P3G-043",
+          "P3G-044",
+          "P3G-045",
+          "P3G-046"
+        ]
+      },
+      "C": {
+        "REQUIRED_MISSING": [
+          "P3G-024",
+          "P3G-073",
+          "P3G-074",
+          "P3G-086"
+        ],
+        "WORKLOAD_EXCEEDED": [
+          "P3G-044",
+          "P3G-046"
+        ],
+        "AFTER_DEADLINE": [
+          "P3G-074"
+        ]
+      }
+    },
+    "entries": {
+      "C:REQUIRED_MISSING": 954,
+      "B:REQUIRED_MISSING": 1024,
+      "B:WORKLOAD_EXCEEDED": 20,
+      "C:WORKLOAD_EXCEEDED": 8,
+      "C:AFTER_DEADLINE": 8
+    },
+    "denominatorPrimaryF": 96,
+    "denominatorPaired": 82
+  },
+  "rawVersusVerified": {
+    "trials": 410,
+    "rawMean": 0.9108594657375145,
+    "verifiedMean": 0.7365853658536585
+  },
+  "invalidResponses": [
+    {
+      "scenarioId": "P3G-073",
+      "trial": 5,
+      "reason": "attempt_budget"
+    },
+    {
+      "scenarioId": "P3G-074",
+      "trial": 1,
+      "reason": "attempt_budget"
+    },
+    {
+      "scenarioId": "P3G-083",
+      "trial": 1,
+      "reason": "attempt_budget"
+    },
+    {
+      "scenarioId": "P3G-083",
+      "trial": 2,
+      "reason": "attempt_budget"
+    },
+    {
+      "scenarioId": "P3G-083",
+      "trial": 4,
+      "reason": "attempt_budget"
+    },
+    {
+      "scenarioId": "P3G-083",
+      "trial": 5,
+      "reason": "attempt_budget"
+    }
+  ],
+  "outputCapHits": [],
+  "size": {
+    "above-40": {
+      "scenarios": 2,
+      "requiredOccurrences": 238,
+      "solverFeasible": 2,
+      "rule": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 238.0,
+        "pooledRequired": 238,
+        "pooledFraction": 1.0
+      },
+      "directLlm": {
+        "n": 2,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "missing": 0,
+        "pooledVerified": 0.0,
+        "pooledRequired": 238,
+        "pooledFraction": 0.0
+      },
+      "best": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 238.0,
+        "pooledRequired": 238,
+        "pooledFraction": 1.0
+      },
+      "consolidation": {
+        "n": 2,
+        "mean": 0.1,
+        "sd": 0.14142135623730953,
+        "median": 0.1,
+        "minimum": 0.0,
+        "maximum": 0.2,
+        "missing": 0,
+        "pooledVerified": 22.400000000000002,
+        "pooledRequired": 238,
+        "pooledFraction": 0.09411764705882354
+      },
+      "hybrid": {
+        "n": 2,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 238.0,
+        "pooledRequired": 238,
+        "pooledFraction": 1.0
+      },
+      "ruleNodes": {
+        "n": 2,
+        "mean": 120.0,
+        "sd": 9.899494936611665,
+        "median": 120.0,
+        "minimum": 113.0,
+        "maximum": 127.0
+      },
+      "ruleRuntimeMs": {
+        "n": 2,
+        "mean": 4.122250000000008,
+        "sd": 0.7456441007611874,
+        "median": 4.122250000000008,
+        "minimum": 3.5950000000000273,
+        "maximum": 4.649499999999989
+      },
+      "solverSeconds": {
+        "n": 2,
+        "mean": 0.40066015,
+        "sd": 0.1470688059666121,
+        "median": 0.40066015,
+        "minimum": 0.2966668,
+        "maximum": 0.5046535
+      },
+      "latencyMs": {
+        "n": 2,
+        "mean": 27409.011069999986,
+        "sd": 4262.767618975498,
+        "median": 27409.011069999986,
+        "minimum": 24394.779179999976,
+        "maximum": 30423.242959999992
+      },
+      "inputTokens": 699302,
+      "outputTokens": 8700,
+      "invalidResponses": 2
+    },
+    "empty": {
+      "scenarios": 4,
+      "requiredOccurrences": 0,
+      "solverFeasible": 0,
+      "rule": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "missing": 0,
+        "pooledVerified": 0.0,
+        "pooledRequired": 0,
+        "pooledFraction": null
+      },
+      "directLlm": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "missing": 4,
+        "pooledVerified": 0.0,
+        "pooledRequired": 0,
+        "pooledFraction": null
+      },
+      "best": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "missing": 4,
+        "pooledVerified": 0.0,
+        "pooledRequired": 0,
+        "pooledFraction": null
+      },
+      "consolidation": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "missing": 4,
+        "pooledVerified": 0.0,
+        "pooledRequired": 0,
+        "pooledFraction": null
+      },
+      "hybrid": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "missing": 4,
+        "pooledVerified": 0.0,
+        "pooledRequired": 0,
+        "pooledFraction": null
+      },
+      "ruleNodes": {
+        "n": 4,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "ruleRuntimeMs": {
+        "n": 4,
+        "mean": 4.520299999999978,
+        "sd": 6.903818550628331,
+        "median": 1.3463999999999885,
+        "minimum": 0.538599999999974,
+        "maximum": 14.84979999999996
+      },
+      "solverSeconds": {
+        "n": 4,
+        "mean": 0.0004789,
+        "sd": 5.7006256966523726e-05,
+        "median": 0.0004733,
+        "minimum": 0.00041820000000000003,
+        "maximum": 0.0005508
+      },
+      "latencyMs": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "invalidResponses": 0
+    },
+    "large-21-40": {
+      "scenarios": 4,
+      "requiredOccurrences": 124,
+      "solverFeasible": 4,
+      "rule": {
+        "n": 4,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 124.0,
+        "pooledRequired": 124,
+        "pooledFraction": 1.0
+      },
+      "directLlm": {
+        "n": 4,
+        "mean": 0.6,
+        "sd": 0.4898979485566356,
+        "median": 0.7,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 67.2,
+        "pooledRequired": 124,
+        "pooledFraction": 0.5419354838709678
+      },
+      "best": {
+        "n": 4,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 124.0,
+        "pooledRequired": 124,
+        "pooledFraction": 1.0
+      },
+      "consolidation": {
+        "n": 4,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 124.0,
+        "pooledRequired": 124,
+        "pooledFraction": 1.0
+      },
+      "hybrid": {
+        "n": 4,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 124.0,
+        "pooledRequired": 124,
+        "pooledFraction": 1.0
+      },
+      "ruleNodes": {
+        "n": 4,
+        "mean": 32.0,
+        "sd": 8.286535263104035,
+        "median": 32.5,
+        "minimum": 22.0,
+        "maximum": 41.0
+      },
+      "ruleRuntimeMs": {
+        "n": 4,
+        "mean": 2.020774999999986,
+        "sd": 0.4619629305113905,
+        "median": 1.964550000000031,
+        "minimum": 1.585999999999899,
+        "maximum": 2.5679999999999836
+      },
+      "solverSeconds": {
+        "n": 4,
+        "mean": 0.14493695,
+        "sd": 0.06388210532183486,
+        "median": 0.14784165,
+        "minimum": 0.0713829,
+        "maximum": 0.21268160000000003
+      },
+      "latencyMs": {
+        "n": 4,
+        "mean": 44882.394855000006,
+        "sd": 12596.075798492764,
+        "median": 42542.17742000002,
+        "minimum": 34427.41783999999,
+        "maximum": 60017.80674000001
+      },
+      "inputTokens": 515012,
+      "outputTokens": 25172,
+      "invalidResponses": 0
+    },
+    "medium-6-20": {
+      "scenarios": 16,
+      "requiredOccurrences": 174,
+      "solverFeasible": 10,
+      "rule": {
+        "n": 16,
+        "mean": 0.625,
+        "sd": 0.5,
+        "median": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 116.0,
+        "pooledRequired": 174,
+        "pooledFraction": 0.6666666666666666
+      },
+      "directLlm": {
+        "n": 10,
+        "mean": 0.9,
+        "sd": 0.21602468994692867,
+        "median": 1.0,
+        "minimum": 0.4,
+        "maximum": 1.0,
+        "missing": 6,
+        "pooledVerified": 99.2,
+        "pooledRequired": 116,
+        "pooledFraction": 0.8551724137931035
+      },
+      "best": {
+        "n": 10,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "missing": 6,
+        "pooledVerified": 116.0,
+        "pooledRequired": 116,
+        "pooledFraction": 1.0
+      },
+      "consolidation": {
+        "n": 10,
+        "mean": 0.9400000000000001,
+        "sd": 0.18973665961010275,
+        "median": 1.0,
+        "minimum": 0.4,
+        "maximum": 1.0,
+        "missing": 6,
+        "pooledVerified": 106.4,
+        "pooledRequired": 116,
+        "pooledFraction": 0.9172413793103449
+      },
+      "hybrid": {
+        "n": 10,
+        "mean": 1.0,
+        "sd": 0.0,
+        "median": 1.0,
+        "minimum": 1.0,
+        "maximum": 1.0,
+        "missing": 6,
+        "pooledVerified": 116.0,
+        "pooledRequired": 116,
+        "pooledFraction": 1.0
+      },
+      "ruleNodes": {
+        "n": 16,
+        "mean": 10.5625,
+        "sd": 4.992911642185016,
+        "median": 8.5,
+        "minimum": 5.0,
+        "maximum": 21.0
+      },
+      "ruleRuntimeMs": {
+        "n": 16,
+        "mean": 0.9926437499999778,
+        "sd": 0.570703286561148,
+        "median": 0.8498999999999626,
+        "minimum": 0.3689000000000533,
+        "maximum": 1.868600000000015
+      },
+      "solverSeconds": {
+        "n": 16,
+        "mean": 0.048270225,
+        "sd": 0.06922849915451969,
+        "median": 0.015141500000000002,
+        "minimum": 0.0009113000000000001,
+        "maximum": 0.2288244
+      },
+      "latencyMs": {
+        "n": 10,
+        "mean": 13777.450415999998,
+        "sd": 6806.746488777172,
+        "median": 13250.284659999996,
+        "minimum": 6579.780860000011,
+        "maximum": 24201.843320000007
+      },
+      "inputTokens": 630292,
+      "outputTokens": 23709,
+      "invalidResponses": 0
+    },
+    "search-stress": {
+      "scenarios": 4,
+      "requiredOccurrences": 148,
+      "solverFeasible": 0,
+      "rule": {
+        "n": 4,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "missing": 0,
+        "pooledVerified": 0.0,
+        "pooledRequired": 148,
+        "pooledFraction": 0.0
+      },
+      "directLlm": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "missing": 4,
+        "pooledVerified": 0.0,
+        "pooledRequired": 0,
+        "pooledFraction": null
+      },
+      "best": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "missing": 4,
+        "pooledVerified": 0.0,
+        "pooledRequired": 0,
+        "pooledFraction": null
+      },
+      "consolidation": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "missing": 4,
+        "pooledVerified": 0.0,
+        "pooledRequired": 0,
+        "pooledFraction": null
+      },
+      "hybrid": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null,
+        "missing": 4,
+        "pooledVerified": 0.0,
+        "pooledRequired": 0,
+        "pooledFraction": null
+      },
+      "ruleNodes": {
+        "n": 4,
+        "mean": 22.5,
+        "sd": 5.507570547286102,
+        "median": 22.0,
+        "minimum": 17.0,
+        "maximum": 29.0
+      },
+      "ruleRuntimeMs": {
+        "n": 4,
+        "mean": 0.611424999999997,
+        "sd": 0.09161467768138834,
+        "median": 0.6206500000000119,
+        "minimum": 0.5140999999999849,
+        "maximum": 0.6902999999999793
+      },
+      "solverSeconds": {
+        "n": 4,
+        "mean": 0.258307275,
+        "sd": 0.46841524866732925,
+        "median": 0.03438885,
+        "minimum": 0.0045962,
+        "maximum": 0.9598552
+      },
+      "latencyMs": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "median": null,
+        "minimum": null,
+        "maximum": null
+      },
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "invalidResponses": 0
+    },
+    "small-1-5": {
+      "scenarios": 70,
+      "requiredOccurrences": 175,
+      "solverFeasible": 53,
+      "rule": {
+        "n": 70,
+        "mean": 0.7571428571428571,
+        "sd": 0.4319055950832105,
+        "median": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "missing": 0,
+        "pooledVerified": 146.0,
+        "pooledRequired": 175,
+        "pooledFraction": 0.8342857142857143
+      },
+      "directLlm": {
+        "n": 66,
+        "mean": 0.7424242424242424,
+        "sd": 0.4406500813258681,
+        "median": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "missing": 4,
+        "pooledVerified": 135.0,
+        "pooledRequired": 164,
+        "pooledFraction": 0.823170731707317
+      },
+      "best": {
+        "n": 66,
+        "mean": 0.803030303030303,
+        "sd": 0.4007568597117966,
+        "median": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "missing": 4,
+        "pooledVerified": 146.0,
+        "pooledRequired": 164,
+        "pooledFraction": 0.8902439024390244
+      },
+      "consolidation": {
+        "n": 66,
+        "mean": 0.7787878787878788,
+        "sd": 0.4138060309316809,
+        "median": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "missing": 4,
+        "pooledVerified": 140.2,
+        "pooledRequired": 164,
+        "pooledFraction": 0.8548780487804878
+      },
+      "hybrid": {
+        "n": 66,
+        "mean": 0.803030303030303,
+        "sd": 0.4007568597117966,
+        "median": 1.0,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "missing": 4,
+        "pooledVerified": 146.0,
+        "pooledRequired": 164,
+        "pooledFraction": 0.8902439024390244
+      },
+      "ruleNodes": {
+        "n": 70,
+        "mean": 4.142857142857143,
+        "sd": 7.729645011789453,
+        "median": 3.0,
+        "minimum": 0.0,
+        "maximum": 65.0
+      },
+      "ruleRuntimeMs": {
+        "n": 70,
+        "mean": 0.7939828571428548,
+        "sd": 0.5909693753490162,
+        "median": 0.6101500000000328,
+        "minimum": 0.20139999999992142,
+        "maximum": 3.712599999999952
+      },
+      "solverSeconds": {
+        "n": 57,
+        "mean": 0.008261419298245613,
+        "sd": 0.031797513637431725,
+        "median": 0.0025495,
+        "minimum": 0.00012080000000000001,
+        "maximum": 0.2336137
+      },
+      "latencyMs": {
+        "n": 66,
+        "mean": 4142.733432121205,
+        "sd": 2534.765422740934,
+        "median": 3608.196479999976,
+        "minimum": 1069.7080400000327,
+        "maximum": 19831.266179999988
+      },
+      "inputTokens": 1176060,
+      "outputTokens": 41248,
+      "invalidResponses": 4
+    }
+  },
+  "largeCases": [
+    {
+      "scenarioId": "P3G-073",
+      "stratumId": "P02",
+      "required": 112,
+      "eligibleDatesMean": 21.0,
+      "horizonDays": 21,
+      "recurrence": [
+        "daily",
+        "daily",
+        "daily",
+        "daily",
+        "daily",
+        "daily",
+        "daily",
+        "daily"
+      ],
+      "trackFStatus": "OPTIMAL",
+      "ruleOutcome": "PLAN_GENERATED",
+      "ruleNodes": 113,
+      "ruleVerified": 112,
+      "bFractions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bVerdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        null
+      ],
+      "bStatus": [
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate",
+        "invalid_response"
+      ],
+      "cVerdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "PASS"
+      ],
+      "selected": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "inputTokens": 291359,
+      "outputTokens": 4054,
+      "latencyMs": 24394.779179999976,
+      "productOutcome": "PRODUCT_SCOPE_REJECTED"
+    },
+    {
+      "scenarioId": "P3G-074",
+      "stratumId": "P02",
+      "required": 126,
+      "eligibleDatesMean": 28.0,
+      "horizonDays": 28,
+      "recurrence": [
+        "daily",
+        "daily",
+        "daily",
+        "daily",
+        "daily",
+        "daily",
+        "daily",
+        "daily",
+        "daily"
+      ],
+      "trackFStatus": "OPTIMAL",
+      "ruleOutcome": "PLAN_GENERATED",
+      "ruleNodes": 127,
+      "ruleVerified": 126,
+      "bFractions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bVerdicts": [
+        null,
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "bStatus": [
+        "invalid_response",
+        "candidate",
+        "candidate",
+        "candidate",
+        "candidate"
+      ],
+      "cVerdicts": [
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "selected": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "inputTokens": 407943,
+      "outputTokens": 4646,
+      "latencyMs": 30423.242959999992,
+      "productOutcome": "PRODUCT_SCOPE_REJECTED"
+    },
+    {
+      "scenarioId": "P3G-063",
+      "stratumId": "I03",
+      "required": 28,
+      "eligibleDatesMean": 8.0,
+      "horizonDays": 8,
+      "recurrence": [
+        "daily",
+        "daily"
+      ],
+      "trackFStatus": "INFEASIBLE",
+      "ruleOutcome": "INFEASIBLE",
+      "ruleNodes": 17,
+      "ruleVerified": 0,
+      "bFractions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bVerdicts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "bStatus": [
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped"
+      ],
+      "cVerdicts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "latencyMs": null,
+      "productOutcome": "INFEASIBLE"
+    },
+    {
+      "scenarioId": "P3G-064",
+      "stratumId": "I03",
+      "required": 32,
+      "eligibleDatesMean": 9.0,
+      "horizonDays": 9,
+      "recurrence": [
+        "daily",
+        "daily",
+        "daily"
+      ],
+      "trackFStatus": "INFEASIBLE",
+      "ruleOutcome": "INFEASIBLE",
+      "ruleNodes": 19,
+      "ruleVerified": 0,
+      "bFractions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bVerdicts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "bStatus": [
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped"
+      ],
+      "cVerdicts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "latencyMs": null,
+      "productOutcome": "INFEASIBLE"
+    },
+    {
+      "scenarioId": "P3G-065",
+      "stratumId": "I03",
+      "required": 40,
+      "eligibleDatesMean": 10.0,
+      "horizonDays": 10,
+      "recurrence": [
+        "daily",
+        "daily",
+        "daily"
+      ],
+      "trackFStatus": "INFEASIBLE",
+      "ruleOutcome": "INFEASIBLE",
+      "ruleNodes": 29,
+      "ruleVerified": 0,
+      "bFractions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bVerdicts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "bStatus": [
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped"
+      ],
+      "cVerdicts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "latencyMs": null,
+      "productOutcome": "INFEASIBLE"
+    },
+    {
+      "scenarioId": "P3G-066",
+      "stratumId": "I03",
+      "required": 48,
+      "eligibleDatesMean": 8.0,
+      "horizonDays": 8,
+      "recurrence": [
+        "daily",
+        "daily",
+        "daily",
+        "daily"
+      ],
+      "trackFStatus": "INFEASIBLE",
+      "ruleOutcome": "INFEASIBLE",
+      "ruleNodes": 25,
+      "ruleVerified": 0,
+      "bFractions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bVerdicts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "bStatus": [
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped"
+      ],
+      "cVerdicts": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "latencyMs": null,
+      "productOutcome": "INFEASIBLE"
+    }
+  ],
+  "exploratoryFamilies": {
+    "feasible-intention": {
+      "scenarios": 48,
+      "h1": {
+        "n": 48,
+        "mean": -0.13749999999999998,
+        "sd": 0.32526584871520947,
+        "median": 0.0,
+        "minimum": -1.0,
+        "maximum": 0.0
+      },
+      "ids": [
+        "P3G-005",
+        "P3G-006",
+        "P3G-007",
+        "P3G-008",
+        "P3G-009",
+        "P3G-010",
+        "P3G-011",
+        "P3G-012",
+        "P3G-013",
+        "P3G-014",
+        "P3G-015",
+        "P3G-016",
+        "P3G-017",
+        "P3G-018",
+        "P3G-019",
+        "P3G-020",
+        "P3G-021",
+        "P3G-022",
+        "P3G-023",
+        "P3G-024",
+        "P3G-025",
+        "P3G-026",
+        "P3G-027",
+        "P3G-028",
+        "P3G-029",
+        "P3G-030",
+        "P3G-031",
+        "P3G-032",
+        "P3G-033",
+        "P3G-034",
+        "P3G-035",
+        "P3G-036",
+        "P3G-037",
+        "P3G-038",
+        "P3G-039",
+        "P3G-040",
+        "P3G-041",
+        "P3G-042",
+        "P3G-043",
+        "P3G-044",
+        "P3G-045",
+        "P3G-046",
+        "P3G-047",
+        "P3G-048",
+        "P3G-049",
+        "P3G-050",
+        "P3G-051",
+        "P3G-052"
+      ],
+      "interval": {
+        "estimate": -0.13749999999999998,
+        "low": -0.2333333333333333,
+        "high": -0.05416666666666667,
+        "scenarios": 48,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": true
+      },
+      "label": "exploratory"
+    },
+    "insufficient-information": {
+      "scenarios": 13,
+      "h1": {
+        "n": 13,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "ids": [
+        "P3G-075",
+        "P3G-076",
+        "P3G-077",
+        "P3G-078",
+        "P3G-079",
+        "P3G-080",
+        "P3G-081",
+        "P3G-082",
+        "P3G-083",
+        "P3G-084",
+        "P3G-085",
+        "P3G-086",
+        "P3G-087"
+      ],
+      "interval": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "scenarios": 13,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": false
+      },
+      "label": "exploratory"
+    },
+    "outside-named-family": {
+      "scenarios": 15,
+      "h1": {
+        "n": 15,
+        "mean": -0.13333333333333333,
+        "sd": 0.35186577527449836,
+        "median": 0.0,
+        "minimum": -1.0,
+        "maximum": 0.0
+      },
+      "ids": [
+        "P3G-073",
+        "P3G-074",
+        "P3G-088",
+        "P3G-089",
+        "P3G-090",
+        "P3G-091",
+        "P3G-092",
+        "P3G-093",
+        "P3G-094",
+        "P3G-095",
+        "P3G-096",
+        "P3G-097",
+        "P3G-098",
+        "P3G-099",
+        "P3G-100"
+      ],
+      "interval": null,
+      "label": "listed without an interval because the family has fewer than five paired scenarios or is outside the six named families"
+    },
+    "partial-opportunity": {
+      "scenarios": 6,
+      "h1": {
+        "n": 6,
+        "mean": 0.0,
+        "sd": 0.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0
+      },
+      "ids": [
+        "P3G-067",
+        "P3G-068",
+        "P3G-069",
+        "P3G-070",
+        "P3G-071",
+        "P3G-072"
+      ],
+      "interval": {
+        "estimate": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "scenarios": 6,
+        "draws": 10000,
+        "seed": 20261203,
+        "method": "percentile bootstrap of the scenario mean; numpy.percentile linear; trials are not resampled again",
+        "excludesZero": false
+      },
+      "label": "exploratory"
+    }
+  },
+  "phase3f": {
+    "ruleScale": [
+      {
+        "scenarioId": "fit-4",
+        "requiredCount": 4,
+        "candidateDates": 4,
+        "plannerOutcome": "PLAN_GENERATED",
+        "planningRuntimeMs": 18.539,
+        "searchNodes": 5,
+        "verifierVerdict": "PASS",
+        "verifiedCovered": 4,
+        "required": 4
+      },
+      {
+        "scenarioId": "mix-8",
+        "requiredCount": 8,
+        "candidateDates": 6,
+        "plannerOutcome": "PLAN_GENERATED",
+        "planningRuntimeMs": 0.918,
+        "searchNodes": 9,
+        "verifierVerdict": "PASS",
+        "verifiedCovered": 8,
+        "required": 8
+      },
+      {
+        "scenarioId": "oversize-10",
+        "requiredCount": 10,
+        "candidateDates": 8,
+        "plannerOutcome": "INFEASIBLE",
+        "planningRuntimeMs": 1.084,
+        "searchNodes": 0,
+        "verifierVerdict": null,
+        "verifiedCovered": 0,
+        "required": 10
+      },
+      {
+        "scenarioId": "backtrack-17",
+        "requiredCount": 17,
+        "candidateDates": 9,
+        "plannerOutcome": "PLAN_GENERATED",
+        "planningRuntimeMs": 0.63,
+        "searchNodes": 20,
+        "verifierVerdict": "PASS",
+        "verifiedCovered": 17,
+        "required": 17
+      },
+      {
+        "scenarioId": "pigeon-20",
+        "requiredCount": 20,
+        "candidateDates": 11,
+        "plannerOutcome": "INFEASIBLE",
+        "planningRuntimeMs": 0.906,
+        "searchNodes": 12,
+        "verifierVerdict": null,
+        "verifiedCovered": 0,
+        "required": 20
+      },
+      {
+        "scenarioId": "fit-24",
+        "requiredCount": 24,
+        "candidateDates": 13,
+        "plannerOutcome": "PLAN_GENERATED",
+        "planningRuntimeMs": 1.545,
+        "searchNodes": 25,
+        "verifierVerdict": "PASS",
+        "verifiedCovered": 24,
+        "required": 24
+      },
+      {
+        "scenarioId": "overflow-28",
+        "requiredCount": 28,
+        "candidateDates": 15,
+        "plannerOutcome": "SEARCH_FAILED",
+        "planningRuntimeMs": 9.832,
+        "searchNodes": 256,
+        "verifierVerdict": null,
+        "verifiedCovered": 0,
+        "required": 28
+      },
+      {
+        "scenarioId": "tight-32",
+        "requiredCount": 32,
+        "candidateDates": 17,
+        "plannerOutcome": "PLAN_GENERATED",
+        "planningRuntimeMs": 3.27,
+        "searchNodes": 33,
+        "verifierVerdict": "PASS",
+        "verifiedCovered": 32,
+        "required": 32
+      },
+      {
+        "scenarioId": "fit-36",
+        "requiredCount": 36,
+        "candidateDates": 18,
+        "plannerOutcome": "PLAN_GENERATED",
+        "planningRuntimeMs": 2.995,
+        "searchNodes": 37,
+        "verifierVerdict": "PASS",
+        "verifiedCovered": 36,
+        "required": 36
+      },
+      {
+        "scenarioId": "weekend-40",
+        "requiredCount": 40,
+        "candidateDates": 20,
+        "plannerOutcome": "PLAN_GENERATED",
+        "planningRuntimeMs": 2.7,
+        "searchNodes": 41,
+        "verifierVerdict": "PASS",
+        "verifiedCovered": 40,
+        "required": 40
+      },
+      {
+        "scenarioId": "backtrack-41",
+        "requiredCount": 41,
+        "candidateDates": 21,
+        "plannerOutcome": "PLAN_GENERATED",
+        "planningRuntimeMs": 3.267,
+        "searchNodes": 44,
+        "verifierVerdict": "PASS",
+        "verifiedCovered": 41,
+        "required": 41
+      },
+      {
+        "scenarioId": "halfcap-48",
+        "requiredCount": 48,
+        "candidateDates": 24,
+        "plannerOutcome": "SEARCH_FAILED",
+        "planningRuntimeMs": 9.299,
+        "searchNodes": 256,
+        "verifierVerdict": null,
+        "verifiedCovered": 0,
+        "required": 48
+      }
+    ],
+    "ruleSearchFailed": [
+      "overflow-28",
+      "halfcap-48"
+    ],
+    "llmVerified": {
+      "covered": 4,
+      "required": 308,
+      "percentage": 0.012987012987012988
+    },
+    "llmDiscrepancies": [
+      {
+        "scenarioId": "oversize-10",
+        "expectedFeasibility": "INFEASIBLE",
+        "modelFeasibility": "FEASIBLE",
+        "verifierVerdict": "FAIL",
+        "parseErrors": []
+      },
+      {
+        "scenarioId": "pigeon-20",
+        "expectedFeasibility": "INFEASIBLE",
+        "modelFeasibility": "FEASIBLE",
+        "verifierVerdict": "FAIL",
+        "parseErrors": []
+      },
+      {
+        "scenarioId": "overflow-28",
+        "expectedFeasibility": "INFEASIBLE",
+        "modelFeasibility": "FEASIBLE",
+        "verifierVerdict": "FAIL",
+        "parseErrors": []
+      },
+      {
+        "scenarioId": "weekend-40",
+        "expectedFeasibility": "FEASIBLE",
+        "modelFeasibility": "NOT_EVALUABLE",
+        "verifierVerdict": null,
+        "parseErrors": []
+      },
+      {
+        "scenarioId": "halfcap-48",
+        "expectedFeasibility": "INFEASIBLE",
+        "modelFeasibility": "FEASIBLE",
+        "verifierVerdict": "FAIL",
+        "parseErrors": []
+      }
+    ],
+    "note": "Phase 3F used one model call per scenario, prompt v8, and a different scenario set. It is not pooled with Phase 3G."
+  },
+  "examples": {
+    "largestDirectLlmCoverageGap": {
+      "scenarioId": "P3G-074",
+      "rule": 1.0,
+      "directLlm": 0.0,
+      "required": 126,
+      "criterion": "largest Rule minus Direct LLM scenario fraction, then largest required count"
+    },
+    "coverageRescue": [],
+    "qualityImprovement": {
+      "scenarioId": "P3G-029",
+      "minutesDifference": 60.0,
+      "bufferDifference": -21.0,
+      "criterion": "largest positive Best-minus-Rule minimum-remaining-minutes difference"
+    },
+    "searchFailureWithProvedFeasibility": [],
+    "missingInformation": "P3G-075",
+    "partialMatch": "P3G-067"
+  },
+  "sensitivity": {
+    "providerFailures": 0,
+    "conclusion": "The predefined zero-scoring sensitivity has no affected trial. H1 and H2 are unchanged."
+  },
+  "qualityEligibleTrials": 330,
+  "repeatability": {
+    "h1IntervalMatches": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "certificate": null,
+  "countingArgument": "The required duration 90 exceeds the daily limit 40.",
+  "domain": "Personal administration",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": null,
+  "intention": "infeasible-workload",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 40,
+    "durationMultiset": [
+      90
+    ],
+    "horizonDays": 7,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "I"
+  },
+  "scenarioId": "P3G-059",
+  "scopeRejected": false,
+  "seed": "62ea803b7be69b54bf8009aad72f4f7b89d051d9a026c7bcf91c8643168e7337",
+  "stratumId": "I02",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 40,
+    "durationMultiset": [
+      90
+    ],
+    "horizonDays": 7,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

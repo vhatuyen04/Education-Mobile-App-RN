@@ -1,0 +1,123 @@
+{
+  "scenarioId": "DEV-04",
+  "trackF": {
+    "assignmentCount": 2,
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-04",
+        "stepId": "s-custom"
+      },
+      {
+        "missedDate": "2026-11-21",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      }
+    ],
+    "bestBound": null,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "assignments": [
+        {
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04",
+          "stepId": "s-custom"
+        },
+        {
+          "missedDate": "2026-11-21",
+          "recoveryDate": "2026-12-03",
+          "stepId": "s-custom"
+        }
+      ],
+      "bestBound": 29,
+      "branches": 0,
+      "conflicts": 0,
+      "kind": "lexicographic-min-remaining-then-deadline-buffer",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 29,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 10
+      },
+      "reason": null,
+      "seed": 1,
+      "solveTimeSeconds": 0.0014865000000000002,
+      "status": "OPTIMAL",
+      "timeLimitSeconds": 30.0,
+      "workers": 1
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0010486,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 30.0,
+    "track": "F",
+    "variableCount": 4,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 2,
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      },
+      {
+        "missedDate": "2026-11-21",
+        "recoveryDate": "2026-12-04",
+        "stepId": "s-custom"
+      }
+    ],
+    "bestBound": 2,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "assignments": [
+        {
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04",
+          "stepId": "s-custom"
+        },
+        {
+          "missedDate": "2026-11-21",
+          "recoveryDate": "2026-12-03",
+          "stepId": "s-custom"
+        }
+      ],
+      "bestBound": 29,
+      "branches": 0,
+      "conflicts": 0,
+      "kind": "lexicographic-min-remaining-then-deadline-buffer",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 29,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 10
+      },
+      "reason": null,
+      "seed": 1,
+      "solveTimeSeconds": 0.001783,
+      "status": "OPTIMAL",
+      "timeLimitSeconds": 30.0,
+      "workers": 1
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 2,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0017883,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 4,
+    "workers": 1
+  }
+}

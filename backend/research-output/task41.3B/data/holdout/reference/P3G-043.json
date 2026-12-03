@@ -1,0 +1,55 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-05",
+      "stepId": "s-daily-1"
+    }
+  ],
+  "countingArgument": "A future appointment leaves too little room on its own date. Recovery is placed on a different date.",
+  "domain": "Professional development",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      20,
+      20
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "daily",
+      "once"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-043",
+  "scopeRejected": false,
+  "seed": "8dd88595606a679eefd130b941c67a7b793e7313d3715bb8011c7dcec9365aab",
+  "stratumId": "F08",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      20,
+      20
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "daily",
+      "once"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

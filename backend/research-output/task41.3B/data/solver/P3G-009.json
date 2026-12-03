@@ -1,0 +1,138 @@
+{
+  "scenarioId": "P3G-009",
+  "trackF": {
+    "assignmentCount": 5,
+    "assignments": [
+      {
+        "missedDate": "2026-11-23",
+        "recoveryDate": "2026-12-04",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-11-25",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-11-26",
+        "recoveryDate": "2026-12-14",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-11-30",
+        "recoveryDate": "2026-12-15",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-12-02",
+        "recoveryDate": "2026-12-16",
+        "stepId": "s-weekly"
+      }
+    ],
+    "bestBound": null,
+    "branches": 148,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "assignments": [
+        {
+          "missedDate": "2026-11-23",
+          "recoveryDate": "2026-12-03",
+          "stepId": "s-weekly"
+        },
+        {
+          "missedDate": "2026-11-25",
+          "recoveryDate": "2026-12-07",
+          "stepId": "s-weekly"
+        },
+        {
+          "missedDate": "2026-11-26",
+          "recoveryDate": "2026-12-06",
+          "stepId": "s-weekly"
+        },
+        {
+          "missedDate": "2026-11-30",
+          "recoveryDate": "2026-12-05",
+          "stepId": "s-weekly"
+        },
+        {
+          "missedDate": "2026-12-02",
+          "recoveryDate": "2026-12-04",
+          "stepId": "s-weekly"
+        }
+      ],
+      "bestBound": 1796,
+      "branches": 0,
+      "conflicts": 0,
+      "kind": "lexicographic-min-remaining-then-deadline-buffer",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1796,
+      "quality": {
+        "deadlineBufferDays": 9,
+        "minRemainingMinutes": 120
+      },
+      "reason": null,
+      "seed": 1,
+      "solveTimeSeconds": 0.009348200000000001,
+      "status": "OPTIMAL",
+      "timeLimitSeconds": 30.0,
+      "workers": 1
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0074356000000000005,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 30.0,
+    "track": "F",
+    "variableCount": 70,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 5,
+    "assignments": [
+      {
+        "missedDate": "2026-11-23",
+        "recoveryDate": "2026-12-04",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-11-25",
+        "recoveryDate": "2026-12-05",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-11-26",
+        "recoveryDate": "2026-12-12",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-11-30",
+        "recoveryDate": "2026-12-13",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-12-02",
+        "recoveryDate": "2026-12-15",
+        "stepId": "s-weekly"
+      }
+    ],
+    "bestBound": 5,
+    "branches": 25,
+    "conflicts": 0,
+    "domainReason": null,
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 5,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.007576,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 40,
+    "workers": 1
+  }
+}

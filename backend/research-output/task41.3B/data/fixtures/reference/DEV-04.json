@@ -1,0 +1,72 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    },
+    {
+      "missedDate": "2026-11-21",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-custom"
+    }
+  ],
+  "countingArgument": "Two 30-minute misses cannot share a day: uniqueness forbids it, and 60 exceeds the limit of 40. Two open dates are enough.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": {
+    "justification": "The only full assignments are the two permutations of the two dates. Maximum partial coverage is also 2.",
+    "trackF": {
+      "coverage": 2,
+      "status": "OPTIMAL"
+    },
+    "trackP": {
+      "coverage": 2,
+      "status": "OPTIMAL"
+    }
+  },
+  "intention": "feasible-interacting",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 40,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 2,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-04",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 3,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 40,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 2,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    },
+    {
+      "missedDate": "2026-11-21",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-custom"
+    }
+  ]
+}

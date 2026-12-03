@@ -1,0 +1,14 @@
+{
+  "outcome": "INSUFFICIENT_INFORMATION",
+  "reasons": [
+    "missing_activity_duration"
+  ],
+  "searchNodes": 2,
+  "searchNodeLimit": 256,
+  "assignments": null,
+  "candidate": null,
+  "verification": null,
+  "scenarioId": "P3G-077",
+  "runtimeMs": 0.3754000000000133,
+  "workloadScope": "all_dates"
+}

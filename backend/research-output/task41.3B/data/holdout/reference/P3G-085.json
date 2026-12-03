@@ -1,0 +1,44 @@
+{
+  "certificate": null,
+  "countingArgument": "One step has no definite schedule, so the schedule check cannot be completed.",
+  "domain": "Professional development",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": null,
+  "intention": "ambiguous-schedule",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30,
+      30
+    ],
+    "horizonDays": 7,
+    "recurrenceFamilies": [
+      "daily",
+      "none"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "U"
+  },
+  "scenarioId": "P3G-085",
+  "scopeRejected": false,
+  "seed": "9c5ec4dc0f98aa8b647a009be66a52bdce7ceb3b9ff5008149510518d05d2522",
+  "stratumId": "U04",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30,
+      30
+    ],
+    "horizonDays": 7,
+    "recurrenceFamilies": [
+      "daily",
+      "none"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

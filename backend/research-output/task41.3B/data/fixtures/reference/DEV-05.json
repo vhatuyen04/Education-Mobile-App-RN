@@ -1,0 +1,66 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    }
+  ],
+  "countingArgument": "4 December already holds 40 minutes. Adding 30 exceeds 60. 3 December is free.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": {
+    "justification": "Existing occupancy removes one date by capacity. Another open date remains, so both contracts can recover the single miss.",
+    "trackF": {
+      "coverage": 1,
+      "status": "OPTIMAL"
+    },
+    "trackP": {
+      "coverage": 1,
+      "status": "OPTIMAL"
+    }
+  },
+  "intention": "feasible-occupancy",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30,
+      40
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom",
+      "once"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-05",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 4,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30,
+      40
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom",
+      "once"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    }
+  ]
+}

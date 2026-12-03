@@ -1,0 +1,60 @@
+{
+  "certificate": null,
+  "countingArgument": "3 December already requires 80 minutes. The historical all-dates contract rejects every plan. The recovery-dates contract still allows 4 December, which has no existing load.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": {
+    "justification": "Track F checks the overloaded as-of date even when the recovery is placed elsewhere. Track P checks a date only when a recovery uses it.",
+    "trackF": {
+      "coverage": null,
+      "status": "INFEASIBLE"
+    },
+    "trackP": {
+      "coverage": 1,
+      "status": "OPTIMAL"
+    }
+  },
+  "intention": "scope-difference",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 50,
+    "durationMultiset": [
+      20,
+      80
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom",
+      "once"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-12",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 11,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 50,
+    "durationMultiset": [
+      20,
+      80
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom",
+      "once"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-custom"
+    }
+  ]
+}

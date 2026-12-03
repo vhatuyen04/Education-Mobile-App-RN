@@ -1,0 +1,14 @@
+{
+  "outcome": "INFEASIBLE",
+  "reasons": [
+    "duration_exceeds_daily_limit"
+  ],
+  "searchNodes": 0,
+  "searchNodeLimit": 256,
+  "assignments": null,
+  "candidate": null,
+  "verification": null,
+  "scenarioId": "P3G-059",
+  "runtimeMs": 0.6390999999999849,
+  "workloadScope": "all_dates"
+}

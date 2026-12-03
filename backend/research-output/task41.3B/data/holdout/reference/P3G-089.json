@@ -1,0 +1,51 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily"
+    }
+  ],
+  "countingArgument": "Workload is explicitly unrestricted, so a missing duration does not block assignment.",
+  "domain": "Fitness",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "unrestricted-workload",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": null,
+    "durationMultiset": [
+      null
+    ],
+    "horizonDays": 10,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "U"
+  },
+  "scenarioId": "P3G-089",
+  "scopeRejected": false,
+  "seed": "9425af54fd198c4ad9a399c36d6fed126ddb8cad210c0537debb24dc8da91312",
+  "stratumId": "U05",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": null,
+    "durationMultiset": [
+      null
+    ],
+    "horizonDays": 10,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

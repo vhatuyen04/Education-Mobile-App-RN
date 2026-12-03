@@ -1,0 +1,14 @@
+{
+  "outcome": "INFEASIBLE",
+  "reasons": [
+    "no_assignment"
+  ],
+  "searchNodes": 16,
+  "searchNodeLimit": 256,
+  "assignments": null,
+  "candidate": null,
+  "verification": null,
+  "scenarioId": "P3G-061",
+  "runtimeMs": 0.4171000000000049,
+  "workloadScope": "all_dates"
+}

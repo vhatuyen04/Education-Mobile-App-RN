@@ -1,0 +1,145 @@
+{
+  "asOf": "2026-12-03",
+  "scenarioId": "DEV-08",
+  "snapshot": {
+    "ambiguousSteps": [],
+    "asOf": "2026-12-03",
+    "completionsOutsideWindow": [],
+    "constraints": {
+      "goalDeadline": "2026-12-06",
+      "schedules": "step_rows",
+      "taskDurationMinutes": null,
+      "userPreferences": null,
+      "verifiedAchievement": null,
+      "workloadLimit": null
+    },
+    "dateConvention": "civil-date",
+    "goal": {
+      "completed": false,
+      "completionEvidence": "stored_flag_only",
+      "deadline": "2026-12-06",
+      "failedAt": null,
+      "id": "DEV-08",
+      "title": "Development fixture"
+    },
+    "limitations": [
+      "goal_completed_is_a_stored_flag_not_step_progress",
+      "goal_step_done_flag_is_not_a_completion_source",
+      "no_user_preferences_in_source_data",
+      "no_workload_limit_in_source_data",
+      "recorded_step_completion_is_self_report",
+      "short_months_clamp_to_last_valid_day",
+      "step_durations_missing"
+    ],
+    "missing": [
+      "workloadLimit",
+      "taskDurationMinutes",
+      "timeOfDay",
+      "userPreferences",
+      "verifiedAchievement"
+    ],
+    "occurrences": [
+      {
+        "date": "2026-11-20",
+        "evidence": "no_completion_row",
+        "status": "MISSED",
+        "stepId": "s-custom"
+      }
+    ],
+    "recurrencePolicy": "clamp-last-valid-day-v1",
+    "recurrenceStartPolicy": "later-of-goal-and-step-created-at-v1",
+    "snapshotVersion": "0.1",
+    "steps": [
+      {
+        "ambiguity": null,
+        "description": null,
+        "id": "s-custom",
+        "occurrenceStatus": "scheduled",
+        "order": 0,
+        "schedule": {
+          "dates": [
+            "2026-11-20"
+          ],
+          "type": "custom"
+        },
+        "taskDurationMinutes": null,
+        "text": "Read the assigned chapter"
+      }
+    ],
+    "summary": {
+      "done": 0,
+      "future": 0,
+      "missed": 1,
+      "todo": 0,
+      "total": 1
+    },
+    "unscheduledCompletions": [],
+    "weekdayIndex": "0=Sunday..6=Saturday",
+    "window": {
+      "from": "2026-11-19",
+      "futureHorizonDays": 365,
+      "goalCreatedAt": "2026-11-19",
+      "goalDeadline": "2026-12-06",
+      "horizonEnd": "2027-12-03",
+      "pastHorizonDays": 14,
+      "rule": "Inclusive civil dates from max(createdAt, asOf - pastHorizonDays) through min(deadline or horizon end, asOf + futureHorizonDays). Repeating dates outside createdAt..deadline are not scheduled. Scheduled dates outside this window are omitted and, when a completion exists, listed in completionsOutsideWindow.",
+      "to": "2026-12-06",
+      "truncatedFuture": false,
+      "truncatedPast": false
+    }
+  },
+  "trackF": {
+    "constraints": {
+      "availability": {
+        "unavailableDates": [],
+        "unavailableWeekdays": [],
+        "workload": {
+          "minutes": 60,
+          "status": "LIMITED"
+        }
+      },
+      "dailyWorkloadLimitMinutes": 60,
+      "requiredRecovery": [
+        {
+          "missedDate": "2026-11-20",
+          "stepId": "s-custom"
+        }
+      ],
+      "workloadScope": "all_dates"
+    },
+    "requiredRecovery": [
+      {
+        "missedDate": "2026-11-20",
+        "stepId": "s-custom"
+      }
+    ]
+  },
+  "trackP": {
+    "constraints": {
+      "availability": {
+        "unavailableDates": [],
+        "unavailableWeekdays": [],
+        "workload": {
+          "minutes": 60,
+          "status": "LIMITED"
+        }
+      },
+      "dailyWorkloadLimitMinutes": 60,
+      "requiredRecovery": [
+        {
+          "missedDate": "2026-11-20",
+          "stepId": "s-custom"
+        }
+      ],
+      "workloadScope": "recovery_dates"
+    },
+    "eligible": [
+      {
+        "missedDate": "2026-11-20",
+        "stepId": "s-custom"
+      }
+    ],
+    "eligibleCount": 1,
+    "scopeRejected": false
+  }
+}

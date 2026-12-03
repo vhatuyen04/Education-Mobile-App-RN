@@ -1,0 +1,51 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily-1"
+    }
+  ],
+  "countingArgument": "Sunday and one explicit civil date are blocked. The remaining open dates still hold the required misses.",
+  "domain": "Technical skills",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "restricted",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 10,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-039",
+  "scopeRejected": false,
+  "seed": "6b8ae078c00f0ac797804db1b5f1b3891c3fd033ccbeaf99d6bf4b3284e17a4b",
+  "stratumId": "F07",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "restricted",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 10,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

@@ -1,0 +1,1556 @@
+[
+  {
+    "scenarioId": "P3G-001",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-001",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-001",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-001",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-001",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-001",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-001",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-001",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-001",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-001",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-002",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-003",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-004",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "verified_empty_recovery"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-053",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-054",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-055",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-056",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-057",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-058",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-059",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-060",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-061",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-062",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-063",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-064",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-065",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 1,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 2,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 3,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 4,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 5,
+    "arm": "B",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-066",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "proven_infeasible"
+  },
+  {
+    "scenarioId": "P3G-073",
+    "trial": 5,
+    "arm": "B",
+    "status": "invalid_response",
+    "reason": "attempt_budget"
+  },
+  {
+    "scenarioId": "P3G-074",
+    "trial": 1,
+    "arm": "B",
+    "status": "invalid_response",
+    "reason": "attempt_budget"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 1,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 2,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 3,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 4,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 5,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-082",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 1,
+    "arm": "B",
+    "status": "invalid_response",
+    "reason": "attempt_budget"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 2,
+    "arm": "B",
+    "status": "invalid_response",
+    "reason": "attempt_budget"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 3,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 4,
+    "arm": "B",
+    "status": "invalid_response",
+    "reason": "attempt_budget"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 5,
+    "arm": "B",
+    "status": "invalid_response",
+    "reason": "attempt_budget"
+  },
+  {
+    "scenarioId": "P3G-083",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 1,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 2,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 3,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 4,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 5,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-084",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 1,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 1,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 2,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 2,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 3,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 3,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 4,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 4,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 5,
+    "arm": "B",
+    "status": "no_candidate",
+    "reason": "insufficient_information"
+  },
+  {
+    "scenarioId": "P3G-087",
+    "trial": 5,
+    "arm": "C",
+    "status": "skipped",
+    "reason": "no_original_candidate"
+  }
+]

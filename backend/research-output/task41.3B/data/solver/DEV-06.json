@@ -1,0 +1,103 @@
+{
+  "scenarioId": "DEV-06",
+  "trackF": {
+    "assignmentCount": 1,
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom"
+      }
+    ],
+    "bestBound": null,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "assignments": [
+        {
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03",
+          "stepId": "s-custom"
+        }
+      ],
+      "bestBound": 200,
+      "branches": 0,
+      "conflicts": 0,
+      "kind": "lexicographic-min-remaining-then-deadline-buffer",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 200,
+      "quality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 40
+      },
+      "reason": null,
+      "seed": 1,
+      "solveTimeSeconds": 0.0015131,
+      "status": "OPTIMAL",
+      "timeLimitSeconds": 30.0,
+      "workers": 1
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0006672000000000001,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 30.0,
+    "track": "F",
+    "variableCount": 4,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 1,
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-08",
+        "stepId": "s-custom"
+      }
+    ],
+    "bestBound": 1,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "assignments": [
+        {
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-03",
+          "stepId": "s-custom"
+        }
+      ],
+      "bestBound": 200,
+      "branches": 0,
+      "conflicts": 0,
+      "kind": "lexicographic-min-remaining-then-deadline-buffer",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 200,
+      "quality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 40
+      },
+      "reason": null,
+      "seed": 1,
+      "solveTimeSeconds": 0.0024816,
+      "status": "OPTIMAL",
+      "timeLimitSeconds": 30.0,
+      "workers": 1
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 1,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0010734,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 4,
+    "workers": 1
+  }
+}

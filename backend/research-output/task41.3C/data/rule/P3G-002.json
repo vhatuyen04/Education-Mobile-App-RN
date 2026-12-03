@@ -1,0 +1,24 @@
+{
+  "outcome": "PLAN_GENERATED",
+  "reasons": [],
+  "searchNodes": 0,
+  "searchNodeLimit": 256,
+  "assignments": [],
+  "candidate": [],
+  "verification": {
+    "dateVerdict": "PASS",
+    "violationCodes": [],
+    "notEvaluated": [],
+    "rawCoverage": {
+      "covered": 0,
+      "required": 0
+    },
+    "verifiedCoverage": {
+      "covered": 0,
+      "required": 0
+    }
+  },
+  "scenarioId": "P3G-002",
+  "runtimeMs": 0.538599999999974,
+  "workloadScope": "all_dates"
+}

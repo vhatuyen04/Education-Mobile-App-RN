@@ -1,0 +1,51 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-19",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-weekly"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    }
+  ],
+  "countingArgument": "Loose capacity: the daily limit is four times one recovery duration, and the horizon has a date for every same-step miss.",
+  "domain": "Technical skills",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 100,
+    "durationMultiset": [
+      25
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-006",
+  "scopeRejected": false,
+  "seed": "4ba9c542486726cef50b64efb6360794b29203954b8d56a7d073a6da9a2eb2ef",
+  "stratumId": "F01",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 100,
+    "durationMultiset": [
+      25
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

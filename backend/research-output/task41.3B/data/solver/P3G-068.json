@@ -1,0 +1,113 @@
+{
+  "scenarioId": "P3G-068",
+  "trackF": {
+    "assignmentCount": 4,
+    "assignments": [
+      {
+        "missedDate": "2026-12-01",
+        "recoveryDate": "2026-12-14",
+        "stepId": "s-daily"
+      },
+      {
+        "missedDate": "2026-12-02",
+        "recoveryDate": "2026-12-13",
+        "stepId": "s-daily"
+      },
+      {
+        "missedDate": "2026-11-19",
+        "recoveryDate": "2026-12-14",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-11-26",
+        "recoveryDate": "2026-12-13",
+        "stepId": "s-weekly"
+      }
+    ],
+    "bestBound": null,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "assignments": [
+        {
+          "missedDate": "2026-12-01",
+          "recoveryDate": "2026-12-06",
+          "stepId": "s-daily"
+        },
+        {
+          "missedDate": "2026-12-02",
+          "recoveryDate": "2026-12-04",
+          "stepId": "s-daily"
+        },
+        {
+          "missedDate": "2026-11-19",
+          "recoveryDate": "2026-12-05",
+          "stepId": "s-weekly"
+        },
+        {
+          "missedDate": "2026-11-26",
+          "recoveryDate": "2026-12-03",
+          "stepId": "s-weekly"
+        }
+      ],
+      "bestBound": 1622,
+      "branches": 1168,
+      "conflicts": 11,
+      "kind": "lexicographic-min-remaining-then-deadline-buffer",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1622,
+      "quality": {
+        "deadlineBufferDays": 8,
+        "minRemainingMinutes": 125
+      },
+      "reason": null,
+      "seed": 1,
+      "solveTimeSeconds": 0.0908771,
+      "status": "OPTIMAL",
+      "timeLimitSeconds": 30.0,
+      "workers": 1
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.006796000000000001,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 30.0,
+    "track": "F",
+    "variableCount": 48,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 2,
+    "assignments": [
+      {
+        "missedDate": "2026-11-19",
+        "recoveryDate": "2026-12-14",
+        "stepId": "s-weekly"
+      },
+      {
+        "missedDate": "2026-11-26",
+        "recoveryDate": "2026-12-13",
+        "stepId": "s-weekly"
+      }
+    ],
+    "bestBound": 2,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 2,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0030566,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 20,
+    "workers": 1
+  }
+}

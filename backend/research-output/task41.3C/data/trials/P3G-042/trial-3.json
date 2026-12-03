@@ -1,0 +1,176 @@
+{
+  "complete": true,
+  "scenarioId": "P3G-042",
+  "trial": 3,
+  "model": "gpt-4o-mini-2024-07-18",
+  "runtimeMs": 5020.01370000001,
+  "outcome": "VERIFIED_FULL_RECOVERY",
+  "selectionReason": "verified_original_retained",
+  "proof": null,
+  "ruleOutcome": "PLAN_GENERATED",
+  "ruleReasons": [],
+  "ruleSearchNodes": 5,
+  "bestVerifiedOriginal": "A",
+  "selectedVerified": "A",
+  "provisional": null,
+  "apiCalls": 2,
+  "inputTokens": 3191,
+  "outputTokens": 211,
+  "candidates": {
+    "A": {
+      "source": "A",
+      "status": "candidate",
+      "reason": "PLAN_GENERATED",
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R3",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R4",
+          "recoveryDate": "2026-12-08"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 4,
+        "required": 4
+      },
+      "verifiedCoverage": {
+        "covered": 4,
+        "required": 4
+      },
+      "quality": {
+        "minRemainingMinutes": 70,
+        "deadlineBufferDays": 5
+      },
+      "feasibilityClaim": null,
+      "latencyMs": 0.6522999999579042,
+      "apiCalls": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    "B": {
+      "source": "B",
+      "status": "candidate",
+      "reason": "verified_full",
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R3",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R4",
+          "recoveryDate": "2026-12-08"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 4,
+        "required": 4
+      },
+      "verifiedCoverage": {
+        "covered": 4,
+        "required": 4
+      },
+      "quality": {
+        "minRemainingMinutes": 70,
+        "deadlineBufferDays": 5
+      },
+      "feasibilityClaim": "FEASIBLE",
+      "latencyMs": 2902.962300000014,
+      "apiCalls": 1,
+      "inputTokens": 1492,
+      "outputTokens": 129
+    },
+    "C": {
+      "source": "C",
+      "status": "candidate",
+      "reason": null,
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R3",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R4",
+          "recoveryDate": "2026-12-08"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 4,
+        "required": 4
+      },
+      "verifiedCoverage": {
+        "covered": 4,
+        "required": 4
+      },
+      "quality": {
+        "minRemainingMinutes": 70,
+        "deadlineBufferDays": 5
+      },
+      "feasibilityClaim": "FEASIBLE",
+      "latencyMs": 2115.8271999999415,
+      "apiCalls": 1,
+      "inputTokens": 1699,
+      "outputTokens": 82
+    }
+  },
+  "calls": [
+    {
+      "logicalCallId": "P3G-042/trial-3/B",
+      "physicalAttemptId": "P3G-042/trial-3/B/attempt-1",
+      "stage": "B",
+      "httpStatus": 200,
+      "providerError": null,
+      "inputTokens": 1492,
+      "outputTokens": 129,
+      "cachedInputTokens": 1024,
+      "estimatedCostUsd": 0.00022439999999999998,
+      "budgetChargeSource": "provider_usage"
+    },
+    {
+      "logicalCallId": "P3G-042/trial-3/C",
+      "physicalAttemptId": "P3G-042/trial-3/C/attempt-1",
+      "stage": "C",
+      "httpStatus": 200,
+      "providerError": null,
+      "inputTokens": 1699,
+      "outputTokens": 82,
+      "cachedInputTokens": 1664,
+      "estimatedCostUsd": 0.00017925,
+      "budgetChargeSource": "provider_usage"
+    }
+  ]
+}

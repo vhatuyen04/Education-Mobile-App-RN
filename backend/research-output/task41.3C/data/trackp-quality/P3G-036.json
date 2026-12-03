@@ -1,0 +1,19 @@
+{
+  "bestBound": 60,
+  "domainReason": null,
+  "frozenCoverage": 0,
+  "frozenNativeStatus": "OPTIMAL",
+  "frozenStatus": "OPTIMAL",
+  "nativeStatus": "OPTIMAL",
+  "objectiveValue": 60,
+  "productQuality": null,
+  "productVerified": 0,
+  "quality": {
+    "deadlineBufferDays": null,
+    "minRemainingMinutes": null
+  },
+  "qualityReason": null,
+  "qualityStatus": "OPTIMAL",
+  "scenarioId": "P3G-036",
+  "solveTimeSeconds": 0.00018600000000000002
+}

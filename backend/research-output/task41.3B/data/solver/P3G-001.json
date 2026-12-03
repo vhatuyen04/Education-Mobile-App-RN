@@ -1,0 +1,60 @@
+{
+  "scenarioId": "P3G-001",
+  "trackF": {
+    "assignmentCount": 0,
+    "assignments": [],
+    "bestBound": null,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "assignments": [],
+      "bestBound": 60,
+      "branches": 0,
+      "conflicts": 0,
+      "kind": "lexicographic-min-remaining-then-deadline-buffer",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 60,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": 60
+      },
+      "reason": null,
+      "seed": 1,
+      "solveTimeSeconds": 0.0005327,
+      "status": "OPTIMAL",
+      "timeLimitSeconds": 30.0,
+      "workers": 1
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.00041820000000000003,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 30.0,
+    "track": "F",
+    "variableCount": 0,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 0,
+    "assignments": [],
+    "bestBound": 0,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 0,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0002571,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 0,
+    "workers": 1
+  }
+}

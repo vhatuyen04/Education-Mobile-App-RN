@@ -1,0 +1,101 @@
+﻿{
+  "ruleRows": [
+    {
+      "id": "DEV-01",
+      "rule": "PLAN_GENERATED",
+      "verdict": "PASS",
+      "nodes": 2,
+      "product": "FULL_RECOVERY",
+      "productVerified": 1
+    },
+    {
+      "id": "DEV-02",
+      "rule": "INFEASIBLE",
+      "verdict": null,
+      "nodes": 3,
+      "product": "INFEASIBLE",
+      "productVerified": 0
+    },
+    {
+      "id": "DEV-03",
+      "rule": "INFEASIBLE",
+      "verdict": null,
+      "nodes": 0,
+      "product": "INFEASIBLE",
+      "productVerified": 0
+    },
+    {
+      "id": "DEV-04",
+      "rule": "PLAN_GENERATED",
+      "verdict": "PASS",
+      "nodes": 3,
+      "product": "FULL_RECOVERY",
+      "productVerified": 2
+    },
+    {
+      "id": "DEV-05",
+      "rule": "PLAN_GENERATED",
+      "verdict": "PASS",
+      "nodes": 2,
+      "product": "FULL_RECOVERY",
+      "productVerified": 1
+    },
+    {
+      "id": "DEV-06",
+      "rule": "PLAN_GENERATED",
+      "verdict": "PASS",
+      "nodes": 2,
+      "product": "FULL_RECOVERY",
+      "productVerified": 1
+    },
+    {
+      "id": "DEV-07",
+      "rule": "PLAN_GENERATED",
+      "verdict": "PASS",
+      "nodes": 2,
+      "product": "FULL_RECOVERY",
+      "productVerified": 1
+    },
+    {
+      "id": "DEV-08",
+      "rule": "INSUFFICIENT_INFORMATION",
+      "verdict": null,
+      "nodes": 2,
+      "product": "INSUFFICIENT_INFORMATION",
+      "productVerified": 0
+    },
+    {
+      "id": "DEV-09",
+      "rule": "INSUFFICIENT_INFORMATION",
+      "verdict": null,
+      "nodes": 0,
+      "product": "INSUFFICIENT_INFORMATION",
+      "productVerified": 0
+    },
+    {
+      "id": "DEV-10",
+      "rule": "PLAN_GENERATED",
+      "verdict": "PASS",
+      "nodes": 2,
+      "product": "FULL_RECOVERY",
+      "productVerified": 1
+    },
+    {
+      "id": "DEV-11",
+      "rule": "INFEASIBLE",
+      "verdict": null,
+      "nodes": 3,
+      "product": "PARTIAL_RECOVERY",
+      "productVerified": 2
+    },
+    {
+      "id": "DEV-12",
+      "rule": "INFEASIBLE",
+      "verdict": null,
+      "nodes": 0,
+      "product": "FULL_RECOVERY",
+      "productVerified": 1
+    }
+  ],
+  "failures": []
+}

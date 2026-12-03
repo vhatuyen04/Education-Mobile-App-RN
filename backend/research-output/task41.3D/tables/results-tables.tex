@@ -1,0 +1,47 @@
+\begin{table}[t]
+\centering
+\caption{Track F verified coverage on the 82 scenarios where Direct LLM B received a response. The first number is the unweighted mean of scenario fractions. The fraction in parentheses is the pooled occurrence companion.}
+\label{tab:trackf-coverage}
+\begin{tabular}{lcc}
+\hline
+Arm & Mean fraction (pooled occurrences) & Missing from this set \\
+\hline
+Rule A & 0.841 (624.0/642) & 0 \\
+Direct LLM B & 0.737 (301.4/642) & 0 \\
+Best verified A/B & 0.841 (624.0/642) & 0 \\
+Consolidation C & 0.793 (393.0/642) & 0 \\
+Final Hybrid & 0.841 (624.0/642) & 0 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact McNemar table for Rule full recovery against CP-SAT satisfiability on Solver-resolved F. Empty required sets are included and explained in the text.}
+\label{tab:mcnemar}
+\begin{tabular}{lcc}
+\hline
+ & Solver satisfiable & Solver infeasible \\
+\hline
+Rule full recovery & 69 & 0 \\
+Rule not full recovery & 4 & 14 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exploratory Track F coverage by the predefined size bands. Direct LLM denominators omit scenarios that were not called. Search-stress is infeasible and is not part of the 21--40 band.}
+\label{tab:size-bands}
+\begin{tabular}{lrrll}
+\hline
+Band & Scenarios & Required & Rule pooled & Direct LLM pooled \\
+\hline
+1--5 & 70 & 175 & 146/175 & 135/164 \\
+6--20 & 16 & 174 & 116/174 & 99.2/116 \\
+21--40 & 4 & 124 & 124/124 & 67.2/124 \\
+Above 40 & 2 & 238 & 238/238 & 0/238 \\
+Search-stress & 4 & 148 & 0/148 & not called \\
+\hline
+\end{tabular}
+\end{table}

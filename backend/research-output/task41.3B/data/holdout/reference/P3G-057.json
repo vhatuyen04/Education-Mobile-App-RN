@@ -1,0 +1,44 @@
+{
+  "certificate": null,
+  "countingArgument": "The daily step has 10 required misses and only 6 open dates.",
+  "domain": "Language learning",
+  "draw": 0,
+  "eligibleCount": 11,
+  "expected": null,
+  "intention": "infeasible-dates",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 100,
+    "durationMultiset": [
+      25,
+      25
+    ],
+    "horizonDays": 6,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 11,
+    "stratumFamily": "I"
+  },
+  "scenarioId": "P3G-057",
+  "scopeRejected": false,
+  "seed": "aa5b7b53603c08421286537419ef12a8218dbd5a78ed014b76320683ee81fd87",
+  "stratumId": "I01",
+  "stratumIndex": 4,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 100,
+    "durationMultiset": [
+      25,
+      25
+    ],
+    "horizonDays": 6,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 11
+  },
+  "trackPWitness": null
+}

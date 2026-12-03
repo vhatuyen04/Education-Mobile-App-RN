@@ -1,0 +1,34 @@
+{
+  "e1FrozenServer": {
+    "holdoutCase": "P3G-001",
+    "remote": "{\"ok\":false,\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid tool arguments.\"}}",
+    "equalToDirectHoldoutDispatch": false,
+    "reason": "The frozen research server schema admits only C01–C42."
+  },
+  "e1HistoricalSample": {
+    "caseId": "C01",
+    "equal": true
+  },
+  "e1Phase3gTransport": {
+    "scenarios": 100,
+    "mismatches": 0,
+    "examples": []
+  },
+  "e2PrepareApplicationCalled": false,
+  "e3NegotiatedRevision": {
+    "frozenServer": "2025-11-25",
+    "phase3gTransport": "2025-11-25",
+    "transport": "stdio",
+    "sdk": {
+      "client": "2.4.0",
+      "server": "2.4.0",
+      "node": "2.1.2"
+    }
+  },
+  "e4ToolNames": [
+    "get_recovery_context",
+    "generate_rule_recovery_plan",
+    "verify_recovery_plan"
+  ],
+  "inference": "These checks replay equivalent tool operations. They do not call a model."
+}

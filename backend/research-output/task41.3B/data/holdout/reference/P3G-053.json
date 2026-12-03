@@ -1,0 +1,44 @@
+{
+  "certificate": null,
+  "countingArgument": "The daily step has 5 required misses and only 3 open dates.",
+  "domain": "Fitness",
+  "draw": 0,
+  "eligibleCount": 6,
+  "expected": null,
+  "intention": "infeasible-dates",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 100,
+    "durationMultiset": [
+      20,
+      20
+    ],
+    "horizonDays": 3,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 6,
+    "stratumFamily": "I"
+  },
+  "scenarioId": "P3G-053",
+  "scopeRejected": false,
+  "seed": "658b0d670ca6ec140e20562d1d3834e81b4b4e5296e0c549af98d11630c1dcc3",
+  "stratumId": "I01",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 100,
+    "durationMultiset": [
+      20,
+      20
+    ],
+    "horizonDays": 3,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 6
+  },
+  "trackPWitness": null
+}

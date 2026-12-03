@@ -1,0 +1,14 @@
+{
+  "outcome": "INSUFFICIENT_INFORMATION",
+  "reasons": [
+    "ambiguous_schedule"
+  ],
+  "searchNodes": 0,
+  "searchNodeLimit": 256,
+  "assignments": null,
+  "candidate": null,
+  "verification": null,
+  "scenarioId": "P3G-085",
+  "runtimeMs": 0.28949999999997544,
+  "workloadScope": "all_dates"
+}

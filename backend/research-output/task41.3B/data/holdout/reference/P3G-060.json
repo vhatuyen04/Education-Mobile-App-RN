@@ -1,0 +1,40 @@
+{
+  "certificate": null,
+  "countingArgument": "The required duration 45 exceeds the daily limit 30.",
+  "domain": "Language learning",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": null,
+  "intention": "infeasible-workload",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      45
+    ],
+    "horizonDays": 7,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "I"
+  },
+  "scenarioId": "P3G-060",
+  "scopeRejected": false,
+  "seed": "c4ffeec0d0f147ef391e9da580b8f16294a62affe8a97980c9709bccbda8a383",
+  "stratumId": "I02",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      45
+    ],
+    "horizonDays": 7,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

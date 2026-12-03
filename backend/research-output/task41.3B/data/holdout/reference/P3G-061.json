@@ -1,0 +1,52 @@
+{
+  "certificate": null,
+  "countingArgument": "4 recoveries cannot share a day under the limit, and only 3 dates are open.",
+  "domain": "Professional development",
+  "draw": 0,
+  "eligibleCount": 4,
+  "expected": null,
+  "intention": "infeasible-workload",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      40,
+      40,
+      40,
+      40
+    ],
+    "horizonDays": 3,
+    "recurrenceFamilies": [
+      "custom",
+      "custom",
+      "custom",
+      "custom"
+    ],
+    "requiredCount": 4,
+    "stratumFamily": "I"
+  },
+  "scenarioId": "P3G-061",
+  "scopeRejected": false,
+  "seed": "9d2e201203329d0e8071b35354f6865825a88724dfe4d29d0cf049a8ca28f8ef",
+  "stratumId": "I02",
+  "stratumIndex": 2,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      40,
+      40,
+      40,
+      40
+    ],
+    "horizonDays": 3,
+    "recurrenceFamilies": [
+      "custom",
+      "custom",
+      "custom",
+      "custom"
+    ],
+    "requiredCount": 4
+  },
+  "trackPWitness": null
+}

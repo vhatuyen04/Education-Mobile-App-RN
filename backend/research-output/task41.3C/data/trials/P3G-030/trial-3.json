@@ -1,0 +1,567 @@
+{
+  "complete": true,
+  "scenarioId": "P3G-030",
+  "trial": 3,
+  "model": "gpt-4o-mini-2024-07-18",
+  "runtimeMs": 42546.15319999994,
+  "outcome": "VERIFIED_FULL_RECOVERY",
+  "selectionReason": "consolidation_improved_quality",
+  "proof": null,
+  "ruleOutcome": "PLAN_GENERATED",
+  "ruleReasons": [],
+  "ruleSearchNodes": 41,
+  "bestVerifiedOriginal": "A",
+  "selectedVerified": "C",
+  "provisional": null,
+  "apiCalls": 2,
+  "inputTokens": 36738,
+  "outputTokens": 1444,
+  "candidates": {
+    "A": {
+      "source": "A",
+      "status": "candidate",
+      "reason": "PLAN_GENERATED",
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R15",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R16",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R3",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "itemId": "R17",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "itemId": "R29",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R4",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "itemId": "R18",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "itemId": "R30",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R5",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R19",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R31",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "itemId": "R6",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "itemId": "R20",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "itemId": "R32",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "itemId": "R7",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "itemId": "R21",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "itemId": "R33",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R8",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "itemId": "R22",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "itemId": "R34",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "itemId": "R9",
+          "recoveryDate": "2026-12-11"
+        },
+        {
+          "itemId": "R23",
+          "recoveryDate": "2026-12-11"
+        },
+        {
+          "itemId": "R35",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "itemId": "R10",
+          "recoveryDate": "2026-12-12"
+        },
+        {
+          "itemId": "R24",
+          "recoveryDate": "2026-12-12"
+        },
+        {
+          "itemId": "R36",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "itemId": "R11",
+          "recoveryDate": "2026-12-13"
+        },
+        {
+          "itemId": "R25",
+          "recoveryDate": "2026-12-13"
+        },
+        {
+          "itemId": "R37",
+          "recoveryDate": "2026-12-11"
+        },
+        {
+          "itemId": "R12",
+          "recoveryDate": "2026-12-14"
+        },
+        {
+          "itemId": "R26",
+          "recoveryDate": "2026-12-14"
+        },
+        {
+          "itemId": "R38",
+          "recoveryDate": "2026-12-12"
+        },
+        {
+          "itemId": "R13",
+          "recoveryDate": "2026-12-15"
+        },
+        {
+          "itemId": "R27",
+          "recoveryDate": "2026-12-15"
+        },
+        {
+          "itemId": "R39",
+          "recoveryDate": "2026-12-13"
+        },
+        {
+          "itemId": "R14",
+          "recoveryDate": "2026-12-16"
+        },
+        {
+          "itemId": "R28",
+          "recoveryDate": "2026-12-16"
+        },
+        {
+          "itemId": "R40",
+          "recoveryDate": "2026-12-14"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 40,
+        "required": 40
+      },
+      "verifiedCoverage": {
+        "covered": 40,
+        "required": 40
+      },
+      "quality": {
+        "minRemainingMinutes": 0,
+        "deadlineBufferDays": 26
+      },
+      "feasibilityClaim": null,
+      "latencyMs": 1.460800000000745,
+      "apiCalls": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    "B": {
+      "source": "B",
+      "status": "candidate",
+      "reason": "attempt_budget",
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R15",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R16",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "itemId": "R17",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "itemId": "R18",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R19",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "itemId": "R20",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "itemId": "R21",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "itemId": "R22",
+          "recoveryDate": "2026-12-11"
+        },
+        {
+          "itemId": "R23",
+          "recoveryDate": "2026-12-12"
+        },
+        {
+          "itemId": "R24",
+          "recoveryDate": "2026-12-13"
+        },
+        {
+          "itemId": "R25",
+          "recoveryDate": "2026-12-14"
+        },
+        {
+          "itemId": "R26",
+          "recoveryDate": "2026-12-15"
+        },
+        {
+          "itemId": "R27",
+          "recoveryDate": "2026-12-16"
+        },
+        {
+          "itemId": "R28",
+          "recoveryDate": "2026-12-17"
+        },
+        {
+          "itemId": "R29",
+          "recoveryDate": "2026-12-18"
+        },
+        {
+          "itemId": "R30",
+          "recoveryDate": "2026-12-19"
+        },
+        {
+          "itemId": "R31",
+          "recoveryDate": "2026-12-20"
+        },
+        {
+          "itemId": "R32",
+          "recoveryDate": "2026-12-21"
+        },
+        {
+          "itemId": "R33",
+          "recoveryDate": "2026-12-22"
+        },
+        {
+          "itemId": "R34",
+          "recoveryDate": "2026-12-23"
+        },
+        {
+          "itemId": "R35",
+          "recoveryDate": "2026-12-24"
+        },
+        {
+          "itemId": "R36",
+          "recoveryDate": "2026-12-25"
+        },
+        {
+          "itemId": "R37",
+          "recoveryDate": "2026-12-26"
+        },
+        {
+          "itemId": "R38",
+          "recoveryDate": "2026-12-27"
+        },
+        {
+          "itemId": "R39",
+          "recoveryDate": "2026-12-28"
+        },
+        {
+          "itemId": "R40",
+          "recoveryDate": "2026-12-29"
+        }
+      ],
+      "verdict": "FAIL",
+      "violationCodes": [
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING",
+        "REQUIRED_MISSING"
+      ],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 27,
+        "required": 40
+      },
+      "verifiedCoverage": {
+        "covered": 0,
+        "required": 40
+      },
+      "quality": null,
+      "feasibilityClaim": "FEASIBLE",
+      "latencyMs": 19531.970700000064,
+      "apiCalls": 1,
+      "inputTokens": 17764,
+      "outputTokens": 750
+    },
+    "C": {
+      "source": "C",
+      "status": "candidate",
+      "reason": null,
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R15",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R16",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "itemId": "R3",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "itemId": "R17",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "itemId": "R4",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "itemId": "R18",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R5",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R19",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "itemId": "R6",
+          "recoveryDate": "2026-12-08"
+        },
+        {
+          "itemId": "R20",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "itemId": "R7",
+          "recoveryDate": "2026-12-09"
+        },
+        {
+          "itemId": "R21",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "itemId": "R8",
+          "recoveryDate": "2026-12-10"
+        },
+        {
+          "itemId": "R22",
+          "recoveryDate": "2026-12-11"
+        },
+        {
+          "itemId": "R9",
+          "recoveryDate": "2026-12-11"
+        },
+        {
+          "itemId": "R23",
+          "recoveryDate": "2026-12-12"
+        },
+        {
+          "itemId": "R10",
+          "recoveryDate": "2026-12-12"
+        },
+        {
+          "itemId": "R24",
+          "recoveryDate": "2026-12-13"
+        },
+        {
+          "itemId": "R11",
+          "recoveryDate": "2026-12-13"
+        },
+        {
+          "itemId": "R25",
+          "recoveryDate": "2026-12-14"
+        },
+        {
+          "itemId": "R12",
+          "recoveryDate": "2026-12-14"
+        },
+        {
+          "itemId": "R26",
+          "recoveryDate": "2026-12-15"
+        },
+        {
+          "itemId": "R13",
+          "recoveryDate": "2026-12-15"
+        },
+        {
+          "itemId": "R27",
+          "recoveryDate": "2026-12-16"
+        },
+        {
+          "itemId": "R14",
+          "recoveryDate": "2026-12-16"
+        },
+        {
+          "itemId": "R28",
+          "recoveryDate": "2026-12-17"
+        },
+        {
+          "itemId": "R29",
+          "recoveryDate": "2026-12-18"
+        },
+        {
+          "itemId": "R30",
+          "recoveryDate": "2026-12-19"
+        },
+        {
+          "itemId": "R31",
+          "recoveryDate": "2026-12-20"
+        },
+        {
+          "itemId": "R32",
+          "recoveryDate": "2026-12-21"
+        },
+        {
+          "itemId": "R33",
+          "recoveryDate": "2026-12-22"
+        },
+        {
+          "itemId": "R34",
+          "recoveryDate": "2026-12-23"
+        },
+        {
+          "itemId": "R35",
+          "recoveryDate": "2026-12-24"
+        },
+        {
+          "itemId": "R36",
+          "recoveryDate": "2026-12-25"
+        },
+        {
+          "itemId": "R37",
+          "recoveryDate": "2026-12-26"
+        },
+        {
+          "itemId": "R38",
+          "recoveryDate": "2026-12-27"
+        },
+        {
+          "itemId": "R39",
+          "recoveryDate": "2026-12-28"
+        },
+        {
+          "itemId": "R40",
+          "recoveryDate": "2026-12-29"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 40,
+        "required": 40
+      },
+      "verifiedCoverage": {
+        "covered": 40,
+        "required": 40
+      },
+      "quality": {
+        "minRemainingMinutes": 15,
+        "deadlineBufferDays": 13
+      },
+      "feasibilityClaim": "FEASIBLE",
+      "latencyMs": 23011.588600000017,
+      "apiCalls": 1,
+      "inputTokens": 18974,
+      "outputTokens": 694
+    }
+  },
+  "calls": [
+    {
+      "logicalCallId": "P3G-030/trial-3/B",
+      "physicalAttemptId": "P3G-030/trial-3/B/attempt-1",
+      "stage": "B",
+      "httpStatus": 200,
+      "providerError": null,
+      "inputTokens": 17764,
+      "outputTokens": 750,
+      "cachedInputTokens": 17408,
+      "estimatedCostUsd": 0.001809,
+      "budgetChargeSource": "provider_usage"
+    },
+    {
+      "logicalCallId": "P3G-030/trial-3/C",
+      "physicalAttemptId": "P3G-030/trial-3/C/attempt-1",
+      "stage": "C",
+      "httpStatus": 200,
+      "providerError": null,
+      "inputTokens": 18974,
+      "outputTokens": 694,
+      "cachedInputTokens": 18944,
+      "estimatedCostUsd": 0.0018416999999999997,
+      "budgetChargeSource": "provider_usage"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "complete": true,
+  "scenarioId": "P3G-017",
+  "trial": 5,
+  "model": "gpt-4o-mini-2024-07-18",
+  "runtimeMs": 7036.4619999999995,
+  "outcome": "VERIFIED_FULL_RECOVERY",
+  "selectionReason": "verified_original_retained",
+  "proof": null,
+  "ruleOutcome": "PLAN_GENERATED",
+  "ruleReasons": [],
+  "ruleSearchNodes": 6,
+  "bestVerifiedOriginal": "A",
+  "selectedVerified": "A",
+  "provisional": null,
+  "apiCalls": 2,
+  "inputTokens": 3063,
+  "outputTokens": 256,
+  "candidates": {
+    "A": {
+      "source": "A",
+      "status": "candidate",
+      "reason": "PLAN_GENERATED",
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R3",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "itemId": "R4",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "itemId": "R5",
+          "recoveryDate": "2026-12-07"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 5,
+        "required": 5
+      },
+      "verifiedCoverage": {
+        "covered": 5,
+        "required": 5
+      },
+      "quality": {
+        "minRemainingMinutes": 0,
+        "deadlineBufferDays": 7
+      },
+      "feasibilityClaim": null,
+      "latencyMs": 0.8562999999849126,
+      "apiCalls": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    "B": {
+      "source": "B",
+      "status": "candidate",
+      "reason": "verified_full",
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "itemId": "R3",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "itemId": "R4",
+          "recoveryDate": "2026-12-07"
+        },
+        {
+          "itemId": "R5",
+          "recoveryDate": "2026-12-08"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 5,
+        "required": 5
+      },
+      "verifiedCoverage": {
+        "covered": 5,
+        "required": 5
+      },
+      "quality": {
+        "minRemainingMinutes": 0,
+        "deadlineBufferDays": 6
+      },
+      "feasibilityClaim": "FEASIBLE",
+      "latencyMs": 3916.782999999996,
+      "apiCalls": 1,
+      "inputTokens": 1411,
+      "outputTokens": 156
+    },
+    "C": {
+      "source": "C",
+      "status": "candidate",
+      "reason": null,
+      "assignments": [
+        {
+          "itemId": "R1",
+          "recoveryDate": "2026-12-03"
+        },
+        {
+          "itemId": "R2",
+          "recoveryDate": "2026-12-04"
+        },
+        {
+          "itemId": "R3",
+          "recoveryDate": "2026-12-05"
+        },
+        {
+          "itemId": "R4",
+          "recoveryDate": "2026-12-06"
+        },
+        {
+          "itemId": "R5",
+          "recoveryDate": "2026-12-07"
+        }
+      ],
+      "verdict": "PASS",
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 5,
+        "required": 5
+      },
+      "verifiedCoverage": {
+        "covered": 5,
+        "required": 5
+      },
+      "quality": {
+        "minRemainingMinutes": 0,
+        "deadlineBufferDays": 7
+      },
+      "feasibilityClaim": "INFEASIBLE",
+      "latencyMs": 3118.210699999996,
+      "apiCalls": 1,
+      "inputTokens": 1652,
+      "outputTokens": 100
+    }
+  },
+  "calls": [
+    {
+      "logicalCallId": "P3G-017/trial-5/B",
+      "physicalAttemptId": "P3G-017/trial-5/B/attempt-1",
+      "stage": "B",
+      "httpStatus": 200,
+      "providerError": null,
+      "inputTokens": 1411,
+      "outputTokens": 156,
+      "cachedInputTokens": 1280,
+      "estimatedCostUsd": 0.00020925,
+      "budgetChargeSource": "provider_usage"
+    },
+    {
+      "logicalCallId": "P3G-017/trial-5/C",
+      "physicalAttemptId": "P3G-017/trial-5/C/attempt-1",
+      "stage": "C",
+      "httpStatus": 200,
+      "providerError": null,
+      "inputTokens": 1652,
+      "outputTokens": 100,
+      "cachedInputTokens": 1536,
+      "estimatedCostUsd": 0.0001926,
+      "budgetChargeSource": "provider_usage"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "spentUsd": 0.3411141,
+  "reservedUsd": 0,
+  "logicalCalls": 800,
+  "physicalAttempts": 801,
+  "missingUsage": 0,
+  "concurrency": 2,
+  "stopped": null
+}

@@ -1,0 +1,66 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-23",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-weekly"
+    },
+    {
+      "missedDate": "2026-11-25",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-05",
+      "stepId": "s-weekly"
+    },
+    {
+      "missedDate": "2026-11-30",
+      "recoveryDate": "2026-12-06",
+      "stepId": "s-weekly"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-07",
+      "stepId": "s-weekly"
+    }
+  ],
+  "countingArgument": "Tight capacity: the daily limit equals one recovery duration, so same-day sharing is impossible, and the open dates are still enough.",
+  "domain": "Technical skills",
+  "draw": 0,
+  "eligibleCount": 5,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 50,
+    "durationMultiset": [
+      50
+    ],
+    "horizonDays": 12,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 5,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-017",
+  "scopeRejected": false,
+  "seed": "c8353d31d53d95e3676dcdaabb7253dd1b5f017a492aa0d83c6188bbb72bb05d",
+  "stratumId": "F02",
+  "stratumIndex": 4,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 50,
+    "durationMultiset": [
+      50
+    ],
+    "horizonDays": 12,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 5
+  },
+  "trackPWitness": null
+}

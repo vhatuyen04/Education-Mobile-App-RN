@@ -1,0 +1,50 @@
+{
+  "certificate": null,
+  "countingArgument": "The required activity is 50 minutes and the daily limit is 30.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": {
+    "justification": "No date can host 50 minutes under a 30-minute limit. Track P therefore has maximum coverage 0, which is feasible as the empty assignment.",
+    "trackF": {
+      "coverage": null,
+      "status": "INFEASIBLE"
+    },
+    "trackP": {
+      "coverage": 0,
+      "status": "OPTIMAL"
+    }
+  },
+  "intention": "infeasible-workload",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      50
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-03",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 2,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      50
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

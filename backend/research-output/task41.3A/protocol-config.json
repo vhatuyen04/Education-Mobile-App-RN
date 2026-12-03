@@ -1,0 +1,179 @@
+{
+  "protocolVersion": "41.3A-v1",
+  "status": "designed-before-evaluation",
+  "evaluationCompleted": false,
+  "title": "Progress-Aware and Constraint-Verified Goal Recovery Using Large Language Models and Model Context Protocol (MCP)",
+  "sourceCommit": "de511961e91046a1948fc24d95f1199a70535ad6",
+  "sourceTag": "tdk-implementation-final-v1",
+  "documentationCommit": "f3395f2",
+  "branch": "research/tdk",
+  "researchQuestions": {
+    "empirical": ["RQ1", "RQ2", "RQ3"],
+    "engineering": ["RQ4"],
+    "exactSolverRole": "reference-for-RQ1-and-RQ3"
+  },
+  "tracks": {
+    "F": {
+      "name": "historical-compatible-full-recovery",
+      "assignment": "exactly-one-date-per-required-occurrence",
+      "workloadScope": "all_dates",
+      "arms": ["rule-A", "direct-llm-B", "best-verified-A-B", "consolidation-C", "final-hybrid", "cp-sat-full", "cp-sat-lexicographic-secondary"],
+      "derivedArms": ["best-verified-A-B", "final-hybrid"],
+      "notes": "Best Verified A/B and Final Hybrid are computed from the same A, B, and C records. They do not add model calls."
+    },
+    "P": {
+      "name": "product-partial-recovery",
+      "assignment": "at-most-one-date-per-eligible-occurrence",
+      "objective": "maximise-assigned-count",
+      "workloadScope": "recovery_dates",
+      "arms": ["product-rule-then-conditional-partial", "cp-sat-max-coverage", "cp-sat-lexicographic-secondary"],
+      "llmArms": [],
+      "exclusionReason": "The historical full-recovery prompt and the product hybrid formatter are different frozen configurations. Track P does not add a partial LLM planner, and it does not spend a second model experiment on the product HTTP hybrid."
+    }
+  },
+  "productContract": {
+    "partialSearchStartsOnlyAfter": "INFEASIBLE",
+    "doesNotStartAfter": ["SEARCH_FAILED", "UNKNOWN", "INSUFFICIENT_INFORMATION"],
+    "lookbackDays": 14,
+    "horizonConstantDays": 366,
+    "snapshotFutureHorizonDays": 365,
+    "maxSelectedMisses": 100,
+    "ruleSearchNodeLimit": 256,
+    "partialProbeLimit": 16,
+    "partialNodeLimit": 2048,
+    "scopeRejection": "resolveRecoveryScope rejects selections above 100. The protocol does not silently truncate."
+  },
+  "dataset": {
+    "holdoutSize": 100,
+    "idPrefix": "P3G-",
+    "asOf": "2026-12-03",
+    "masterSeed": 20261203,
+    "scenarioSeedFormula": "sha256-utf8(phase3g-v1|{stratumId}|{index}|20261203)",
+    "randomSource": "scenario-seed-only",
+    "referencesVisibleToPlanners": false,
+    "usableForPromptOrPlannerTuning": false,
+    "developmentFixtures": {
+      "count": 12,
+      "idPrefix": "DEV-",
+      "includedInHoldout": false
+    },
+    "strata": [
+      {"id": "F01", "n": 8, "intention": "feasible-small-loose"},
+      {"id": "F02", "n": 6, "intention": "feasible-small-tight"},
+      {"id": "F03", "n": 8, "intention": "feasible-medium"},
+      {"id": "F04", "n": 4, "intention": "feasible-large"},
+      {"id": "F05", "n": 4, "intention": "feasible-long-horizon"},
+      {"id": "F06", "n": 4, "intention": "feasible-deadline-boundary"},
+      {"id": "F07", "n": 4, "intention": "feasible-blocked-dates"},
+      {"id": "F08", "n": 4, "intention": "feasible-occupancy"},
+      {"id": "F09", "n": 6, "intention": "feasible-mixed-recurrence"},
+      {"id": "I01", "n": 6, "intention": "infeasible-date-capacity"},
+      {"id": "I02", "n": 4, "intention": "infeasible-workload"},
+      {"id": "I03", "n": 4, "intention": "infeasible-search-stress"},
+      {"id": "P01", "n": 6, "intention": "partial-opportunity"},
+      {"id": "P02", "n": 2, "intention": "eligible-count-above-100"},
+      {"id": "U01", "n": 4, "intention": "missing-duration"},
+      {"id": "U02", "n": 3, "intention": "omitted-limit"},
+      {"id": "U03", "n": 3, "intention": "null-availability"},
+      {"id": "U04", "n": 3, "intention": "ambiguous-schedule"},
+      {"id": "U05", "n": 3, "intention": "explicit-unrestricted-workload"},
+      {"id": "E01", "n": 4, "intention": "empty-required-set"},
+      {"id": "X01", "n": 4, "intention": "same-step-uniqueness"},
+      {"id": "X02", "n": 3, "intention": "monthly-recurrence"},
+      {"id": "X03", "n": 3, "intention": "custom-recurrence"}
+    ]
+  },
+  "model": {
+    "provider": "openai",
+    "endpoint": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-4o-mini-2024-07-18",
+    "temperature": 0,
+    "responseFormat": "json_object",
+    "maxOutputTokens": 2000,
+    "timeoutMs": 45000,
+    "seedSent": false,
+    "promptId": "tdk-recovery-prompt-v8",
+    "method": "DIRECT_CONTEXT_LLM",
+    "trialsPerScenario": 5,
+    "ruleRepetitions": 1,
+    "reuseHistoricalReplies": false,
+    "maxConcurrentRequests": 2,
+    "transientRetriesPerLogicalCall": 2,
+    "transientRetryStatuses": ["timeout", 429, 500, 502, 503, 504],
+    "substitutionAllowedDuringRun": false,
+    "availability": {
+      "checkedOn": "2026-12-03",
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "documentedStatus": "deprecated",
+      "shutdownDate": "2027-01-14",
+      "documentedAsAcceptingRequestsUntilShutdown": true,
+      "liveListModelsCallMade": false
+    }
+  },
+  "skipRules": {
+    "skipBAndCWhenRuleOutcome": ["INFEASIBLE"],
+    "skipBAndCWhen": "required set empty and rule candidate verified",
+    "skipCWhen": ["fresh infeasibility proof from B precheck", "no assignment list on A and no assignment list on B", "empty required set with a verified original"],
+    "searchFailedDoesNotSkipB": true,
+    "insufficientInformationDoesNotSkipB": true
+  },
+  "solver": {
+    "package": "ortools",
+    "packageVersion": null,
+    "installed": false,
+    "implementationTask": "41.3B",
+    "workers": 1,
+    "randomSeed": 1,
+    "mustNotCallRulePlanner": true,
+    "timeLimitSeconds": {
+      "trackFPrimary": 30,
+      "trackFLexicographic": 30,
+      "trackPPrimary": 60,
+      "trackPLexicographic": 30
+    },
+    "statuses": ["OPTIMAL", "FEASIBLE", "INFEASIBLE", "UNKNOWN", "MODEL_INVALID"],
+    "domainInsufficientInformation": "UNKNOWN with reason insufficient_information; model not built",
+    "blocker": "OR-Tools is not a dependency of backend/package.json. The version is recorded when Task 41.3B installs it. This protocol does not invent a version."
+  },
+  "budget": {
+    "plannedLogicalModelCallsMax": 1000,
+    "attemptCeilingWithTransientRetries": 3000,
+    "expectedLogicalCallsUnderSkipAssumption": 860,
+    "skipAssumptionScenarios": 14,
+    "skipAssumptionStrata": ["I01", "I02", "E01"],
+    "pricing": {
+      "inputUsdPerMillion": 0.15,
+      "outputUsdPerMillion": 0.6,
+      "cachedInputUsdPerMillion": 0.075,
+      "cachedTokensAssumed": 0,
+      "source": "Task 37 runner rate card, originally https://developers.openai.com/api/docs/models/gpt-4o-mini",
+      "reconfirmationRequiredBeforeFirstPaidCall": true,
+      "livePriceTableReadOn": null
+    },
+    "tokenEnvelopePerLogicalCall": {"input": 8000, "output": 2000},
+    "reservedUsd": {"plannedMaximum": 2.4, "attemptCeiling": 7.2},
+    "expectedPlanningUsd": 0.72,
+    "stopOpeningNewCallsAtEstimatedUsd": 7.2,
+    "sequentialSolverSecondsUpperBound": 15000
+  },
+  "statistics": {
+    "unit": "scenario",
+    "bootstrapDraws": 10000,
+    "bootstrapSeed": 20261203,
+    "interval": "percentile-95",
+    "primaryFamily": ["H1", "H2"],
+    "secondaryFamily": ["H3", "H4", "H4b"],
+    "multiplicity": "holm-within-family",
+    "significanceRequires": ["holm-adjusted-p-below-0.05", "bootstrap-interval-excludes-zero"],
+    "equivalenceMargin": null,
+    "nonInferiorityMargin": null,
+    "mcnemarAppliedTo": "H4b-one-binary-pair-per-scenario-only"
+  },
+  "engineeringAcceptance": ["E1", "E2", "E3", "E4"],
+  "repeatLiveDemonstrations": false,
+  "archive": {
+    "directory": "backend/research-output/phase3g/",
+    "createdInThisTask": false,
+    "secretsAllowed": false
+  }
+}

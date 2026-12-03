@@ -1,0 +1,125 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-19",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-21",
+      "recoveryDate": "2026-12-05",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-22",
+      "recoveryDate": "2026-12-06",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-23",
+      "recoveryDate": "2026-12-07",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-24",
+      "recoveryDate": "2026-12-08",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-25",
+      "recoveryDate": "2026-12-09",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-10",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-27",
+      "recoveryDate": "2026-12-11",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-28",
+      "recoveryDate": "2026-12-12",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-29",
+      "recoveryDate": "2026-12-13",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-11-30",
+      "recoveryDate": "2026-12-14",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-15",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-16",
+      "stepId": "s-daily-1"
+    },
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily-2"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily-2"
+    }
+  ],
+  "countingArgument": "The horizon covers every same-step miss and the daily limit can hold the steps that share a date.",
+  "domain": "University study",
+  "draw": 0,
+  "eligibleCount": 16,
+  "expected": null,
+  "intention": "feasible-full",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 180,
+    "durationMultiset": [
+      30,
+      30
+    ],
+    "horizonDays": 44,
+    "recurrenceFamilies": [
+      "daily",
+      "daily"
+    ],
+    "requiredCount": 16,
+    "stratumFamily": "F"
+  },
+  "scenarioId": "P3G-024",
+  "scopeRejected": false,
+  "seed": "dfc629b38d65e767b4bd57d1aa92d991bb33f0c079dc730a5c238663a14c625f",
+  "stratumId": "F03",
+  "stratumIndex": 5,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 180,
+    "durationMultiset": [
+      30,
+      30
+    ],
+    "horizonDays": 44,
+    "recurrenceFamilies": [
+      "daily",
+      "daily"
+    ],
+    "requiredCount": 16
+  },
+  "trackPWitness": null
+}

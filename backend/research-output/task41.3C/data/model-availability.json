@@ -1,0 +1,14 @@
+{
+  "available": true,
+  "status": 200,
+  "id": "gpt-4o-mini-2024-07-18",
+  "model": "gpt-4o-mini-2024-07-18",
+  "price": {
+    "inputPerMillionUsd": 0.15,
+    "cachedInputPerMillionUsd": 0.075,
+    "outputPerMillionUsd": 0.6,
+    "source": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+    "verifiedOn": "2026-12-03"
+  },
+  "capUsd": 7.2
+}

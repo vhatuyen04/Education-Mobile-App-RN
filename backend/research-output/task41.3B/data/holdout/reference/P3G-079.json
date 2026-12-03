@@ -1,0 +1,40 @@
+{
+  "certificate": null,
+  "countingArgument": "The numeric daily limit is omitted and workload status is UNSPECIFIED, which is not unrestricted.",
+  "domain": "Professional development",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": null,
+  "intention": "missing-limit",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": null,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 7,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "U"
+  },
+  "scenarioId": "P3G-079",
+  "scopeRejected": false,
+  "seed": "eecd7cf1d17c88e1c16564b381d7cd8c4f617ef262f7ffb4a18f20dfb764515b",
+  "stratumId": "U02",
+  "stratumIndex": 0,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": null,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 7,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

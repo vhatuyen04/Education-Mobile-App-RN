@@ -1,0 +1,61 @@
+{
+  "certificate": null,
+  "countingArgument": "Three misses, two dates, and a limit that allows only one recovery per date. Full assignment is impossible. Two is the maximum.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 3,
+  "expected": {
+    "justification": "Each date can take one 30-minute recovery. Two dates give maximum coverage 2, which is short of the three required misses.",
+    "trackF": {
+      "coverage": null,
+      "status": "INFEASIBLE"
+    },
+    "trackP": {
+      "coverage": 2,
+      "status": "OPTIMAL"
+    }
+  },
+  "intention": "partial-optimum",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 2,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 3,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-11",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 10,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 30,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 2,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 3
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    },
+    {
+      "missedDate": "2026-11-21",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-custom"
+    }
+  ]
+}

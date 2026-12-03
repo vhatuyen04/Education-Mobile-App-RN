@@ -1,0 +1,40 @@
+{
+  "logicalCallId": "P3G-081/trial-2/C",
+  "physicalAttemptId": "P3G-081/trial-2/C/attempt-1",
+  "stage": "C",
+  "scenarioId": "P3G-081",
+  "trial": 2,
+  "startedAt": "2026-12-03T16:23:59.574Z",
+  "finishedAt": "2026-12-03T16:24:01.507Z",
+  "httpStatus": 200,
+  "transient": false,
+  "providerError": null,
+  "reportedModel": "gpt-4o-mini-2024-07-18",
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You assign recovery dates for one goal. Return only one JSON object.\nSchema: {\"feasibility\":\"FEASIBLE\"|\"INFEASIBLE\"|\"NOT_EVALUABLE\",\"assignments\":[{\"itemId\":\"R1\",\"recoveryDate\":\"YYYY-MM-DD\"}]}\nFull recovery assigns each schedulingContext.required itemId exactly once. Use only those itemIds. Do not copy DONE dates or other scheduled activities.\nUse feasibility NOT_EVALUABLE when a duration, deadline, weekday, or schedule is null or ambiguous, or when availability is explicitly null. Do not invent those values.\nThe same step cannot occur twice on one date.\nAn omitted availability field is not unspecified. Do not use NOT_EVALUABLE only because availability is absent. Explicit null availability is unspecified, not an empty block list.\nDo not schedule a recovery on an archived step. Do not treat two steps as the same step because their titles or descriptions match.\neligibleDates lists dates that satisfy the deadline and availability. candidateDates lists remainingMinutes after existing workload. null means that value is unknown. Do not invent a date, limit, or duration, and do not treat the lists as a chosen plan.\nDONE means a self-report, not verified achievement."
+      },
+      {
+        "role": "user",
+        "content": "{\"caseId\":\"P3G-081\",\"asOf\":\"2026-12-03\",\"deadline\":\"2026-12-13\",\"steps\":[{\"stepId\":\"S1\",\"schedule\":{\"type\":\"repeat\",\"repeat\":\"daily\"},\"scheduleStatus\":\"scheduled\",\"lifecycle\":null,\"durationMinutes\":30}],\"occurrences\":[{\"stepId\":\"S1\",\"date\":\"2026-11-19\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-20\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-21\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-22\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-23\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-24\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-25\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-26\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-27\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-28\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-29\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-11-30\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-12-01\",\"status\":\"DONE\",\"evidence\":\"self_report\"},{\"stepId\":\"S1\",\"date\":\"2026-12-02\",\"status\":\"MISSED\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-03\",\"status\":\"TODO\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-04\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-05\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-06\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-07\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-08\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-09\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-10\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-11\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-12\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"},{\"stepId\":\"S1\",\"date\":\"2026-12-13\",\"status\":\"FUTURE\",\"evidence\":\"no_completion_row\"}],\"constraints\":{\"dailyWorkloadLimitMinutes\":null,\"availability\":{\"unavailableWeekdays\":[],\"unavailableDates\":[],\"workload\":{\"status\":\"UNSPECIFIED\"}}},\"schedulingContext\":{\"required\":[{\"itemId\":\"R1\",\"stepId\":\"S1\",\"missedDate\":\"2026-12-02\",\"eligibleDates\":[\"2026-12-03\",\"2026-12-04\",\"2026-12-05\",\"2026-12-06\",\"2026-12-07\",\"2026-12-08\",\"2026-12-09\",\"2026-12-10\",\"2026-12-11\",\"2026-12-12\",\"2026-12-13\"]}],\"candidateDates\":[{\"date\":\"2026-12-03\",\"remainingMinutes\":null},{\"date\":\"2026-12-04\",\"remainingMinutes\":null},{\"date\":\"2026-12-05\",\"remainingMinutes\":null},{\"date\":\"2026-12-06\",\"remainingMinutes\":null},{\"date\":\"2026-12-07\",\"remainingMinutes\":null},{\"date\":\"2026-12-08\",\"remainingMinutes\":null},{\"date\":\"2026-12-09\",\"remainingMinutes\":null},{\"date\":\"2026-12-10\",\"remainingMinutes\":null},{\"date\":\"2026-12-11\",\"remainingMinutes\":null},{\"date\":\"2026-12-12\",\"remainingMinutes\":null},{\"date\":\"2026-12-13\",\"remainingMinutes\":null}]}}"
+      },
+      {
+        "role": "user",
+        "content": "{\"instruction\":\"Consolidate the original candidates into one full recovery assignment. Correct invalid assignments. Keep the same scope and constraints. Return only the specified date assignment JSON.\",\"originalPlans\":[{\"source\":\"A\",\"assignments\":null,\"verdict\":null},{\"source\":\"B\",\"assignments\":[{\"itemId\":\"R1\",\"recoveryDate\":\"2026-12-03\"}],\"verdict\":\"UNKNOWN\"}]}"
+      }
+    ],
+    "temperature": 0,
+    "maxOutputTokens": 2000,
+    "jsonObject": true
+  },
+  "responseText": "{\"feasibility\":\"FEASIBLE\",\"assignments\":[{\"itemId\":\"R1\",\"recoveryDate\":\"2026-12-03\"}]}",
+  "inputTokens": 1377,
+  "outputTokens": 31,
+  "cachedInputTokens": 1280,
+  "usageMissing": false,
+  "estimatedCostUsd": 0.00012915,
+  "budgetChargeUsd": 0.00012915,
+  "budgetChargeSource": "provider_usage"
+}

@@ -1,0 +1,40 @@
+{
+  "certificate": [],
+  "countingArgument": "Every past occurrence is already completed, so the Track F required set is empty.",
+  "domain": "Language learning",
+  "draw": 0,
+  "eligibleCount": 0,
+  "expected": null,
+  "intention": "empty-required",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 80,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 14,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 0,
+    "stratumFamily": "E"
+  },
+  "scenarioId": "P3G-002",
+  "scopeRejected": false,
+  "seed": "1a8e33082d40e49a1dffccaca5ea2a613204e2ddb3f9e890560e5cafa3fd7c3d",
+  "stratumId": "E01",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 80,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 14,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 0
+  },
+  "trackPWitness": []
+}

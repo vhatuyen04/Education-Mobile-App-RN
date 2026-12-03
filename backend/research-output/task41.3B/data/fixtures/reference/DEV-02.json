@@ -1,0 +1,50 @@
+{
+  "certificate": null,
+  "countingArgument": "Three misses of one daily step and only two open dates. Same-step uniqueness makes full recovery impossible.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 3,
+  "expected": {
+    "justification": "Track F needs three dates and has two. Track P has no free date because the daily step already occupies both open dates, so maximum coverage is 0.",
+    "trackF": {
+      "coverage": null,
+      "status": "INFEASIBLE"
+    },
+    "trackP": {
+      "coverage": 0,
+      "status": "OPTIMAL"
+    }
+  },
+  "intention": "infeasible-dates",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 100,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 2,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 3,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-02",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 100,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 2,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 3
+  },
+  "trackPWitness": null
+}

@@ -1,0 +1,27 @@
+{
+  "scenarioId": "P3G-076",
+  "trackF": {
+    "assignmentCount": null,
+    "assignments": null,
+    "bestBound": null,
+    "domainReason": "missing_duration",
+    "lowerBoundContradiction": false,
+    "nativeStatus": null,
+    "objectiveValue": null,
+    "reason": "insufficient_information",
+    "status": "UNKNOWN",
+    "track": "F"
+  },
+  "trackP": {
+    "assignmentCount": null,
+    "assignments": null,
+    "bestBound": null,
+    "domainReason": "missing_duration",
+    "lowerBoundContradiction": false,
+    "nativeStatus": null,
+    "objectiveValue": null,
+    "reason": "insufficient_information",
+    "status": "UNKNOWN",
+    "track": "P"
+  }
+}

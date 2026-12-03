@@ -1,0 +1,144 @@
+{
+  "outcome": "PLAN_GENERATED",
+  "reasons": [],
+  "searchNodes": 13,
+  "searchNodeLimit": 256,
+  "assignments": [
+    {
+      "itemId": "R1",
+      "recoveryDate": "2026-12-03"
+    },
+    {
+      "itemId": "R2",
+      "recoveryDate": "2026-12-04"
+    },
+    {
+      "itemId": "R3",
+      "recoveryDate": "2026-12-05"
+    },
+    {
+      "itemId": "R4",
+      "recoveryDate": "2026-12-06"
+    },
+    {
+      "itemId": "R5",
+      "recoveryDate": "2026-12-07"
+    },
+    {
+      "itemId": "R6",
+      "recoveryDate": "2026-12-08"
+    },
+    {
+      "itemId": "R7",
+      "recoveryDate": "2026-12-09"
+    },
+    {
+      "itemId": "R8",
+      "recoveryDate": "2026-12-10"
+    },
+    {
+      "itemId": "R9",
+      "recoveryDate": "2026-12-11"
+    },
+    {
+      "itemId": "R10",
+      "recoveryDate": "2026-12-12"
+    },
+    {
+      "itemId": "R11",
+      "recoveryDate": "2026-12-13"
+    },
+    {
+      "itemId": "R12",
+      "recoveryDate": "2026-12-14"
+    }
+  ],
+  "candidate": [
+    {
+      "stepId": "S1",
+      "date": "2026-11-19",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-11-20",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-03",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-04",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-05",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-06",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-07",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-08",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-09",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-10",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-11",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-12",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-13",
+      "durationMinutes": 20
+    },
+    {
+      "stepId": "S1",
+      "date": "2026-12-14",
+      "durationMinutes": 20
+    }
+  ],
+  "verification": {
+    "dateVerdict": "PASS",
+    "violationCodes": [],
+    "notEvaluated": [],
+    "rawCoverage": {
+      "covered": 12,
+      "required": 12
+    },
+    "verifiedCoverage": {
+      "covered": 12,
+      "required": 12
+    }
+  },
+  "scenarioId": "P3G-022",
+  "runtimeMs": 1.6200000000000045,
+  "workloadScope": "all_dates"
+}

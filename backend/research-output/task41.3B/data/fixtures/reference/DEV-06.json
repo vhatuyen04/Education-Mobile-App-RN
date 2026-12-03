@@ -1,0 +1,62 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    }
+  ],
+  "countingArgument": "Sunday and 5 December are blocked. 3 December is open and has room.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": {
+    "justification": "Blocked weekdays and one blocked civil date remove candidates. At least one eligible date remains.",
+    "trackF": {
+      "coverage": 1,
+      "status": "OPTIMAL"
+    },
+    "trackP": {
+      "coverage": 1,
+      "status": "OPTIMAL"
+    }
+  },
+  "intention": "feasible-blocked",
+  "patternKey": {
+    "availabilityKind": "restricted",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 6,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-06",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 5,
+  "structuralKey": {
+    "availabilityKind": "restricted",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 6,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    }
+  ]
+}

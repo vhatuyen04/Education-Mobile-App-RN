@@ -1,0 +1,50 @@
+{
+  "certificate": null,
+  "countingArgument": "No numeric daily limit is present, and workload status is not unrestricted.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": {
+    "justification": "A missing limit is not treated as unlimited. The model is not built.",
+    "trackF": {
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "trackP": {
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    }
+  },
+  "intention": "missing-limit",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": null,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-09",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 8,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": null,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

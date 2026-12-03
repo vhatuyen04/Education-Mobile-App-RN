@@ -1,0 +1,93 @@
+{
+  "complete": true,
+  "scenarioId": "P3G-053",
+  "trial": 4,
+  "model": "gpt-4o-mini-2024-07-18",
+  "runtimeMs": 0.6998000000603497,
+  "outcome": "INFEASIBLE",
+  "selectionReason": "no_eligible_candidate",
+  "proof": "full_recovery_exceeds_capacity",
+  "ruleOutcome": "INFEASIBLE",
+  "ruleReasons": [
+    "full_recovery_exceeds_capacity"
+  ],
+  "ruleSearchNodes": 5,
+  "bestVerifiedOriginal": null,
+  "selectedVerified": null,
+  "provisional": null,
+  "apiCalls": 0,
+  "inputTokens": 0,
+  "outputTokens": 0,
+  "candidates": {
+    "A": {
+      "source": "A",
+      "status": "no_candidate",
+      "reason": "INFEASIBLE",
+      "assignments": null,
+      "verdict": null,
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 0,
+        "required": 6
+      },
+      "verifiedCoverage": {
+        "covered": 0,
+        "required": 6
+      },
+      "quality": null,
+      "feasibilityClaim": null,
+      "latencyMs": 0.2070000001695007,
+      "apiCalls": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    "B": {
+      "source": "B",
+      "status": "skipped",
+      "reason": "proven_infeasible",
+      "assignments": null,
+      "verdict": null,
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 0,
+        "required": 6
+      },
+      "verifiedCoverage": {
+        "covered": 0,
+        "required": 6
+      },
+      "quality": null,
+      "feasibilityClaim": null,
+      "latencyMs": 0,
+      "apiCalls": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    "C": {
+      "source": "C",
+      "status": "skipped",
+      "reason": "proven_infeasible",
+      "assignments": null,
+      "verdict": null,
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 0,
+        "required": 6
+      },
+      "verifiedCoverage": {
+        "covered": 0,
+        "required": 6
+      },
+      "quality": null,
+      "feasibilityClaim": null,
+      "latencyMs": 0,
+      "apiCalls": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    }
+  },
+  "calls": []
+}

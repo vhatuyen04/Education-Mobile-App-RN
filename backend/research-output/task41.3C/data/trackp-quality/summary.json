@@ -1,0 +1,1892 @@
+{
+  "scenarios": [
+    {
+      "bestBound": 60,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 60,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-001",
+      "solveTimeSeconds": 0.00029380000000000004
+    },
+    {
+      "bestBound": 50,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 50,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-002",
+      "solveTimeSeconds": 0.00019250000000000002
+    },
+    {
+      "bestBound": 55,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 55,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-003",
+      "solveTimeSeconds": 0.00019490000000000002
+    },
+    {
+      "bestBound": 40,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 40,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-004",
+      "solveTimeSeconds": 0.0001901
+    },
+    {
+      "bestBound": 419,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 419,
+      "productQuality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 60
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 60
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-005",
+      "solveTimeSeconds": 0.0009717
+    },
+    {
+      "bestBound": 673,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 673,
+      "productQuality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 75
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 75
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-006",
+      "solveTimeSeconds": 0.0028269000000000002
+    },
+    {
+      "bestBound": 987,
+      "domainReason": null,
+      "frozenCoverage": 3,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 987,
+      "productQuality": {
+        "deadlineBufferDays": 6,
+        "minRemainingMinutes": 90
+      },
+      "productVerified": 3,
+      "quality": {
+        "deadlineBufferDays": 6,
+        "minRemainingMinutes": 90
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-007",
+      "solveTimeSeconds": 0.0042239
+    },
+    {
+      "bestBound": 1360,
+      "domainReason": null,
+      "frozenCoverage": 4,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1360,
+      "productQuality": {
+        "deadlineBufferDays": 6,
+        "minRemainingMinutes": 105
+      },
+      "productVerified": 4,
+      "quality": {
+        "deadlineBufferDays": 6,
+        "minRemainingMinutes": 105
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-008",
+      "solveTimeSeconds": 0.0051076
+    },
+    {
+      "bestBound": 1792,
+      "domainReason": null,
+      "frozenCoverage": 5,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1792,
+      "productQuality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 120
+      },
+      "productVerified": 5,
+      "quality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 120
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-009",
+      "solveTimeSeconds": 0.0056201
+    },
+    {
+      "bestBound": 357,
+      "domainReason": null,
+      "frozenCoverage": 3,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 357,
+      "productQuality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 45
+      },
+      "productVerified": 3,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 45
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-010",
+      "solveTimeSeconds": 0.0029179
+    },
+    {
+      "bestBound": 1348,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1348,
+      "productQuality": {
+        "deadlineBufferDays": 6,
+        "minRemainingMinutes": 135
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 6,
+        "minRemainingMinutes": 135
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-011",
+      "solveTimeSeconds": 0.0031046000000000003
+    },
+    {
+      "bestBound": 1795,
+      "domainReason": null,
+      "frozenCoverage": 4,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1795,
+      "productQuality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 150
+      },
+      "productVerified": 4,
+      "quality": {
+        "deadlineBufferDays": 5,
+        "minRemainingMinutes": 150
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-012",
+      "solveTimeSeconds": 0.004916800000000001
+    },
+    {
+      "bestBound": -1,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": -1,
+      "productQuality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 0
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 0
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-013",
+      "solveTimeSeconds": 0.0012349000000000001
+    },
+    {
+      "bestBound": -2,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": -2,
+      "productQuality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 0
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 0
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-014",
+      "solveTimeSeconds": 0.0022327000000000002
+    },
+    {
+      "bestBound": -3,
+      "domainReason": null,
+      "frozenCoverage": 3,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": -3,
+      "productQuality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 0
+      },
+      "productVerified": 3,
+      "quality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 0
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-015",
+      "solveTimeSeconds": 0.0031534
+    },
+    {
+      "bestBound": -5,
+      "domainReason": null,
+      "frozenCoverage": 4,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": -5,
+      "productQuality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 0
+      },
+      "productVerified": 4,
+      "quality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 0
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-016",
+      "solveTimeSeconds": 0.0037496
+    },
+    {
+      "bestBound": -8,
+      "domainReason": null,
+      "frozenCoverage": 5,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": -8,
+      "productQuality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 0
+      },
+      "productVerified": 5,
+      "quality": {
+        "deadlineBufferDays": 3,
+        "minRemainingMinutes": 0
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-017",
+      "solveTimeSeconds": 0.0048821
+    },
+    {
+      "bestBound": -3,
+      "domainReason": null,
+      "frozenCoverage": 3,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": -3,
+      "productQuality": {
+        "deadlineBufferDays": 10,
+        "minRemainingMinutes": 0
+      },
+      "productVerified": 3,
+      "quality": {
+        "deadlineBufferDays": 10,
+        "minRemainingMinutes": 0
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-018",
+      "solveTimeSeconds": 0.0040376000000000006
+    },
+    {
+      "bestBound": 100,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 100,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-019",
+      "solveTimeSeconds": 0.00024460000000000004
+    },
+    {
+      "bestBound": 125,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 125,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-020",
+      "solveTimeSeconds": 0.00017460000000000002
+    },
+    {
+      "bestBound": 150,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 150,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-021",
+      "solveTimeSeconds": 0.0002452
+    },
+    {
+      "bestBound": 100,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 100,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-022",
+      "solveTimeSeconds": 0.00018140000000000002
+    },
+    {
+      "bestBound": 125,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 125,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-023",
+      "solveTimeSeconds": 0.0001909
+    },
+    {
+      "bestBound": 120,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 120,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-024",
+      "solveTimeSeconds": 0.00017250000000000002
+    },
+    {
+      "bestBound": 140,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 140,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-025",
+      "solveTimeSeconds": 0.00018790000000000001
+    },
+    {
+      "bestBound": 160,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 160,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-026",
+      "solveTimeSeconds": 0.00017590000000000002
+    },
+    {
+      "bestBound": 0,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 0,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-027",
+      "solveTimeSeconds": 0.00019060000000000003
+    },
+    {
+      "bestBound": 0,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 0,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-028",
+      "solveTimeSeconds": 0.00022280000000000002
+    },
+    {
+      "bestBound": 0,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 0,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-029",
+      "solveTimeSeconds": 0.00018830000000000002
+    },
+    {
+      "bestBound": 0,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 0,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-030",
+      "solveTimeSeconds": 0.0002052
+    },
+    {
+      "bestBound": 60,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 60,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-031",
+      "solveTimeSeconds": 0.0001887
+    },
+    {
+      "bestBound": 90,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 90,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-032",
+      "solveTimeSeconds": 0.00019020000000000002
+    },
+    {
+      "bestBound": 75,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 75,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-033",
+      "solveTimeSeconds": 0.0001821
+    },
+    {
+      "bestBound": 120,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 120,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-034",
+      "solveTimeSeconds": 0.00020030000000000002
+    },
+    {
+      "bestBound": 40,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 40,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-035",
+      "solveTimeSeconds": 0.00027330000000000003
+    },
+    {
+      "bestBound": 60,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 60,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-036",
+      "solveTimeSeconds": 0.00018600000000000002
+    },
+    {
+      "bestBound": 50,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 50,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-037",
+      "solveTimeSeconds": 0.0001787
+    },
+    {
+      "bestBound": 70,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 70,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-038",
+      "solveTimeSeconds": 0.0001828
+    },
+    {
+      "bestBound": 40,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 40,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-039",
+      "solveTimeSeconds": 0.0001767
+    },
+    {
+      "bestBound": 60,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 60,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-040",
+      "solveTimeSeconds": 0.0002403
+    },
+    {
+      "bestBound": 50,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 50,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-041",
+      "solveTimeSeconds": 0.0001795
+    },
+    {
+      "bestBound": 70,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 70,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-042",
+      "solveTimeSeconds": 0.00022920000000000001
+    },
+    {
+      "bestBound": 10,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 10,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-043",
+      "solveTimeSeconds": 0.0002744
+    },
+    {
+      "bestBound": 12,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 12,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-044",
+      "solveTimeSeconds": 0.00027340000000000003
+    },
+    {
+      "bestBound": 15,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 15,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-045",
+      "solveTimeSeconds": 0.00020810000000000002
+    },
+    {
+      "bestBound": 17,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 17,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-046",
+      "solveTimeSeconds": 0.0003011
+    },
+    {
+      "bestBound": 679,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 679,
+      "productQuality": {
+        "deadlineBufferDays": 14,
+        "minRemainingMinutes": 40
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 14,
+        "minRemainingMinutes": 40
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-047",
+      "solveTimeSeconds": 0.0014327
+    },
+    {
+      "bestBound": 949,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 949,
+      "productQuality": {
+        "deadlineBufferDays": 16,
+        "minRemainingMinutes": 50
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 16,
+        "minRemainingMinutes": 50
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-048",
+      "solveTimeSeconds": 0.0014340000000000002
+    },
+    {
+      "bestBound": 1258,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1258,
+      "productQuality": {
+        "deadlineBufferDays": 17,
+        "minRemainingMinutes": 60
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 17,
+        "minRemainingMinutes": 60
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-049",
+      "solveTimeSeconds": 0.005737900000000001
+    },
+    {
+      "bestBound": 1608,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1608,
+      "productQuality": {
+        "deadlineBufferDays": 19,
+        "minRemainingMinutes": 70
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 19,
+        "minRemainingMinutes": 70
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-050",
+      "solveTimeSeconds": 0.006165100000000001
+    },
+    {
+      "bestBound": 1999,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1999,
+      "productQuality": {
+        "deadlineBufferDays": 22,
+        "minRemainingMinutes": 80
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 22,
+        "minRemainingMinutes": 80
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-051",
+      "solveTimeSeconds": 0.0021549
+    },
+    {
+      "bestBound": 808,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 808,
+      "productQuality": {
+        "deadlineBufferDays": 23,
+        "minRemainingMinutes": 30
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 23,
+        "minRemainingMinutes": 30
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-052",
+      "solveTimeSeconds": 0.007937600000000001
+    },
+    {
+      "bestBound": 239,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 239,
+      "productQuality": {
+        "deadlineBufferDays": 1,
+        "minRemainingMinutes": 60
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 1,
+        "minRemainingMinutes": 60
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-053",
+      "solveTimeSeconds": 0.0005871
+    },
+    {
+      "bestBound": 249,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 249,
+      "productQuality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 50
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 50
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-054",
+      "solveTimeSeconds": 0.0008117
+    },
+    {
+      "bestBound": 199,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 199,
+      "productQuality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 40
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 40
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-055",
+      "solveTimeSeconds": 0.0007354000000000001
+    },
+    {
+      "bestBound": 358,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 358,
+      "productQuality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 60
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 2,
+        "minRemainingMinutes": 60
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-056",
+      "solveTimeSeconds": 0.0021290000000000002
+    },
+    {
+      "bestBound": 349,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 349,
+      "productQuality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 50
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 50
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-057",
+      "solveTimeSeconds": 0.0008908000000000001
+    },
+    {
+      "bestBound": 318,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 318,
+      "productQuality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 40
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 40
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-058",
+      "solveTimeSeconds": 0.0036676
+    },
+    {
+      "bestBound": 40,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 40,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-059",
+      "solveTimeSeconds": 0.00024910000000000004
+    },
+    {
+      "bestBound": 30,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 30,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-060",
+      "solveTimeSeconds": 0.00025110000000000003
+    },
+    {
+      "bestBound": 78,
+      "domainReason": null,
+      "frozenCoverage": 3,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 78,
+      "productQuality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 20
+      },
+      "productVerified": 3,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 20
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-061",
+      "solveTimeSeconds": 0.0043555
+    },
+    {
+      "bestBound": 97,
+      "domainReason": null,
+      "frozenCoverage": 4,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 97,
+      "productQuality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 20
+      },
+      "productVerified": 4,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 20
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-062",
+      "solveTimeSeconds": 0.0027675
+    },
+    {
+      "bestBound": 170,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 170,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-063",
+      "solveTimeSeconds": 0.0002053
+    },
+    {
+      "bestBound": 140,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 140,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-064",
+      "solveTimeSeconds": 0.0002079
+    },
+    {
+      "bestBound": 155,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 155,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-065",
+      "solveTimeSeconds": 0.0002638
+    },
+    {
+      "bestBound": 120,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 120,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": {
+        "deadlineBufferDays": null,
+        "minRemainingMinutes": null
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-066",
+      "solveTimeSeconds": 0.0005301
+    },
+    {
+      "bestBound": 879,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 879,
+      "productQuality": {
+        "deadlineBufferDays": 8,
+        "minRemainingMinutes": 80
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 8,
+        "minRemainingMinutes": 80
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-067",
+      "solveTimeSeconds": 0.0014780000000000001
+    },
+    {
+      "bestBound": 1298,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1298,
+      "productQuality": {
+        "deadlineBufferDays": 9,
+        "minRemainingMinutes": 100
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 9,
+        "minRemainingMinutes": 100
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-068",
+      "solveTimeSeconds": 0.0039519
+    },
+    {
+      "bestBound": 1799,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 1799,
+      "productQuality": {
+        "deadlineBufferDays": 12,
+        "minRemainingMinutes": 120
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 12,
+        "minRemainingMinutes": 120
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-069",
+      "solveTimeSeconds": 0.001469
+    },
+    {
+      "bestBound": 2378,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 2378,
+      "productQuality": {
+        "deadlineBufferDays": 13,
+        "minRemainingMinutes": 140
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 13,
+        "minRemainingMinutes": 140
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-070",
+      "solveTimeSeconds": 0.005161300000000001
+    },
+    {
+      "bestBound": 3038,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 3038,
+      "productQuality": {
+        "deadlineBufferDays": 15,
+        "minRemainingMinutes": 160
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 15,
+        "minRemainingMinutes": 160
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-071",
+      "solveTimeSeconds": 0.005387
+    },
+    {
+      "bestBound": 3779,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 3779,
+      "productQuality": {
+        "deadlineBufferDays": 18,
+        "minRemainingMinutes": 180
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 18,
+        "minRemainingMinutes": 180
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-072",
+      "solveTimeSeconds": 0.0016125
+    },
+    {
+      "domainReason": null,
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "PRODUCT_SCOPE_REJECTED",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-073"
+    },
+    {
+      "domainReason": null,
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "PRODUCT_SCOPE_REJECTED",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-074"
+    },
+    {
+      "domainReason": "missing_duration",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-075"
+    },
+    {
+      "domainReason": "missing_duration",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-076"
+    },
+    {
+      "domainReason": "missing_duration",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-077"
+    },
+    {
+      "domainReason": "missing_duration",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-078"
+    },
+    {
+      "domainReason": "missing_daily_workload_limit",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-079"
+    },
+    {
+      "domainReason": "missing_daily_workload_limit",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-080"
+    },
+    {
+      "domainReason": "missing_daily_workload_limit",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-081"
+    },
+    {
+      "domainReason": "unspecified_availability",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-082"
+    },
+    {
+      "domainReason": "unspecified_availability",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-083"
+    },
+    {
+      "domainReason": "unspecified_availability",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-084"
+    },
+    {
+      "domainReason": "ambiguous_schedule",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-085"
+    },
+    {
+      "domainReason": "ambiguous_schedule",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-086"
+    },
+    {
+      "domainReason": "ambiguous_schedule",
+      "frozenCoverage": null,
+      "frozenNativeStatus": null,
+      "frozenStatus": "UNKNOWN",
+      "productVerified": 0,
+      "qualityStatus": "NOT_COMPARED",
+      "reason": "coverage_differs_or_optimum_unproved",
+      "scenarioId": "P3G-087"
+    },
+    {
+      "bestBound": null,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": null,
+      "objectiveValue": null,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": null,
+      "qualityReason": "minimum_remaining_minutes_undefined",
+      "qualityStatus": "UNDEFINED",
+      "scenarioId": "P3G-088",
+      "solveTimeSeconds": null
+    },
+    {
+      "bestBound": null,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": null,
+      "objectiveValue": null,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": null,
+      "qualityReason": "minimum_remaining_minutes_undefined",
+      "qualityStatus": "UNDEFINED",
+      "scenarioId": "P3G-089",
+      "solveTimeSeconds": null
+    },
+    {
+      "bestBound": null,
+      "domainReason": null,
+      "frozenCoverage": 0,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": null,
+      "objectiveValue": null,
+      "productQuality": null,
+      "productVerified": 0,
+      "quality": null,
+      "qualityReason": "minimum_remaining_minutes_undefined",
+      "qualityStatus": "UNDEFINED",
+      "scenarioId": "P3G-090",
+      "solveTimeSeconds": null
+    },
+    {
+      "bestBound": 179,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 179,
+      "productQuality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 60
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 60
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-091",
+      "solveTimeSeconds": 0.00041170000000000003
+    },
+    {
+      "bestBound": 269,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 269,
+      "productQuality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 90
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 90
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-092",
+      "solveTimeSeconds": 0.00041390000000000003
+    },
+    {
+      "bestBound": 359,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 359,
+      "productQuality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 120
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 120
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-093",
+      "solveTimeSeconds": 0.000471
+    },
+    {
+      "bestBound": 224,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 224,
+      "productQuality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 75
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 0,
+        "minRemainingMinutes": 75
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-094",
+      "solveTimeSeconds": 0.0003712
+    },
+    {
+      "bestBound": 2790,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 2790,
+      "productQuality": {
+        "deadlineBufferDays": 29,
+        "minRemainingMinutes": 90
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 29,
+        "minRemainingMinutes": 90
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-095",
+      "solveTimeSeconds": 0.0022725
+    },
+    {
+      "bestBound": 3680,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 3680,
+      "productQuality": {
+        "deadlineBufferDays": 44,
+        "minRemainingMinutes": 80
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 44,
+        "minRemainingMinutes": 80
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-096",
+      "solveTimeSeconds": 0.0031197
+    },
+    {
+      "bestBound": 6100,
+      "domainReason": null,
+      "frozenCoverage": 1,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 6100,
+      "productQuality": {
+        "deadlineBufferDays": 59,
+        "minRemainingMinutes": 100
+      },
+      "productVerified": 1,
+      "quality": {
+        "deadlineBufferDays": 59,
+        "minRemainingMinutes": 100
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-097",
+      "solveTimeSeconds": 0.007483
+    },
+    {
+      "bestBound": 357,
+      "domainReason": null,
+      "frozenCoverage": 2,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 357,
+      "productQuality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 40
+      },
+      "productVerified": 2,
+      "quality": {
+        "deadlineBufferDays": 4,
+        "minRemainingMinutes": 40
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-098",
+      "solveTimeSeconds": 0.0037083000000000003
+    },
+    {
+      "bestBound": 776,
+      "domainReason": null,
+      "frozenCoverage": 3,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 776,
+      "productQuality": {
+        "deadlineBufferDays": 7,
+        "minRemainingMinutes": 60
+      },
+      "productVerified": 3,
+      "quality": {
+        "deadlineBufferDays": 7,
+        "minRemainingMinutes": 60
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-099",
+      "solveTimeSeconds": 0.0041574
+    },
+    {
+      "bestBound": 845,
+      "domainReason": null,
+      "frozenCoverage": 4,
+      "frozenNativeStatus": "OPTIMAL",
+      "frozenStatus": "OPTIMAL",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 845,
+      "productQuality": {
+        "deadlineBufferDays": 10,
+        "minRemainingMinutes": 50
+      },
+      "productVerified": 4,
+      "quality": {
+        "deadlineBufferDays": 10,
+        "minRemainingMinutes": 50
+      },
+      "qualityReason": null,
+      "qualityStatus": "OPTIMAL",
+      "scenarioId": "P3G-100",
+      "solveTimeSeconds": 0.013084100000000001
+    }
+  ]
+}

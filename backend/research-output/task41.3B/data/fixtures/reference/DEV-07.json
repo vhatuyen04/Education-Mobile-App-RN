@@ -1,0 +1,62 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    }
+  ],
+  "countingArgument": "The deadline is the as-of date, so the only legal recovery date is the deadline itself.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": {
+    "justification": "The horizon contains exactly one date, and that date is the deadline. Assigning the miss there is feasible.",
+    "trackF": {
+      "coverage": 1,
+      "status": "OPTIMAL"
+    },
+    "trackP": {
+      "coverage": 1,
+      "status": "OPTIMAL"
+    }
+  },
+  "intention": "feasible-deadline",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 1,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-07",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 6,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 1,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-custom"
+    }
+  ]
+}

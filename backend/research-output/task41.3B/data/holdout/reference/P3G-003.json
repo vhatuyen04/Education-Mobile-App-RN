@@ -1,0 +1,40 @@
+{
+  "certificate": [],
+  "countingArgument": "Every past occurrence is already completed, so the Track F required set is empty.",
+  "domain": "Personal administration",
+  "draw": 0,
+  "eligibleCount": 0,
+  "expected": null,
+  "intention": "empty-required",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 80,
+    "durationMultiset": [
+      25
+    ],
+    "horizonDays": 21,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 0,
+    "stratumFamily": "E"
+  },
+  "scenarioId": "P3G-003",
+  "scopeRejected": false,
+  "seed": "80776117f8830550a73143b4517f0fec3d654fa77861da4801bfa793a3c1249b",
+  "stratumId": "E01",
+  "stratumIndex": 2,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 80,
+    "durationMultiset": [
+      25
+    ],
+    "horizonDays": 21,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 0
+  },
+  "trackPWitness": []
+}

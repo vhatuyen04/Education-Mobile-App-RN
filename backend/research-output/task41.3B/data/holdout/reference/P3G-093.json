@@ -1,0 +1,51 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-weekly"
+    },
+    {
+      "missedDate": "2026-11-30",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    }
+  ],
+  "countingArgument": "Two misses of one step and exactly two open dates. The limit would allow both on one day, so same-step uniqueness is the constraint that forces distinct dates.",
+  "domain": "Personal administration",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "uniqueness-binding",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 160,
+    "durationMultiset": [
+      40
+    ],
+    "horizonDays": 2,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "X"
+  },
+  "scenarioId": "P3G-093",
+  "scopeRejected": false,
+  "seed": "5288cbf9a7290d5fb834f2614ca30a7ae9a10ede8acce742c8e81bd44ff82c24",
+  "stratumId": "X01",
+  "stratumIndex": 2,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 160,
+    "durationMultiset": [
+      40
+    ],
+    "horizonDays": 2,
+    "recurrenceFamilies": [
+      "weekly"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

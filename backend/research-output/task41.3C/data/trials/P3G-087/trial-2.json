@@ -1,0 +1,106 @@
+{
+  "complete": true,
+  "scenarioId": "P3G-087",
+  "trial": 2,
+  "model": "gpt-4o-mini-2024-07-18",
+  "runtimeMs": 1063.4266999999527,
+  "outcome": "INSUFFICIENT_INFORMATION",
+  "selectionReason": "no_eligible_candidate",
+  "proof": null,
+  "ruleOutcome": "INSUFFICIENT_INFORMATION",
+  "ruleReasons": [
+    "ambiguous_schedule"
+  ],
+  "ruleSearchNodes": 0,
+  "bestVerifiedOriginal": null,
+  "selectedVerified": null,
+  "provisional": null,
+  "apiCalls": 1,
+  "inputTokens": 1091,
+  "outputTokens": 20,
+  "candidates": {
+    "A": {
+      "source": "A",
+      "status": "no_candidate",
+      "reason": "INSUFFICIENT_INFORMATION",
+      "assignments": null,
+      "verdict": null,
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 0,
+        "required": 1
+      },
+      "verifiedCoverage": {
+        "covered": 0,
+        "required": 1
+      },
+      "quality": null,
+      "feasibilityClaim": null,
+      "latencyMs": 0.1088999998755753,
+      "apiCalls": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    },
+    "B": {
+      "source": "B",
+      "status": "no_candidate",
+      "reason": "insufficient_information",
+      "assignments": null,
+      "verdict": null,
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 0,
+        "required": 1
+      },
+      "verifiedCoverage": {
+        "covered": 0,
+        "required": 1
+      },
+      "quality": null,
+      "feasibilityClaim": "NOT_EVALUABLE",
+      "latencyMs": 1062.282200000016,
+      "apiCalls": 1,
+      "inputTokens": 1091,
+      "outputTokens": 20
+    },
+    "C": {
+      "source": "C",
+      "status": "skipped",
+      "reason": "no_original_candidate",
+      "assignments": null,
+      "verdict": null,
+      "violationCodes": [],
+      "notEvaluated": [],
+      "rawCoverage": {
+        "covered": 0,
+        "required": 1
+      },
+      "verifiedCoverage": {
+        "covered": 0,
+        "required": 1
+      },
+      "quality": null,
+      "feasibilityClaim": null,
+      "latencyMs": 0,
+      "apiCalls": 0,
+      "inputTokens": null,
+      "outputTokens": null
+    }
+  },
+  "calls": [
+    {
+      "logicalCallId": "P3G-087/trial-2/B",
+      "physicalAttemptId": "P3G-087/trial-2/B/attempt-1",
+      "stage": "B",
+      "httpStatus": 200,
+      "providerError": null,
+      "inputTokens": 1091,
+      "outputTokens": 20,
+      "cachedInputTokens": 1024,
+      "estimatedCostUsd": 0.00009884999999999999,
+      "budgetChargeSource": "provider_usage"
+    }
+  ]
+}

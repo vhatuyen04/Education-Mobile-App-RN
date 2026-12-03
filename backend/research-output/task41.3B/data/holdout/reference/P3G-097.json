@@ -1,0 +1,52 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-monthly"
+    }
+  ],
+  "countingArgument": "The step repeats on day 20 of the month. The November occurrence is the required miss.",
+  "domain": "Technical skills",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": null,
+  "intention": "monthly",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 120,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 60,
+    "recurrenceFamilies": [
+      "monthly"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "X"
+  },
+  "scenarioId": "P3G-097",
+  "scopeRejected": false,
+  "seed": "3f775db06e7c0c523e73d0bccdba9b211339b2273af10b72e53f5abf3cff8df6",
+  "stratumId": "X02",
+  "stratumIndex": 2,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 120,
+    "durationMultiset": [
+      20
+    ],
+    "horizonDays": 60,
+    "recurrenceFamilies": [
+      "monthly"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-20",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-monthly"
+    }
+  ]
+}

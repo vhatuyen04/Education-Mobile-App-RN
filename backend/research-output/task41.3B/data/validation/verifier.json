@@ -1,0 +1,1996 @@
+[
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-01",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-01",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "DEV-02",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "DEV-03",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-04",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-04",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-05",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-05",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-06",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-06",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-07",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-07",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-10",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-10",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-11",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "DEV-12",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-001",
+    "timeVerdict": "PASS",
+    "track": "F",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-001",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-002",
+    "timeVerdict": "PASS",
+    "track": "F",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-002",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-003",
+    "timeVerdict": "PASS",
+    "track": "F",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-003",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-004",
+    "timeVerdict": "PASS",
+    "track": "F",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-004",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-005",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-005",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-006",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-006",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-007",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-007",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-008",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-008",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-009",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-009",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-010",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-010",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-011",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-011",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-012",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-012",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-013",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-013",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-014",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-014",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-015",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-015",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-016",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-016",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-017",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-017",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-018",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-018",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-019",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-019",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-020",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-020",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-021",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-021",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-022",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-022",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-023",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-023",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-024",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-024",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-025",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-025",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-026",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-026",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-027",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-027",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-028",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-028",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-029",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-029",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-030",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-030",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-031",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-031",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-032",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-032",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-033",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-033",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-034",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-034",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-035",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-035",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-036",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-036",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-037",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-037",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-038",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-038",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-039",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-039",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-040",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-040",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-041",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-041",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-042",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-042",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-043",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-043",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-044",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-044",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-045",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-045",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-046",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-046",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-047",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-047",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-048",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-048",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-049",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-049",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-050",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-050",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-051",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-051",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-052",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-052",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-053",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-054",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-055",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-056",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-057",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-058",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-059",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-060",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-061",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-062",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-063",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-064",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-065",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-066",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-067",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-067",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-068",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-068",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-069",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-069",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-070",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-070",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-071",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-071",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-072",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-072",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-073",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-074",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-088",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-088",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-089",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-089",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-090",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [],
+    "scenarioId": "P3G-090",
+    "timeVerdict": "PASS",
+    "track": "P",
+    "verdict": "PASS",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-091",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-091",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-092",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-092",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-093",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-093",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-094",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-094",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-095",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-095",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-096",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-096",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-097",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-097",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-098",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-098",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-099",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-099",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-100",
+    "timeVerdict": "UNKNOWN",
+    "track": "F",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  },
+  {
+    "checked": true,
+    "dateVerdict": "PASS",
+    "notEvaluated": [
+      "TIME_CONFLICT"
+    ],
+    "scenarioId": "P3G-100",
+    "timeVerdict": "UNKNOWN",
+    "track": "P",
+    "verdict": "UNKNOWN",
+    "violationCodes": []
+  }
+]

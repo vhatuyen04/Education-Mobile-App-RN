@@ -1,0 +1,40 @@
+{
+  "certificate": null,
+  "countingArgument": "Availability is explicitly null, so eligible dates are not known.",
+  "domain": "Technical skills",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": null,
+  "intention": "null-availability",
+  "patternKey": {
+    "availabilityKind": "null",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 10,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "U"
+  },
+  "scenarioId": "P3G-084",
+  "scopeRejected": false,
+  "seed": "5c361bc2c07c12a9b56085e918188f10f73a8e7c2b2b1a9dfb9257576d547da9",
+  "stratumId": "U03",
+  "stratumIndex": 2,
+  "structuralKey": {
+    "availabilityKind": "null",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 10,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

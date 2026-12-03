@@ -1,0 +1,57 @@
+{
+  "scenarioId": "P3G-061",
+  "trackF": {
+    "assignmentCount": null,
+    "assignments": null,
+    "bestBound": null,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lowerBoundContradiction": false,
+    "nativeStatus": "INFEASIBLE",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0006412000000000001,
+    "status": "INFEASIBLE",
+    "timeLimitSeconds": 30.0,
+    "track": "F",
+    "variableCount": 12,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 3,
+    "assignments": [
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-03",
+        "stepId": "s-custom-2"
+      },
+      {
+        "missedDate": "2026-11-21",
+        "recoveryDate": "2026-12-04",
+        "stepId": "s-custom-3"
+      },
+      {
+        "missedDate": "2026-11-22",
+        "recoveryDate": "2026-12-05",
+        "stepId": "s-custom-4"
+      }
+    ],
+    "bestBound": 3,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 3,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0023187,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 12,
+    "workers": 1
+  }
+}

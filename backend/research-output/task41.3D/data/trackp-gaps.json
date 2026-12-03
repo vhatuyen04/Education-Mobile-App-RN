@@ -1,0 +1,654 @@
+{
+  "positive": [
+    {
+      "scenarioId": "P3G-005",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-006",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-007",
+      "optimum": 3,
+      "product": 3,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-008",
+      "optimum": 4,
+      "product": 4,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-009",
+      "optimum": 5,
+      "product": 5,
+      "eligible": 5,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-010",
+      "optimum": 3,
+      "product": 3,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-011",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-012",
+      "optimum": 4,
+      "product": 4,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-013",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-014",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-015",
+      "optimum": 3,
+      "product": 3,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-016",
+      "optimum": 4,
+      "product": 4,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-017",
+      "optimum": 5,
+      "product": 5,
+      "eligible": 5,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-018",
+      "optimum": 3,
+      "product": 3,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-047",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-048",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-049",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 6,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-050",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-051",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-052",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 6,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-053",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 6,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-054",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 7,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-055",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 9,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-056",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 11,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-057",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 11,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-058",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 14,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-061",
+      "optimum": 3,
+      "product": 3,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-062",
+      "optimum": 4,
+      "product": 4,
+      "eligible": 5,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-067",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-068",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-069",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-070",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-071",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-072",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-091",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-092",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-093",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-094",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-095",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-096",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-097",
+      "optimum": 1,
+      "product": 1,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-098",
+      "optimum": 2,
+      "product": 2,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-099",
+      "optimum": 3,
+      "product": 3,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-100",
+      "optimum": 4,
+      "product": 4,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    }
+  ],
+  "zeroOptimumNonempty": [
+    {
+      "scenarioId": "P3G-019",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 6,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-020",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 8,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-021",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 10,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-022",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 12,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-023",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 14,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-024",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 16,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-025",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 18,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-026",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 20,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-027",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 21,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-028",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 28,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-029",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 35,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-030",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 40,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-031",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-032",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-033",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-034",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 5,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-035",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-036",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-037",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-038",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-039",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-040",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-041",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-042",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-043",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-044",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 3,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-045",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-046",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 4,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-059",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-060",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-063",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 28,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-064",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 42,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-065",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 42,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-066",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 56,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-088",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-089",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 2,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    },
+    {
+      "scenarioId": "P3G-090",
+      "optimum": 0,
+      "product": 0,
+      "eligible": 1,
+      "absoluteGap": 0,
+      "normalisedGap": 0.0
+    }
+  ]
+}

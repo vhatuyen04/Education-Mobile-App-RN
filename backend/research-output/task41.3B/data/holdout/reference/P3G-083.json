@@ -1,0 +1,40 @@
+{
+  "certificate": null,
+  "countingArgument": "Availability is explicitly null, so eligible dates are not known.",
+  "domain": "Reading",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "null-availability",
+  "patternKey": {
+    "availabilityKind": "null",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "U"
+  },
+  "scenarioId": "P3G-083",
+  "scopeRejected": false,
+  "seed": "0c2d28b9c01c1e5a49da89841bcbd6458bb0065e92731089d26c6413c5a8418c",
+  "stratumId": "U03",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "null",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 8,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

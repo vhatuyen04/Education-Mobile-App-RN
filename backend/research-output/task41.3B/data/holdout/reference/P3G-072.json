@@ -1,0 +1,66 @@
+{
+  "certificate": [
+    {
+      "missedDate": "2026-12-01",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-daily"
+    },
+    {
+      "missedDate": "2026-12-02",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-daily"
+    },
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-03",
+      "stepId": "s-weekly"
+    }
+  ],
+  "countingArgument": "Under the product occupancy rule the daily step has no free date. The weekly misses fit on other weekdays, so a nonempty proper subset is recoverable and the full eligible set is not.",
+  "domain": "Fitness",
+  "draw": 0,
+  "eligibleCount": 3,
+  "expected": null,
+  "intention": "partial-opportunity",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 270,
+    "durationMultiset": [
+      45,
+      45
+    ],
+    "horizonDays": 20,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 3,
+    "stratumFamily": "P"
+  },
+  "scenarioId": "P3G-072",
+  "scopeRejected": false,
+  "seed": "6f37e2ab7a7cb9f4ba22d38da51b33450a5db39103c4fece1f6f4c6bafcde773",
+  "stratumId": "P01",
+  "stratumIndex": 5,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 270,
+    "durationMultiset": [
+      45,
+      45
+    ],
+    "horizonDays": 20,
+    "recurrenceFamilies": [
+      "daily",
+      "weekly"
+    ],
+    "requiredCount": 3
+  },
+  "trackPWitness": [
+    {
+      "missedDate": "2026-11-26",
+      "recoveryDate": "2026-12-04",
+      "stepId": "s-weekly"
+    }
+  ]
+}

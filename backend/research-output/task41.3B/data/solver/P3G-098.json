@@ -1,0 +1,93 @@
+{
+  "scenarioId": "P3G-098",
+  "trackF": {
+    "assignmentCount": 2,
+    "assignments": [
+      {
+        "missedDate": "2026-11-19",
+        "recoveryDate": "2026-12-10",
+        "stepId": "s-custom"
+      },
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-09",
+        "stepId": "s-custom"
+      }
+    ],
+    "bestBound": null,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lexicographic": {
+      "assignments": [
+        {
+          "missedDate": "2026-11-19",
+          "recoveryDate": "2026-12-03",
+          "stepId": "s-custom"
+        },
+        {
+          "missedDate": "2026-11-20",
+          "recoveryDate": "2026-12-04",
+          "stepId": "s-custom"
+        }
+      ],
+      "bestBound": 359,
+      "branches": 0,
+      "conflicts": 0,
+      "kind": "lexicographic-min-remaining-then-deadline-buffer",
+      "nativeStatus": "OPTIMAL",
+      "objectiveValue": 359,
+      "quality": {
+        "deadlineBufferDays": 6,
+        "minRemainingMinutes": 40
+      },
+      "reason": null,
+      "seed": 1,
+      "solveTimeSeconds": 0.0045204,
+      "status": "OPTIMAL",
+      "timeLimitSeconds": 30.0,
+      "workers": 1
+    },
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": null,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0013347,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 30.0,
+    "track": "F",
+    "variableCount": 16,
+    "workers": 1
+  },
+  "trackP": {
+    "assignmentCount": 2,
+    "assignments": [
+      {
+        "missedDate": "2026-11-19",
+        "recoveryDate": "2026-12-10",
+        "stepId": "s-custom"
+      },
+      {
+        "missedDate": "2026-11-20",
+        "recoveryDate": "2026-12-09",
+        "stepId": "s-custom"
+      }
+    ],
+    "bestBound": 2,
+    "branches": 0,
+    "conflicts": 0,
+    "domainReason": null,
+    "lowerBoundContradiction": false,
+    "nativeStatus": "OPTIMAL",
+    "objectiveValue": 2,
+    "reason": null,
+    "seed": 1,
+    "solveTimeSeconds": 0.0035643000000000003,
+    "status": "OPTIMAL",
+    "timeLimitSeconds": 60.0,
+    "track": "P",
+    "variableCount": 12,
+    "workers": 1
+  }
+}

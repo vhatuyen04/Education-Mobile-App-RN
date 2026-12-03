@@ -1,0 +1,40 @@
+{
+  "certificate": null,
+  "countingArgument": "The numeric daily limit is omitted and workload status is UNSPECIFIED, which is not unrestricted.",
+  "domain": "Technical skills",
+  "draw": 0,
+  "eligibleCount": 2,
+  "expected": null,
+  "intention": "missing-limit",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": null,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 9,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2,
+    "stratumFamily": "U"
+  },
+  "scenarioId": "P3G-080",
+  "scopeRejected": false,
+  "seed": "53f09ac4e2d488e8ce0309b11ee7e493afdeb617c4016630b64ec76d36de7553",
+  "stratumId": "U02",
+  "stratumIndex": 1,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": null,
+    "durationMultiset": [
+      30
+    ],
+    "horizonDays": 9,
+    "recurrenceFamilies": [
+      "daily"
+    ],
+    "requiredCount": 2
+  },
+  "trackPWitness": null
+}

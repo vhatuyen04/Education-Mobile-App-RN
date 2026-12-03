@@ -1,0 +1,50 @@
+{
+  "certificate": null,
+  "countingArgument": "The duration is missing. A one-minute lower bound does not exceed the limit of 60, so the missing value is not a proof of overload.",
+  "domain": "Development fixture",
+  "draw": 0,
+  "eligibleCount": 1,
+  "expected": {
+    "justification": "The reference does not invent a duration. Both tracks stay domain-level insufficient information.",
+    "trackF": {
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    },
+    "trackP": {
+      "reason": "insufficient_information",
+      "status": "UNKNOWN"
+    }
+  },
+  "intention": "missing-duration",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      null
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1,
+    "stratumFamily": "D"
+  },
+  "scenarioId": "DEV-08",
+  "scopeRejected": false,
+  "seed": "hand-built",
+  "stratumId": "DEV",
+  "stratumIndex": 7,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 60,
+    "durationMultiset": [
+      null
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom"
+    ],
+    "requiredCount": 1
+  },
+  "trackPWitness": null
+}

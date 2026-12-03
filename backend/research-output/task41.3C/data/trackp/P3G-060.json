@@ -1,0 +1,31 @@
+{
+  "scenarioId": "P3G-060",
+  "lookbackDays": 14,
+  "horizonDays": 366,
+  "futureHorizonDays": 365,
+  "itemLimit": 100,
+  "eligibleCount": 1,
+  "selectedCount": 1,
+  "workloadScope": "recovery_dates",
+  "outcome": "INFEASIBLE",
+  "fullOutcome": "INFEASIBLE",
+  "fullReasons": [
+    "duration_exceeds_daily_limit"
+  ],
+  "partialOutcome": "attempted",
+  "partialProbes": 0,
+  "partialSearchNodes": 0,
+  "budgetReached": false,
+  "provenZero": true,
+  "recovered": 0,
+  "verified": 0,
+  "probes": 0,
+  "searchNodes": 0,
+  "runtimeMs": 0.1472999999999729,
+  "dateVerdict": null,
+  "violationCodes": [],
+  "notEvaluated": [],
+  "quality": null,
+  "moves": null,
+  "dateShortfalls": []
+}

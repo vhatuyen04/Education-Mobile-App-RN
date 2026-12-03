@@ -1,0 +1,31 @@
+{
+  "scenarios": 100,
+  "ruleFiles": 100,
+  "productFiles": 100,
+  "solverFiles": 100,
+  "trialFiles": 500,
+  "completeTrials": 500,
+  "attemptFiles": 801,
+  "logicalCalls": 800,
+  "physicalAttempts": 801,
+  "spentUsd": 0.3411141,
+  "missingUsageLedger": 0,
+  "replayMismatches": 0,
+  "modelIds": [
+    "gpt-4o-mini-2024-07-18"
+  ],
+  "bLogicalCalls": 410,
+  "cLogicalCalls": 390,
+  "bAccounting": {
+    "logical_skip:verified_empty_recovery": 20,
+    "date_verdict": 388,
+    "logical_skip:proven_infeasible": 70,
+    "invalid_response": 6,
+    "no_candidate": 16
+  },
+  "successfulResponses": 800,
+  "transientAttempts": 1,
+  "observedProviderCostUsd": 0.3411141,
+  "costMatchesLedger": true,
+  "headlineMatches": true
+}

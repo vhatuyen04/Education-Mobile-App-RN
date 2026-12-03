@@ -1,0 +1,56 @@
+{
+  "certificate": null,
+  "countingArgument": "5 recoveries cannot share a day under the limit, and only 4 dates are open.",
+  "domain": "University study",
+  "draw": 0,
+  "eligibleCount": 5,
+  "expected": null,
+  "intention": "infeasible-workload",
+  "patternKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 70,
+    "durationMultiset": [
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom",
+      "custom",
+      "custom",
+      "custom",
+      "custom"
+    ],
+    "requiredCount": 5,
+    "stratumFamily": "I"
+  },
+  "scenarioId": "P3G-062",
+  "scopeRejected": false,
+  "seed": "e8cbccbd59abe09fad45041eac01a6d08d9bb74a8e141d65f5a584da69b3ff43",
+  "stratumId": "I02",
+  "stratumIndex": 3,
+  "structuralKey": {
+    "availabilityKind": "unrestricted-days",
+    "dailyLimit": 70,
+    "durationMultiset": [
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "horizonDays": 4,
+    "recurrenceFamilies": [
+      "custom",
+      "custom",
+      "custom",
+      "custom",
+      "custom"
+    ],
+    "requiredCount": 5
+  },
+  "trackPWitness": null
+}

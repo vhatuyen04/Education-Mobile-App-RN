@@ -1,0 +1,60 @@
+{
+  "enumerationComparisons": 89,
+  "fixtures": 12,
+  "holdout": 100,
+  "information": {
+    "ambiguous-schedule": 3,
+    "custom": 3,
+    "empty-required": 4,
+    "feasible-full": 48,
+    "infeasible-dates": 6,
+    "infeasible-search-stress": 4,
+    "infeasible-workload": 4,
+    "missing-duration": 4,
+    "missing-limit": 3,
+    "monthly": 3,
+    "null-availability": 3,
+    "partial-opportunity": 6,
+    "product-scope-rejected": 2,
+    "uniqueness-binding": 4,
+    "unrestricted-workload": 3
+  },
+  "quotas": {
+    "E01": 4,
+    "F01": 8,
+    "F02": 6,
+    "F03": 8,
+    "F04": 4,
+    "F05": 4,
+    "F06": 4,
+    "F07": 4,
+    "F08": 4,
+    "F09": 6,
+    "I01": 6,
+    "I02": 4,
+    "I03": 4,
+    "P01": 6,
+    "P02": 2,
+    "U01": 4,
+    "U02": 3,
+    "U03": 3,
+    "U04": 3,
+    "U05": 3,
+    "X01": 4,
+    "X02": 3,
+    "X03": 3
+  },
+  "rejections": 0,
+  "statusCounts": {
+    "trackF": {
+      "INFEASIBLE": 18,
+      "OPTIMAL": 79,
+      "UNKNOWN": 15
+    },
+    "trackP": {
+      "OPTIMAL": 95,
+      "PRODUCT_SCOPE_REJECTED": 2,
+      "UNKNOWN": 15
+    }
+  }
+}
