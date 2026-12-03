@@ -50,6 +50,8 @@ const claimsSchema = z.union([scopedClaims, z.strictObject({
 const applySchema = z.strictObject({ applyToken: z.string().max(48_000).regex(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/) });
 type Claims = z.infer<typeof claimsSchema>;
 
+export { limitsSchema as recoveryLimitsSchema, plansSchema as recoveryPlanRequestSchema, move as recoveryMoveSchema };
+
 function scopeHash(scope: Array<{ stepId: string; missedDate: string }>) {
   return createHash('sha256').update(JSON.stringify(scope.map(item => occurrenceKey(item.stepId, item.missedDate)).sort())).digest('hex');
 }

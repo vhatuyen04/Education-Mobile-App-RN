@@ -9,6 +9,7 @@ export type RootStackParamList = {
   EventDetail: { id?: string } | undefined;
   NotificationList: undefined;
   NotificationSettings: undefined;
+  ExternalAi: undefined;
   AiGoalRecommendation: { id: string };
   Progress: { focusProofs?: boolean } | undefined;
   SmartGoalProof: { goalId: string; goalTitle: string; requirementText?: string | null };

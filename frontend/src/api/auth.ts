@@ -911,6 +911,34 @@ export async function updateEvent(accessToken: string, id: string, body: EventWr
   return putJsonAuth<{ event: EventItem }>(`/auth/events/${id}`, body, accessToken);
 }
 
+export type McpTokenRecord = {
+  id: string;
+  tokenPrefix: string;
+  scopes: string[];
+  expiresAt: string;
+  revokedAt: string | null;
+  createdAt: string;
+};
+
+export type McpTokenList = {
+  serverUrl: string;
+  cursorConfig: string;
+  activeLimit: number;
+  tokens: McpTokenRecord[];
+};
+
+export function listMcpTokens(accessToken: string) {
+  return getJsonAuth<McpTokenList>('/auth/me/mcp-tokens', accessToken);
+}
+
+export function createMcpToken(accessToken: string) {
+  return postJsonAuth<McpTokenRecord & { token: string; serverUrl: string; cursorConfig: string }>('/auth/me/mcp-tokens', {}, accessToken);
+}
+
+export function revokeMcpToken(accessToken: string, id: string) {
+  return deleteJsonAuth<{ ok: true }>(`/auth/me/mcp-tokens/${encodeURIComponent(id)}`, accessToken);
+}
+
 export async function deleteEvent(
   accessToken: string,
   id: string,

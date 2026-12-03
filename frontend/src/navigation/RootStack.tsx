@@ -12,6 +12,7 @@ import { EventDetailScreen } from '../screens/EventDetailScreen';
 import { AiGoalRecommendationScreen } from '../screens/AiGoalRecommendationScreen';
 import { NotificationListScreen } from '../screens/NotificationListScreen';
 import { NotificationSettingsScreen } from '../screens/NotificationSettingsScreen';
+import { ExternalAiScreen } from '../screens/ExternalAiScreen';
 import { SmartGoalProofScreen } from '../screens/SmartGoalProofScreen';
 import { ProgressScreen } from '../screens/ProgressScreen';
 import { GoalsDetailsScreen } from '../screens/GoalsDetailsScreen';
@@ -46,6 +47,7 @@ export function RootStack() {
           <Stack.Screen name="EventDetail" component={EventDetailScreen} options={{ title: 'Event details', headerShown: false }} />
           <Stack.Screen name="NotificationList" component={NotificationListScreen} options={{ title: 'Notifications', headerShown: false }} />
           <Stack.Screen name="NotificationSettings" component={NotificationSettingsScreen} options={{ title: 'Notification settings' }} />
+          <Stack.Screen name="ExternalAi" component={ExternalAiScreen} options={{ title: 'External AI' }} />
           <Stack.Screen name="GoalsDetails" component={GoalsDetailsScreen} options={{ title: 'Goals details' }} />
           <Stack.Screen name="SmartGoalProof" component={SmartGoalProofScreen} options={{ title: 'Ranking proof' }} />
           <Stack.Screen name="AiGoalRecommendation" component={AiGoalRecommendationScreen} options={{ title: 'AI recommendation', headerShown: false }} />

@@ -1,14 +1,19 @@
 import cors from 'cors';
 import express, { Request, Response } from 'express';
 
+import { createMcpHandler, mcpBodyError } from './mcp/http.js';
 import { authRouter } from './routes/auth.js';
 import { getConfig } from './utils/config.js';
+import { prisma } from './utils/prisma.js';
 
 export function createServer() {
   const config = getConfig();
 
   const app = express();
   app.disable('x-powered-by');
+  app.use('/mcp', express.json({ limit: '64kb' }));
+  app.use('/mcp', createMcpHandler(prisma));
+  app.use('/mcp', mcpBodyError);
 
   app.use(
     cors({

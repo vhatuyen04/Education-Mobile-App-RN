@@ -64,6 +64,22 @@ model User {
   smartGoalProofAttempts SmartGoalProofAttempt[]
   scoreHistoryPoints     ScoreHistoryPoint[]
   notifications         UserNotification[]
+  mcpAccessTokens       McpAccessToken[]
+}
+
+model McpAccessToken {
+  id          String    @id @default(cuid())
+  userId      String
+  tokenHash   String    @unique
+  tokenPrefix String
+  scopes      String[]
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt, expiresAt])
 }
 
 model ScoreHistoryPoint {

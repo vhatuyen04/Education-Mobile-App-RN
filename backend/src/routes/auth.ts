@@ -40,6 +40,8 @@ import {
 } from '../goals/proofSampling.js';
 import { GoalLifecycleError, withLockedGoal } from '../goals/goalCriticalSection.js';
 import { recoveryDateSelect } from '../goals/recoveryContext.js';
+import { revokeMcpTokensForUser } from '../mcp/tokens.js';
+import { createMcpTokenRouter } from './mcpTokens.js';
 import { createRecoveryRouter } from './recovery.js';
 import {
   commitReplacement,
@@ -805,6 +807,20 @@ function getAccessTokenFromReq(req: Request): string | null {
   const m = raw.match(/^Bearer\s+(.+)$/i);
   return m ? m[1] : null;
 }
+
+authRouter.use('/me/mcp-tokens', createMcpTokenRouter({
+  db: prisma,
+  port: () => getConfig().port,
+  authenticate(req) {
+    const token = getAccessTokenFromReq(req);
+    if (!token || token.startsWith('sgmcp_')) return null;
+    try {
+      return verifyAccessToken(token).sub;
+    } catch {
+      return null;
+    }
+  },
+}));
 
 authRouter.use('/goals/:goalId/recovery', createRecoveryRouter({
   db: prisma,
@@ -1885,7 +1901,10 @@ authRouter.put('/me/password', async (req: Request, res: Response) => {
   }
 
   const nextHash = await bcrypt.hash(newPassword, 10);
-  await prisma.user.update({ where: { id: userId }, data: { passwordHash: nextHash } });
+  await prisma.$transaction(async tx => {
+    await tx.user.update({ where: { id: userId }, data: { passwordHash: nextHash } });
+    await revokeMcpTokensForUser(tx, userId);
+  });
 
   return res.json({ ok: true });
 });
